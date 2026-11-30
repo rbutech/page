@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101828"><title>ollama</title>
+<style>
+:root{--primary:#5145e5;--primary-dark:#3930b8;--ink:#172033;--muted:#667085;--border:#e6e8ef;--surface:#fff;--background:#f7f8fc;--max:1240px;--radius:18px;--shadow:0 12px 36px rgba(16,24,40,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--background);color:var(--ink);font:16px/1.7 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #a5a0ff;outline-offset:4px}.site{width:100%;min-height:100vh;overflow:clip}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(16px)}.header-inner{max-width:var(--max);min-height:80px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-width:0}.brand-mark{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;border-radius:14px;background:linear-gradient(135deg,#6558f5,#4035bd);color:#fff;font-size:22px;font-weight:800;box-shadow:0 6px 16px rgba(81,69,229,.24)}.site-title{display:block;color:var(--ink);font-size:19px;font-weight:750;line-height:1.3;letter-spacing:-.5px;overflow-wrap:anywhere}.brand-caption{display:block;margin-top:3px;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.7px;text-transform:uppercase}.header-actions{display:flex;align-items:center;gap:14px}.main-nav{display:flex;align-items:center;gap:5px;min-width:0}.main-nav a{display:inline-flex;align-items:center;padding:9px 12px;border-radius:10px;color:#475467;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}.main-nav a:hover,.main-nav a[aria-current=page]{background:#f0efff;color:var(--primary)}.main-nav .sep{display:none}.contact-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:10px 17px;border-radius:11px;background:var(--primary);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}.contact-button:hover{background:var(--primary-dark);transform:translateY(-1px)}.menu-toggle{display:none;width:43px;height:43px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
+.body{display:grid;grid-template-columns:230px minmax(0,1fr);width:100%;max-width:var(--max);margin:0 auto;padding:36px 28px 60px;gap:28px;align-items:start;min-width:0}.body>*{min-width:0}.body.no-sidebar{grid-template-columns:minmax(0,1fr)}.sidebar{position:sticky;top:108px;min-width:0;padding:21px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}.sidebar:empty{display:none}.sidebar:not(:empty)::before{content:"ON THIS PAGE";display:block;margin:0 10px 13px;color:#98a2b3;font-size:10px;font-weight:800;letter-spacing:1.3px}.sidebar a{display:flex;align-items:center;margin:4px 0;padding:10px 11px;border-radius:10px;color:#475467;font-size:13px;font-weight:600;line-height:1.5;text-decoration:none;overflow-wrap:anywhere;transition:background .2s,color .2s}.sidebar a:hover,.sidebar a[aria-current=page]{background:#f0efff;color:var(--primary)}.content{display:block;width:100%;min-width:0;max-width:100%;padding:clamp(32px,5vw,64px);border:1px solid #e8e5ff;border-radius:24px;background:radial-gradient(ellipse at 100% 0%,rgba(170,158,255,.20),transparent 42%),linear-gradient(135deg,#fff 0%,#f7f6ff 100%);box-shadow:var(--shadow);font-size:17px;line-height:1.8;overflow-wrap:break-word;word-break:normal;white-space:normal}.content h1{max-width:100%;margin:0 0 22px;color:#141b34;font-size:clamp(32px,4.5vw,52px);font-weight:780;line-height:1.15;letter-spacing:-1.2px;overflow-wrap:break-word;word-break:normal;white-space:normal}.content h2{max-width:100%;margin:34px 0 14px;color:var(--ink);font-size:clamp(23px,3vw,30px);line-height:1.3;letter-spacing:-.5px;overflow-wrap:break-word;word-break:normal}.content h3{max-width:100%;margin:26px 0 10px;font-size:20px;line-height:1.4;overflow-wrap:break-word;word-break:normal}.content p,.content li{max-width:100%;color:#475467;font-size:17px;line-height:1.85;overflow-wrap:break-word;word-break:normal;white-space:normal}.content a{color:var(--primary);text-underline-offset:3px}.content img{max-width:100%;height:auto;border-radius:12px}.content table{width:100%;max-width:100%;border-collapse:collapse;overflow-wrap:break-word;background:#fff}.content th,.content td{padding:12px;border:1px solid var(--border);text-align:left}.content th{background:#f8f8fc}.content blockquote{margin:20px 0;padding:8px 18px;border-left:4px solid var(--primary);background:#f5f4ff;color:#475467}.content pre{max-width:100%;overflow:auto;padding:16px;border-radius:12px;background:#101828;color:#f8fafc}.content code{overflow-wrap:anywhere;word-break:normal}.site-footer{border-top:1px solid var(--border);background:#fff}.footer-inner{max-width:var(--max);margin:0 auto;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}.footer-brand{color:var(--ink);font-size:13px;font-weight:750}.footer-copy{margin-top:3px;color:var(--muted);font-size:12px}.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-links a{color:#667085;font-size:12px;text-decoration:none}.footer-links a:hover{color:var(--primary)}
+@media(max-width:980px){.header-inner{padding:12px 20px}.header-actions{gap:8px}.main-nav a{padding:8px 9px;font-size:13px}.body{grid-template-columns:190px minmax(0,1fr);gap:18px;padding:22px 20px 40px}.content{padding:32px}}
+@media(max-width:720px){.header-inner{min-height:70px;padding:11px 16px;gap:10px}.brand-mark{width:39px;height:39px;font-size:19px}.site-title{font-size:16px}.brand-caption{font-size:9px}.header-actions{gap:8px}.contact-button{display:none}.menu-toggle{display:grid;place-items:center;flex-shrink:0}.main-nav{display:none;position:absolute;top:100%;left:0;right:0;padding:12px 16px 17px;flex-direction:column;align-items:stretch;gap:4px;border-bottom:1px solid var(--border);background:#fff;box-shadow:0 14px 20px rgba(16,24,40,.06)}.main-nav.is-open{display:flex}.main-nav a{padding:11px 13px;font-size:14px}.body{display:flex;flex-direction:column;gap:16px;padding:16px 14px 30px}.sidebar{position:static;width:100%;padding:12px}.sidebar:not(:empty)::before{margin:0 8px 6px}.sidebar a{display:inline-flex;margin:3px;padding:8px 9px;font-size:12px}.content{width:100%;padding:28px 21px;border-radius:18px}.content h1{font-size:clamp(31px,8vw,42px);letter-spacing:-1.3px}.content p,.content li{font-size:16px}.content table{display:block;overflow-x:auto}.footer-inner{padding:22px 16px;align-items:flex-start;flex-direction:column}.footer-links{gap:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body><div class="site">
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.html" aria-label="Home"><span class="brand-mark" aria-hidden="true">S</span><span><span class="site-title">same as all ways</span><span class="brand-caption">Ideas. Solutions. Growth.</span></span></a><div class="header-actions"><nav class="main-nav" id="mainNav" aria-label="Main navigation"><a href="./python.html">Python</a><a href="./java-tech-stack.html">Java Tech Stack</a><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./converter-tools.html">converter-tools</a><a href="./ollama.html">ollama</a></nav><a class="contact-button" href="./contact.html">Let's Talk ↗</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="mainNav" aria-expanded="false"><span id="menuIcon" aria-hidden="true">☰</span></button></div></div></header>
+<div class="body no-sidebar"><aside class="sidebar" aria-label="Child pages"></aside><main class="content"><h1>ollama</h1><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RBUtech Local AI Hub — learn Ollama, explore open-source local AI applications, build RAG systems and agents.">
+<title>RBUtech | Local AI & Ollama Hub</title>
+<style>
+/* RBUtech CMS-safe styles. All selectors are prefixed with ollama- or scoped to this document's root. */
+:root{color-scheme:light;--ollama-bg:#f4f6fb;--ollama-panel:#fff;--ollama-panel2:#f8f9fc;--ollama-text:#172033;--ollama-muted:#68738a;--ollama-line:#e4e8f0;--ollama-primary:#3157d5;--ollama-primary2:#2445b5;--ollama-orange:#f28b35;--ollama-green:#17845b;--ollama-red:#c44747;--ollama-shadow:0 12px 35px rgba(25,40,75,.08);--ollama-radius:18px}
+[data-ollama-theme="dark"]{color-scheme:dark;--ollama-bg:#0d1320;--ollama-panel:#151e2e;--ollama-panel2:#1b2638;--ollama-text:#edf2fc;--ollama-muted:#a0aec3;--ollama-line:#29364b;--ollama-primary:#829aff;--ollama-primary2:#a8b7ff;--ollama-orange:#ffad65;--ollama-green:#58c99b;--ollama-red:#ff8585;--ollama-shadow:0 12px 35px rgba(0,0,0,.22)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ollama-bg);color:var(--ollama-text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:var(--ollama-primary);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.ollama-shell{max-width:1440px;margin:auto;padding:0 26px 60px}
+.ollama-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0;border-bottom:1px solid var(--ollama-line)}
+.ollama-brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.5px;font-size:20px}
+.ollama-brandmark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#3157d5,#f28b35);color:white;font-weight:900}
+.ollama-brand small{display:block;color:var(--ollama-muted);font-size:10px;letter-spacing:1.5px;font-weight:700}
+.ollama-top-actions{display:flex;gap:9px;align-items:center}
+.ollama-btn{border:1px solid var(--ollama-line);background:var(--ollama-panel);color:var(--ollama-text);padding:9px 13px;border-radius:11px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:7px}
+.ollama-btn:hover{border-color:var(--ollama-primary);transform:translateY(-1px)}
+.ollama-btn-primary{background:var(--ollama-primary);border-color:var(--ollama-primary);color:#fff}
+.ollama-hero{padding:46px 0 30px;display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:center}
+.ollama-eyebrow{color:var(--ollama-orange);font-size:12px;font-weight:850;letter-spacing:2px;text-transform:uppercase}
+.ollama-hero h1{font-size:clamp(34px,5vw,62px);line-height:1.04;letter-spacing:-2.5px;margin:12px 0 16px;max-width:850px}
+.ollama-gradient{background:linear-gradient(90deg,var(--ollama-primary),var(--ollama-orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ollama-hero p{color:var(--ollama-muted);font-size:17px;max-width:760px;margin:0 0 22px}
+.ollama-hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ollama-hero-card{background:linear-gradient(145deg,#182b61,#263e8b 55%,#d66b31);color:white;padding:25px;border-radius:24px;box-shadow:var(--ollama-shadow);min-height:220px;position:relative;overflow:hidden}
+.ollama-hero-card:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff35;border-radius:50%;right:-70px;top:-65px;box-shadow:0 0 0 25px #ffffff0b,0 0 0 55px #ffffff08}
+.ollama-hero-card h3{font-size:20px;margin:0 0 8px;position:relative;z-index:1}
+.ollama-hero-card p{color:#e1e8ff;font-size:13px;position:relative;z-index:1}
+.ollama-terminal{background:#101827;border:1px solid #3b4c69;border-radius:13px;padding:14px;margin-top:18px;color:#d8e4ff;font:12px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;position:relative;z-index:1}
+.ollama-terminal span{color:#7fe0ad}
+.ollama-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 30px}
+.ollama-stat{background:var(--ollama-panel);border:1px solid var(--ollama-line);border-radius:15px;padding:15px 17px}
+.ollama-stat strong{display:block;font-size:24px;letter-spacing:-1px}
+.ollama-stat span{font-size:12px;color:var(--ollama-muted)}
+.ollama-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
+.ollama-sidebar{position:sticky;top:12px;background:var(--ollama-panel);border:1px solid var(--ollama-line);border-radius:17px;padding:13px;max-height:calc(100vh - 24px);overflow:auto}
+.ollama-side-label{font-size:10px;color:var(--ollama-muted);font-weight:850;letter-spacing:1.5px;padding:11px 10px 7px}
+.ollama-nav{display:flex;flex-direction:column;gap:4px}
+.ollama-nav button{border:0;background:transparent;color:var(--ollama-muted);text-align:left;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:700}
+.ollama-nav button:hover,.ollama-nav button.active{background:var(--ollama-panel2);color:var(--ollama-primary)}
+.ollama-content{min-width:0}
+.ollama-section{scroll-margin-top:20px;margin-bottom:32px}
+.ollama-section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 0 16px}
+.ollama-section-head h2{font-size:24px;letter-spacing:-.8px;margin:0}
+.ollama-section-head p{color:var(--ollama-muted);font-size:13px;margin:4px 0 0}
+.ollama-searchbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.ollama-search{flex:1;min-width:220px;position:relative}
+.ollama-search input{width:100%;padding:12px 14px 12px 40px;border:1px solid var(--ollama-line);background:var(--ollama-panel);color:var(--ollama-text);border-radius:12px;outline:none}
+.ollama-search:before{content:"⌕";position:absolute;left:14px;top:5px;font-size:25px;color:var(--ollama-muted)}
+.ollama-select{border:1px solid var(--ollama-line);background:var(--ollama-panel);color:var(--ollama-text);border-radius:12px;padding:10px 12px}
+.ollama-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}
+.ollama-chip{border:1px solid var(--ollama-line);background:var(--ollama-panel);color:var(--ollama-muted);padding:6px 10px;border-radius:99px;font-size:11px;font-weight:750}
+.ollama-chip.active{background:var(--ollama-primary);border-color:var(--ollama-primary);color:white}
+.ollama-app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.ollama-app{background:var(--ollama-panel);border:1px solid var(--ollama-line);border-radius:16px;padding:16px;display:flex;flex-direction:column;min-height:220px;transition:.18s}
+.ollama-app:hover{transform:translateY(-3px);box-shadow:var(--ollama-shadow);border-color:#9aaae8}
+.ollama-app-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ollama-app-icon{width:40px;height:40px;border-radius:12px;background:var(--ollama-panel2);display:grid;place-items:center;font-size:21px}
+.ollama-fav{border:0;background:transparent;color:var(--ollama-muted);font-size:20px;padding:0 3px}
+.ollama-fav.saved{color:#e49a28}
+.ollama-app h3{font-size:16px;margin:12px 0 4px}
+.ollama-app p{font-size:12px;color:var(--ollama-muted);margin:0 0 12px;flex:1}
+.ollama-tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+.ollama-tag{font-size:9px;font-weight:800;border-radius:6px;padding:4px 6px;background:var(--ollama-panel2);color:var(--ollama-muted)}
+.ollama-tag.native{color:var(--ollama-green)}
+.ollama-card-actions{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.ollama-card-actions a,.ollama-card-actions button{font-size:11px;font-weight:800}
+.ollama-card-actions button{border:0;background:transparent;color:var(--ollama-primary);padding:4px}
+.ollama-empty{padding:30px;text-align:center;color:var(--ollama-muted);border:1px dashed var(--ollama-line);border-radius:15px;grid-column:1/-1}
+.ollama-callout{padding:17px 19px;border-radius:15px;background:var(--ollama-panel);border:1px solid var(--ollama-line);border-left:4px solid var(--ollama-orange);margin:14px 0;color:var(--ollama-muted);font-size:13px}
+.ollama-callout strong{color:var(--ollama-text)}
+.ollama-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ollama-panel{background:var(--ollama-panel);border:1px solid var(--ollama-line);border-radius:16px;padding:18px;min-width:0}
+.ollama-panel h3{margin:0 0 8px;font-size:16px}
+.ollama-panel p{margin:5px 0;color:var(--ollama-muted);font-size:13px}
+.ollama-code{background:#101827;color:#dbe7ff;border-radius:12px;padding:14px 15px;overflow:auto;font:12px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.ollama-code .comment{color:#8ba0c3}
+.ollama-code .cmd{color:#8ee3b3}
+.ollama-copyrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 5px}
+.ollama-copyrow span{font-size:11px;color:var(--ollama-muted);font-weight:800}
+.ollama-copy{border:1px solid var(--ollama-line);background:var(--ollama-panel2);color:var(--ollama-text);border-radius:8px;padding:5px 9px;font-size:10px;font-weight:800}
+.ollama-step-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ollama-step{padding:15px;background:var(--ollama-panel);border:1px solid var(--ollama-line);border-radius:14px}
+.ollama-step b{display:grid;place-items:center;width:27px;height:27px;background:var(--ollama-primary);color:#fff;border-radius:9px;font-size:12px;margin-bottom:9px}
+.ollama-step strong{font-size:13px;display:block}
+.ollama-step p{font-size:11px;color:var(--ollama-muted);margin:4px 0 0}
+.ollama-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.ollama-tab{border:1px solid var(--ollama-line);background:var(--ollama-panel2);color:var(--ollama-muted);padding:7px 11px;border-radius:9px;font-size:11px;font-weight:800}
+.ollama-tab.active{background:var(--ollama-primary);color:white;border-color:var(--ollama-primary)}
+.ollama-field{display:flex;flex-direction:column;gap:5px;margin:10px 0}
+.ollama-field label{font-size:11px;color:var(--ollama-muted);font-weight:800}
+.ollama-field input,.ollama-field select,.ollama-field textarea{width:100%;padding:10px 11px;border:1px solid var(--ollama-line);background:var(--ollama-panel2);color:var(--ollama-text);border-radius:9px}
+.ollama-result{background:var(--ollama-panel2);padding:13px;border-radius:11px;margin-top:10px;font-size:13px}
+.ollama-result strong{font-size:20px}
+.ollama-architecture{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch;margin:16px 0}
+.ollama-archbox{background:var(--ollama-panel2);border:1px solid var(--ollama-line);padding:14px 8px;border-radius:12px;text-align:center;font-size:11px;font-weight:800}
+.ollama-archbox span{display:block;font-size:22px;margin-bottom:5px}
+.ollama-arrow{display:grid;place-items:center;color:var(--ollama-orange);font-size:21px}
+.ollama-roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ollama-roadmap details{background:var(--ollama-panel);border:1px solid var(--ollama-line);border-radius:13px;padding:13px}
+.ollama-roadmap summary{font-weight:800;font-size:13px;cursor:pointer}
+.ollama-roadmap ul{padding-left:18px;color:var(--ollama-muted);font-size:12px}
+.ollama-roadmap li{margin:5px 0}
+.ollama-footer{border-top:1px solid var(--ollama-line);padding:25px 0 10px;color:var(--ollama-muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.ollama-modal{position:fixed;inset:0;background:#07101dcc;z-index:99;display:none;align-items:center;justify-content:center;padding:20px}
+.ollama-modal.open{display:flex}
+.ollama-modal-card{max-width:620px;width:100%;max-height:85vh;overflow:auto;background:var(--ollama-panel);border:1px solid var(--ollama-line);border-radius:18px;padding:22px;box-shadow:var(--ollama-shadow)}
+.ollama-modal-head{display:flex;justify-content:space-between;gap:12px}
+.ollama-modal-head h2{margin:0;font-size:23px}
+.ollama-close{border:0;background:var(--ollama-panel2);color:var(--ollama-text);width:32px;height:32px;border-radius:9px}
+.ollama-modal-card p{color:var(--ollama-muted);font-size:13px}
+.ollama-modal-meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.ollama-note{font-size:11px;color:var(--ollama-muted)}
+.ollama-mobile-nav{display:none}
+@media(max-width:1100px){.ollama-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ollama-hero{grid-template-columns:1fr .7fr}}
+@media(max-width:800px){.ollama-shell{padding:0 15px 40px}.ollama-hero{grid-template-columns:1fr;padding-top:32px}.ollama-hero-card{min-height:190px}.ollama-layout{grid-template-columns:1fr}.ollama-sidebar{position:static;max-height:none}.ollama-nav{display:grid;grid-template-columns:repeat(3,1fr)}.ollama-side-label{display:none}.ollama-two{grid-template-columns:1fr}.ollama-step-list{grid-template-columns:repeat(2,1fr)}.ollama-roadmap{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ollama-topbar{align-items:flex-start}.ollama-brand{font-size:17px}.ollama-top-actions .ollama-btn span{display:none}.ollama-app-grid{grid-template-columns:1fr}.ollama-stats{grid-template-columns:repeat(2,1fr)}.ollama-nav{grid-template-columns:repeat(2,1fr)}.ollama-architecture{grid-template-columns:1fr}.ollama-arrow{transform:rotate(90deg)}.ollama-roadmap{grid-template-columns:1fr}.ollama-section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="ollama-shell" id="ollama-root">
+<header class="ollama-topbar">
+  <div class="ollama-brand"><div class="ollama-brandmark">R</div><div>RBUtech <small>LOCAL AI KNOWLEDGE CENTER</small></div></div>
+  <div class="ollama-top-actions">
+    <a class="ollama-btn" href="https://ollama.com/" target="_blank" rel="noopener">Ollama ↗</a>
+    <button class="ollama-btn" id="ollama-theme" type="button">◐ <span>Theme</span></button>
+  </div>
+</header>
+
+<section class="ollama-hero">
+  <div>
+    <div class="ollama-eyebrow">Build AI on your own machine</div>
+    <h1>Your local AI lab.<br><span class="ollama-gradient">Your models. Your rules.</span></h1>
+    <p>Explore Ollama, open-source AI applications, coding assistants, RAG platforms, agents, image generation and developer tools. Learn how to run capable AI systems locally and connect them to your own projects.</p>
+    <div class="ollama-hero-actions">
+      <a class="ollama-btn ollama-btn-primary" href="#ollama-directory">Explore applications ↓</a>
+      <a class="ollama-btn" href="#ollama-getting-started">Start with Ollama</a>
+    </div>
+  </div>
+  <div class="ollama-hero-card">
+    <h3>Local AI in a few commands</h3>
+    <p>Install Ollama, download a model, and start chatting from your terminal or a connected application.</p>
+    <div class="ollama-terminal"><span>$</span> ollama pull llama3.2<br><span>$</span> ollama run llama3.2<br><span>Ready to chat locally.</span></div>
+  </div>
+</section>
+
+<div class="ollama-stats">
+  <div class="ollama-stat"><strong id="ollama-app-count">50+</strong><span>Tools to explore</span></div>
+  <div class="ollama-stat"><strong>10</strong><span>AI ecosystem categories</span></div>
+  <div class="ollama-stat"><strong>100%</strong><span>Self-guided learning</span></div>
+  <div class="ollama-stat"><strong>Local</strong><span>Run models on your hardware</span></div>
+</div>
+
+<div class="ollama-layout">
+<aside class="ollama-sidebar">
+  <div class="ollama-side-label">EXPLORE THE HUB</div>
+  <nav class="ollama-nav" aria-label="Main navigation">
+    <button class="active" data-target="ollama-directory">▦ App directory</button>
+    <button data-target="ollama-getting-started">⌘ Getting started</button>
+    <button data-target="ollama-models">◈ Models</button>
+    <button data-target="ollama-hardware">▤ Hardware guide</button>
+    <button data-target="ollama-architecture">⌘ Architecture</button>
+    <button data-target="ollama-tutorials">▣ Tutorials</button>
+    <button data-target="ollama-api">⌁ API playground</button>
+    <button data-target="ollama-roadmap">◎ Learning path</button>
+    <button data-target="ollama-troubleshooting">⚙ Troubleshooting</button>
+  </nav>
+  <div class="ollama-callout"><strong>Quick tip</strong><br>Start with Ollama + a chat interface such as Open WebUI. Add RAG, agents and developer tools as your needs grow.</div>
+  <p class="ollama-note">Directory entries are independent projects. Compatibility, license, platform support and installation steps can change; always confirm them in each project's official documentation.</p>
+</aside>
+
+<main class="ollama-content">
+<section class="ollama-section" id="ollama-directory">
+  <div class="ollama-section-head"><div><h2>Open-source local AI directory</h2><p>Discover applications that can run locally or connect to Ollama-compatible model endpoints.</p></div><span class="ollama-note" id="ollama-results-count"></span></div>
+  <div class="ollama-searchbar">
+    <div class="ollama-search"><input id="ollama-search" type="search" placeholder="Search apps, categories, features…" aria-label="Search applications"></div>
+    <select class="ollama-select" id="ollama-sort" aria-label="Sort applications"><option value="name">Sort: A–Z</option><option value="category">Sort: Category</option></select>
+    <button class="ollama-btn" id="ollama-favorites-only" type="button">☆ Saved</button>
+  </div>
+  <div class="ollama-chips" id="ollama-category-chips"></div>
+  <div class="ollama-app-grid" id="ollama-app-grid" aria-live="polite"></div>
+  <div class="ollama-callout"><strong>Compatibility labels explained:</strong> “Ollama integration” means the project documents a connection to Ollama or its API. “OpenAI-compatible API” means it may connect through Ollama's OpenAI-compatible endpoint when configured correctly. “Independent local tool” means it can run locally but is not necessarily an Ollama integration. These are not endorsements or guarantees.</div>
+</section>
+
+<section class="ollama-section" id="ollama-getting-started">
+  <div class="ollama-section-head"><div><h2>Getting started with Ollama</h2><p>Ollama provides a local model runtime and command-line interface. It is not an app store.</p></div></div>
+  <div class="ollama-step-list">
+    <div class="ollama-step"><b>1</b><strong>Install Ollama</strong><p>Download the installer for Windows, macOS or Linux from the official site.</p></div>
+    <div class="ollama-step"><b>2</b><strong>Download a model</strong><p>Choose a model and tag that fits your machine and task.</p></div>
+    <div class="ollama-step"><b>3</b><strong>Run locally</strong><p>Launch the model in the terminal and test prompts.</p></div>
+    <div class="ollama-step"><b>4</b><strong>Add an interface</strong><p>Connect a chat UI, coding assistant, RAG app or your own code.</p></div>
+  </div>
+  <div class="ollama-two" style="margin-top:14px">
+    <div class="ollama-panel">
+      <h3>Windows / macOS / Linux</h3><p>Use the official installer and follow the platform-specific setup guide.</p>
+      <div class="ollama-copyrow"><span>CHECK INSTALLATION</span><button class="ollama-copy" data-copy="ollama --version">Copy</button></div><div class="ollama-code">ollama --version<br>ollama list</div>
+      <p><a href="https://ollama.com/download" target="_blank" rel="noopener">Official Ollama downloads ↗</a> · <a href="https://github.com/ollama/ollama/blob/main/docs/linux.md" target="_blank" rel="noopener">Linux documentation ↗</a></p>
+    </div>
+    <div class="ollama-panel">
+      <h3>Essential terminal commands</h3><p>Run these commands in PowerShell, Terminal or your shell after installing Ollama.</p>
+      <div class="ollama-copyrow"><span>MODEL COMMANDS</span><button class="ollama-copy" data-copy="ollama pull llama3.2&#10;ollama run llama3.2&#10;ollama list&#10;ollama ps">Copy</button></div>
+      <div class="ollama-code"><span class="cmd">ollama pull llama3.2</span><br><span class="cmd">ollama run llama3.2</span><br>ollama list<br>ollama ps</div>
+      <p><a href="https://ollama.com/library" target="_blank" rel="noopener">Browse official model library ↗</a></p>
+    </div>
+  </div>
+  <div class="ollama-callout"><strong>Important:</strong> Model names and tags are examples. Check the current model library for available tags, model sizes, context limits and license terms. Large models may require substantial RAM/VRAM and disk space.</div>
+</section>
+
+<section class="ollama-section" id="ollama-models">
+  <div class="ollama-section-head"><div><h2>Model explorer</h2><p>Choose model families by task, then verify exact model tags and requirements in the official library.</p></div></div>
+  <div class="ollama-two">
+    <div class="ollama-panel"><h3>Popular model families</h3>
+      <div class="ollama-tags"><span class="ollama-tag">Llama</span><span class="ollama-tag">Qwen</span><span class="ollama-tag">Gemma</span><span class="ollama-tag">DeepSeek</span><span class="ollama-tag">Mistral</span><span class="ollama-tag">Phi</span><span class="ollama-tag">Embedding models</span></div>
+      <p><strong>General chat:</strong> instruction-tuned models for everyday questions and summarization.</p>
+      <p><strong>Coding:</strong> code-focused models for generation, explanation and debugging.</p>
+      <p><strong>Vision:</strong> multimodal models that accept images, subject to model and client support.</p>
+      <p><strong>Embeddings:</strong> models that convert text into vectors for semantic search and RAG.</p>
+      <p><a href="https://ollama.com/library" target="_blank" rel="noopener">Explore models in Ollama Library ↗</a></p>
+    </div>
+    <div class="ollama-panel"><h3>Model selection checklist</h3>
+      <ul style="font-size:13px;color:var(--ollama-muted);padding-left:19px">
+        <li>Does the model support your task: chat, code, vision or embeddings?</li>
+        <li>Does the quantized model fit your available memory?</li>
+        <li>Is its context window suitable for your documents?</li>
+        <li>Is the license appropriate for personal or commercial use?</li>
+        <li>Does your chosen interface support the model's capabilities?</li>
+        <li>Compare quality, speed, memory use and output reliability.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ollama-section" id="ollama-hardware">
+  <div class="ollama-section-head"><div><h2>Hardware & model sizing guide</h2><p>Use this as an initial planning guide, not a promise that a model will run at a particular speed.</p></div></div>
+  <div class="ollama-two">
+    <div class="ollama-panel">
+      <h3>Estimate your starting profile</h3>
+      <div class="ollama-field"><label for="ollama-ram">System RAM</label><select id="ollama-ram"><option value="8">8 GB</option><option value="16" selected>16 GB</option><option value="32">32 GB</option><option value="64">64 GB</option><option value="128">128 GB or more</option></select></div>
+      <div class="ollama-field"><label for="ollama-gpu">Graphics hardware</label><select id="ollama-gpu"><option value="none">CPU only / integrated graphics</option><option value="8">Dedicated GPU — 8 GB VRAM</option><option value="12">Dedicated GPU — 12 GB VRAM</option><option value="16">Dedicated GPU — 16 GB VRAM</option><option value="24">Dedicated GPU — 24 GB+ VRAM</option><option value="apple">Apple Silicon unified memory</option></select></div>
+      <div class="ollama-field"><label for="ollama-goal">Primary use</label><select id="ollama-goal"><option value="chat">Chat and learning</option><option value="code">Coding assistant</option><option value="rag">RAG and document Q&A</option><option value="vision">Vision / multimodal</option></select></div>
+      <button class="ollama-btn ollama-btn-primary" id="ollama-estimate" type="button">Estimate my starting point</button>
+      <div class="ollama-result" id="ollama-hardware-result">Select your hardware and use case to see a cautious starting recommendation.</div>
+    </div>
+    <div class="ollama-panel">
+      <h3>Indicative planning profiles</h3>
+      <p><strong>8 GB RAM:</strong> begin with small quantized models; close memory-heavy applications.</p>
+      <p><strong>16 GB RAM:</strong> suitable for learning and experimenting with compact models; performance depends heavily on CPU/GPU.</p>
+      <p><strong>32 GB RAM:</strong> more flexibility for larger models, longer contexts and local services.</p>
+      <p><strong>64 GB+ RAM:</strong> useful for larger experiments, multiple services and heavier workflows.</p>
+      <p><strong>GPU:</strong> VRAM, supported acceleration backend, memory bandwidth and model quantization all matter.</p>
+      <p class="ollama-note">Actual requirements vary by model architecture, quantization, context length, operating system and concurrent workload. Check model-specific guidance before downloading.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ollama-section" id="ollama-architecture">
+  <div class="ollama-section-head"><div><h2>Understand the local AI architecture</h2><p>Separate the model runtime, user interface, retrieval layer and application logic.</p></div></div>
+  <div class="ollama-panel">
+    <h3>A typical local AI stack</h3>
+    <div class="ollama-architecture">
+      <div class="ollama-archbox"><span>🧑‍💻</span>User / Developer</div><div class="ollama-arrow">→</div>
+      <div class="ollama-archbox"><span>💬</span>Chat UI / App</div><div class="ollama-arrow">→</div>
+      <div class="ollama-archbox"><span>🦙</span>Ollama Runtime</div>
+    </div>
+    <div class="ollama-architecture">
+      <div class="ollama-archbox"><span>📄</span>Documents</div><div class="ollama-arrow">→</div>
+      <div class="ollama-archbox"><span>🧩</span>Chunking + Embeddings</div><div class="ollama-arrow">→</div>
+      <div class="ollama-archbox"><span>🗃️</span>Vector Database</div><div class="ollama-arrow">→</div>
+      <div class="ollama-archbox"><span>🔎</span>Retriever</div><div class="ollama-arrow">→</div>
+      <div class="ollama-archbox"><span>🤖</span>LLM Answer</div>
+    </div>
+    <p class="ollama-note">The RAG flow is illustrative. Real applications may combine reranking, metadata filters, access controls, query rewriting, citations and evaluation.</p>
+  </div>
+  <div class="ollama-two" style="margin-top:14px">
+    <div class="ollama-panel"><h3>RAG: Retrieval-Augmented Generation</h3><p>RAG retrieves relevant passages from your own content and supplies them as context to a language model. Typical components include document ingestion, chunking, embeddings, vector search, optional reranking and answer generation.</p></div>
+    <div class="ollama-panel"><h3>AI agents</h3><p>An agent can plan steps and call tools such as APIs, search, databases or scripts. Keep tool permissions narrow, validate outputs, log actions and require approval for consequential operations.</p></div>
+  </div>
+</section>
+
+<section class="ollama-section" id="ollama-tutorials">
+  <div class="ollama-section-head"><div><h2>Hands-on tutorials</h2><p>Follow these project paths from a basic local assistant to production-minded AI applications.</p></div></div>
+  <div class="ollama-roadmap">
+    <details open><summary>01 · Ollama + Open WebUI</summary><ul><li>Install Ollama and pull a suitable model.</li><li>Install Open WebUI using its current official instructions.</li><li>Connect the Ollama service and select a model.</li><li>Configure accounts, network exposure and persistent storage safely.</li></ul><a href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener">Project documentation ↗</a></details>
+    <details><summary>02 · Ollama + AnythingLLM</summary><ul><li>Install the desktop or server edition.</li><li>Configure Ollama as the LLM provider.</li><li>Select an embedding provider and vector storage.</li><li>Create a workspace and ingest test documents.</li><li>Check citations and retrieval quality.</li></ul><a href="https://github.com/Mintplex-Labs/anything-llm" target="_blank" rel="noopener">Project documentation ↗</a></details>
+    <details><summary>03 · Local coding assistant</summary><ul><li>Install a compatible editor extension or coding client.</li><li>Configure the model provider and local endpoint.</li><li>Choose a coding model appropriate for your hardware.</li><li>Review every proposed code change before applying it.</li></ul><a href="https://github.com/continuedev/continue" target="_blank" rel="noopener">Continue project ↗</a></details>
+    <details><summary>04 · Build a RAG app</summary><ul><li>Collect a small set of non-sensitive sample documents.</li><li>Parse, chunk and embed the content.</li><li>Store vectors in Chroma, Qdrant or another vector database.</li><li>Retrieve passages and send them to Ollama.</li><li>Evaluate groundedness and citation accuracy.</li></ul><a href="https://docs.trychroma.com/" target="_blank" rel="noopener">Chroma documentation ↗</a></details>
+    <details><summary>05 · Build an AI workflow</summary><ul><li>Explore Dify or n8n for workflow orchestration.</li><li>Connect a model and approved tools.</li><li>Add input validation, retries and error handling.</li><li>Log actions and test failure cases.</li></ul><a href="https://github.com/langgenius/dify" target="_blank" rel="noopener">Dify project ↗</a></details>
+    <details><summary>06 · Java / Spring AI integration</summary><ul><li>Create a Spring Boot application.</li><li>Add the appropriate Spring AI Ollama starter for your Spring AI version.</li><li>Configure the local Ollama base URL and model.</li><li>Build chat, streaming and embedding endpoints.</li><li>Add timeouts, validation, observability and tests.</li></ul><a href="https://docs.spring.io/spring-ai/reference/" target="_blank" rel="noopener">Spring AI reference ↗</a></details>
+  </div>
+</section>
+
+<section class="ollama-section" id="ollama-api">
+  <div class="ollama-section-head"><div><h2>Ollama API playground</h2><p>Explore common local API request shapes. This section displays examples only and does not send requests automatically.</p></div></div>
+  <div class="ollama-panel">
+    <div class="ollama-tabs" id="ollama-api-tabs">
+      <button class="ollama-tab active" data-api="chat">Chat</button><button class="ollama-tab" data-api="generate">Generate</button><button class="ollama-tab" data-api="embed">Embeddings</button><button class="ollama-tab" data-api="tags">List models</button><button class="ollama-tab" data-api="pull">Pull model</button>
+    </div>
+    <div class="ollama-copyrow"><span id="ollama-api-title">POST /api/chat</span><button class="ollama-copy" id="ollama-copy-api">Copy example</button></div>
+    <pre class="ollama-code" id="ollama-api-code" style="white-space:pre-wrap"></pre>
+    <p class="ollama-note">Default local API address is commonly http://localhost:11434. Confirm the current API documentation for exact request fields and behavior. Browser calls may be blocked by CORS or network settings. Do not expose an unauthenticated local model endpoint to the public internet.</p>
+    <p><a href="https://github.com/ollama/ollama/blob/main/docs/api.md" target="_blank" rel="noopener">Official API documentation ↗</a></p>
+  </div>
+  <div class="ollama-two" style="margin-top:14px">
+    <div class="ollama-panel"><h3>Python example</h3><div class="ollama-copyrow"><span>OLLAMA PYTHON PACKAGE</span><button class="ollama-copy" data-copy="import ollama&#10;&#10;response = ollama.chat(&#10;    model='llama3.2',&#10;    messages=[{'role': 'user', 'content': 'Explain RAG'}]&#10;)&#10;print(response['message']['content'])">Copy</button></div><div class="ollama-code">import ollama<br><br>response = ollama.chat(<br>    model='llama3.2',<br>    messages=[{'role': 'user', 'content': 'Explain RAG'}]<br>)<br>print(response['message']['content'])</div><p><a href="https://github.com/ollama/ollama-python" target="_blank" rel="noopener">Python SDK ↗</a></p></div>
+    <div class="ollama-panel"><h3>Java / Spring AI</h3><p>Spring AI offers model-provider abstractions and Ollama integration. Dependency coordinates and configuration properties are version-specific.</p><div class="ollama-code">spring.ai.ollama.base-url=http://localhost:11434<br>spring.ai.ollama.chat.options.model=llama3.2</div><p>Use the matching starter and property names from the Spring AI reference for the version in your project.</p><a href="https://docs.spring.io/spring-ai/reference/api/chat/ollama-chat.html" target="_blank" rel="noopener">Ollama chat integration ↗</a></div>
+  </div>
+</section>
+
+<section class="ollama-section" id="ollama-roadmap">
+  <div class="ollama-section-head"><div><h2>Your local AI learning path</h2><p>A practical progression for developers, testers and technology learners.</p></div></div>
+  <div class="ollama-roadmap">
+    <details open><summary>Level 1 · Foundations</summary><ul><li>Understand LLMs, tokens, context and quantization.</li><li>Install Ollama and run a small model.</li><li>Learn prompts, system messages and model tags.</li></ul></details>
+    <details><summary>Level 2 · User applications</summary><ul><li>Connect Open WebUI or AnythingLLM.</li><li>Compare model quality and response speed.</li><li>Learn local data and privacy boundaries.</li></ul></details>
+    <details><summary>Level 3 · Developer tools</summary><ul><li>Use coding assistants with local models.</li><li>Call chat and embedding APIs.</li><li>Build a small Python or Java integration.</li></ul></details>
+    <details><summary>Level 4 · RAG systems</summary><ul><li>Parse documents and create chunks.</li><li>Generate embeddings and store vectors.</li><li>Implement retrieval, citations and evaluation.</li></ul></details>
+    <details><summary>Level 5 · Agents and workflows</summary><ul><li>Understand tool calling and agent loops.</li><li>Build controlled workflows.</li><li>Add permissions, logging and human approval.</li></ul></details>
+    <details><summary>Level 6 · Production readiness</summary><ul><li>Measure latency, throughput and quality.</li><li>Secure endpoints and stored documents.</li><li>Monitor cost, resource use and failures.</li></ul></details>
+  </div>
+</section>
+
+<section class="ollama-section" id="ollama-troubleshooting">
+  <div class="ollama-section-head"><div><h2>Troubleshooting checklist</h2><p>Common checks when a local model or connected app does not work.</p></div></div>
+  <div class="ollama-panel">
+    <details><summary>Ollama command is not recognized</summary><p>Confirm installation, restart the terminal, and check that the installer added Ollama to the system PATH. Use the official installation guide for your operating system.</p></details>
+    <details><summary>Model download is slow or fails</summary><p>Check connectivity, available disk space, proxy/firewall rules and the exact model tag. Retry using a stable connection and consult the model library status.</p></details>
+    <details><summary>Model is too slow or runs out of memory</summary><p>Try a smaller model or lower-memory quantization, reduce context length, close other applications and check whether GPU acceleration is active. Monitor memory use with your operating system tools.</p></details>
+    <details><summary>Web UI cannot connect to Ollama</summary><p>Check whether Ollama is running, confirm the correct host and port from the UI's deployment environment, and review Docker networking. “localhost” inside a container refers to that container, not necessarily the host computer.</p></details>
+    <details><summary>API request fails from a browser</summary><p>Check the endpoint, request method, JSON body, CORS policy and browser console. Prefer a backend proxy for web applications rather than exposing a local endpoint directly.</p></details>
+    <details><summary>RAG answers are inaccurate</summary><p>Inspect parsed text, chunk boundaries, embedding model, top-k retrieval, metadata filters and reranking. Evaluate retrieved passages separately from the generated answer.</p></details>
+  </div>
+</section>
+</main>
+</div>
+
+<footer class="ollama-footer"><span>© RBUtech · Ideas. Solutions. Growth.</span><span>Independent learning resource. Always review official project documentation, licenses and security guidance.</span></footer>
+</div>
+
+<div class="ollama-modal" id="ollama-modal" role="dialog" aria-modal="true" aria-labelledby="ollama-modal-title">
+  <div class="ollama-modal-card"><div class="ollama-modal-head"><h2 id="ollama-modal-title">Application</h2><button class="ollama-close" id="ollama-modal-close" aria-label="Close">✕</button></div><div id="ollama-modal-body"></div></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const apps = [
+{name:"Ollama",cat:"Model runtime",icon:"🦙",desc:"Run and manage large language models locally through a simple runtime and CLI.",compat:"Core runtime",kind:"native",url:"https://ollama.com/",repo:"https://github.com/ollama/ollama",setup:"Install Ollama, then use `ollama pull model-name` and `ollama run model-name`.",platform:"Windows, macOS and Linux support; confirm current release notes.",features:"Local inference, model management, CLI and HTTP API."},
+{name:"Open WebUI",cat:"Chat interfaces",icon:"💬",desc:"Self-hosted web interface for interacting with local and supported cloud model providers.",compat:"Ollama integration",kind:"native",url:"https://github.com/open-webui/open-webui",repo:"https://github.com/open-webui/open-webui",setup:"Follow the official Docker or manual installation guide, then configure the Ollama connection.",platform:"Self-hosted; check current deployment requirements.",features:"Chat UI, model connections, knowledge and user management features."},
+{name:"AnythingLLM",cat:"RAG & documents",icon:"📚",desc:"Workspace-oriented AI application for chatting with documents and connecting model providers.",compat:"Ollama integration",kind:"native",url:"https://github.com/Mintplex-Labs/anything-llm",repo:"https://github.com/Mintplex-Labs/anything-llm",setup:"Install the desktop or Docker edition and select Ollama in provider settings.",platform:"Desktop and self-hosted options; verify OS support.",features:"Document workspaces, RAG, agents and provider integrations."},
+{name:"LibreChat",cat:"Chat interfaces",icon:"🗨️",desc:"Extensible chat interface supporting multiple AI providers and configurable integrations.",compat:"OpenAI-compatible API",kind:"api",url:"https://github.com/danny-avila/LibreChat",repo:"https://github.com/danny-avila/LibreChat",setup:"Deploy using the official guide and configure a custom endpoint compatible with your Ollama setup.",platform:"Self-hosted; Docker commonly used.",features:"Multi-provider chat, conversation management and extensibility."},
+{name:"LobeChat",cat:"Chat interfaces",icon:"🌐",desc:"Modern chat application with extensible model-provider integrations and plugins.",compat:"Ollama / API integration",kind:"api",url:"https://github.com/lobehub/lobehub",repo:"https://github.com/lobehub/lobehub",setup:"Follow its deployment documentation and configure the supported Ollama provider or endpoint.",platform:"Web deployment; check current support.",features:"Chat interface, assistants and extensible provider ecosystem."},
+{name:"Chatbox",cat:"Chat interfaces",icon:"🧰",desc:"Desktop AI chat client that can connect to different model providers.",compat:"Ollama provider",kind:"native",url:"https://github.com/chatboxai/chatbox",repo:"https://github.com/chatboxai/chatbox",setup:"Install the desktop app and choose Ollama in model provider settings if supported by your version.",platform:"Check current Windows, macOS and Linux releases.",features:"Desktop chat, prompt management and provider selection."},
+{name:"Big-AGI",cat:"Chat interfaces",icon:"🧠",desc:"AI suite focused on chat, assistants and model-provider flexibility.",compat:"Custom provider / API",kind:"api",url:"https://github.com/enricoros/big-AGI",repo:"https://github.com/enricoros/big-AGI",setup:"Review provider configuration and use an Ollama-compatible endpoint where supported.",platform:"Web application; check current deployment guide.",features:"Chat, assistants and model integrations."},
+{name:"Msty",cat:"Chat interfaces",icon:"🪄",desc:"Desktop AI application designed to work with local and online model providers.",compat:"Ollama connection",kind:"native",url:"https://msty.app/",repo:"https://msty.app/",setup:"Install the current desktop build and configure a local Ollama connection.",platform:"Check current desktop OS availability.",features:"Local model workflows and chat-oriented productivity."},
+{name:"Cherry Studio",cat:"Chat interfaces",icon:"🍒",desc:"Desktop AI client with support for multiple model services and assistant workflows.",compat:"Ollama provider",kind:"native",url:"https://github.com/CherryHQ/cherry-studio",repo:"https://github.com/CherryHQ/cherry-studio",setup:"Install the current release and add Ollama as a provider using its setup screen.",platform:"Desktop; consult releases for supported systems.",features:"Multi-provider chat, assistants and knowledge features."},
+{name:"Page Assist",cat:"Productivity",icon:"🧩",desc:"Browser extension that brings local AI model interactions into the browser.",compat:"Ollama integration",kind:"native",url:"https://github.com/n4ze3m/page-assist",repo:"https://github.com/n4ze3m/page-assist",setup:"Install from the official extension instructions and configure your local Ollama endpoint.",platform:"Browser extension; verify supported browsers.",features:"Browser-side assistant and local model access."},
+{name:"Continue",cat:"Coding assistants",icon:"⌨️",desc:"Open-source AI code assistant for IDE workflows, including local model configurations.",compat:"Ollama integration",kind:"native",url:"https://github.com/continuedev/continue",repo:"https://github.com/continuedev/continue",setup:"Install the IDE extension and configure an Ollama model in the current Continue configuration format.",platform:"VS Code and supported IDEs; check docs.",features:"Code completion, chat, edits and model configuration."},
+{name:"Cline",cat:"Coding assistants",icon:"🛠️",desc:"IDE coding agent that can inspect projects and propose or perform development tasks.",compat:"Ollama / compatible providers",kind:"api",url:"https://github.com/cline/cline",repo:"https://github.com/cline/cline",setup:"Install the extension and configure a supported local provider/model. Review tool permissions carefully.",platform:"VS Code extension.",features:"Agentic coding, tool use and project-aware tasks."},
+{name:"Aider",cat:"Coding assistants",icon:"🧑‍💻",desc:"Terminal-based AI pair programming tool that edits code repositories with version-control awareness.",compat:"Ollama integration",kind:"native",url:"https://github.com/Aider-AI/aider",repo:"https://github.com/Aider-AI/aider",setup:"Install Aider and follow its Ollama model configuration guide; test with a small repository first.",platform:"Python-based CLI.",features:"Repository-aware coding, diffs and Git workflow."},
+{name:"Open Interpreter",cat:"Coding assistants",icon:"🖥️",desc:"Natural-language interface for executing code and working with a computer environment.",compat:"Local model options",kind:"independent",url:"https://github.com/OpenInterpreter/open-interpreter",repo:"https://github.com/OpenInterpreter/open-interpreter",setup:"Install using official instructions and select a supported local model configuration.",platform:"Python; verify current OS requirements.",features:"Code execution and computer-use workflows. Use strict sandboxing."},
+{name:"Void",cat:"Coding assistants",icon:"🪟",desc:"Open-source AI code editor project with a focus on flexible model connections.",compat:"Local model configuration",kind:"independent",url:"https://github.com/voideditor/void",repo:"https://github.com/voideditor/void",setup:"Review project status and installation instructions before adopting; availability may change.",platform:"Check current repository releases.",features:"AI-assisted code editing and provider configuration."},
+{name:"Dify",cat:"Agents & workflows",icon:"🔀",desc:"Platform for building LLM applications, workflows, knowledge bases and agent experiences.",compat:"Ollama provider options",kind:"native",url:"https://github.com/langgenius/dify",repo:"https://github.com/langgenius/dify",setup:"Deploy using the official guide and configure a local model provider where supported.",platform:"Self-hosted; Docker deployment documented.",features:"Visual workflows, RAG, tools, APIs and app management."},
+{name:"n8n",cat:"Agents & workflows",icon:"🔗",desc:"Workflow automation platform that can connect AI models, APIs and business applications.",compat:"Ollama node / API",kind:"api",url:"https://github.com/n8n-io/n8n",repo:"https://github.com/n8n-io/n8n",setup:"Deploy n8n and configure the Ollama integration or HTTP Request node.",platform:"Self-hosted and hosted offerings.",features:"Workflow automation, integrations and AI orchestration."},
+{name:"CrewAI",cat:"Agents & workflows",icon:"👥",desc:"Framework for orchestrating role-based AI agents and task workflows.",compat:"Ollama model configuration",kind:"api",url:"https://github.com/crewAIInc/crewAI",repo:"https://github.com/crewAIInc/crewAI",setup:"Install the framework and configure a supported local model provider.",platform:"Python framework.",features:"Agent roles, tasks, tools and process orchestration."},
+{name:"AutoGPT",cat:"Agents & workflows",icon:"🤖",desc:"Open-source platform and framework for building AI agents and automated workflows.",compat:"Provider dependent",kind:"independent",url:"https://github.com/Significant-Gravitas/AutoGPT",repo:"https://github.com/Significant-Gravitas/AutoGPT",setup:"Check the current product architecture and provider support before setup.",platform:"Self-hosted components; check current docs.",features:"Agent workflows and automation."},
+{name:"LangChain",cat:"Developer frameworks",icon:"🦜",desc:"Framework ecosystem for composing LLM applications, tools, retrieval and agent workflows.",compat:"Ollama integrations",kind:"native",url:"https://github.com/langchain-ai/langchain",repo:"https://github.com/langchain-ai/langchain",setup:"Use the current Ollama integration package and follow the matching language documentation.",platform:"Python and JavaScript ecosystems.",features:"Chains, tools, retrieval, agents and model abstractions."},
+{name:"LlamaIndex",cat:"Developer frameworks",icon:"🦙",desc:"Data framework for connecting private data sources to LLM applications and RAG systems.",compat:"Ollama integrations",kind:"native",url:"https://github.com/run-llama/llama_index",repo:"https://github.com/run-llama/llama_index",setup:"Install the relevant Ollama integration and follow its current model and embedding examples.",platform:"Python and TypeScript ecosystems.",features:"Data connectors, indexing, retrieval and agents."},
+{name:"Haystack",cat:"Developer frameworks",icon:"🌾",desc:"Framework for building search, RAG and agentic AI pipelines.",compat:"Local model components",kind:"api",url:"https://github.com/deepset-ai/haystack",repo:"https://github.com/deepset-ai/haystack",setup:"Install Haystack and configure supported local model components or API adapters.",platform:"Python framework.",features:"Composable pipelines, retrieval, evaluation and agents."},
+{name:"Spring AI",cat:"Developer frameworks",icon:"🌱",desc:"Spring ecosystem project for integrating AI models, vector stores and tools into Java applications.",compat:"Ollama integration",kind:"native",url:"https://github.com/spring-projects/spring-ai",repo:"https://github.com/spring-projects/spring-ai",setup:"Add the Ollama starter matching your Spring AI release and configure its base URL/model.",platform:"Java / Spring Boot.",features:"Chat, embeddings, tool calling, RAG and model abstractions."},
+{name:"LangChain4j",cat:"Developer frameworks",icon:"☕",desc:"Java library for integrating LLMs, embeddings, tools and retrieval into applications.",compat:"Ollama integration",kind:"native",url:"https://github.com/langchain4j/langchain4j",repo:"https://github.com/langchain4j/langchain4j",setup:"Use the current Ollama module and follow its Java examples.",platform:"Java.",features:"AI services, chat memory, tools and RAG."},
+{name:"Ollama Python",cat:"Developer frameworks",icon:"🐍",desc:"Official Python client library for interacting with the Ollama API.",compat:"Official Ollama SDK",kind:"native",url:"https://github.com/ollama/ollama-python",repo:"https://github.com/ollama/ollama-python",setup:"Install the package using the current README instructions.",platform:"Python.",features:"Python API client for chat, generation and other API operations."},
+{name:"Ollama JavaScript",cat:"Developer frameworks",icon:"🟨",desc:"Official JavaScript/TypeScript client library for Ollama.",compat:"Official Ollama SDK",kind:"native",url:"https://github.com/ollama/ollama-js",repo:"https://github.com/ollama/ollama-js",setup:"Install the package and follow the current client examples.",platform:"JavaScript / TypeScript.",features:"Programmatic access to Ollama from JS applications."},
+{name:"LiteLLM",cat:"Developer frameworks",icon:"⚡",desc:"Unified interface and proxy for calling multiple LLM providers through a common API.",compat:"Ollama provider",kind:"api",url:"https://github.com/BerriAI/litellm",repo:"https://github.com/BerriAI/litellm",setup:"Configure the Ollama model/provider in LiteLLM using its current documentation.",platform:"Python; proxy deployment options.",features:"Provider abstraction, routing, budgets and observability integrations."},
+{name:"Chroma",cat:"Vector databases",icon:"🎨",desc:"Open-source vector database commonly used for semantic search and RAG prototypes.",compat:"Independent local component",kind:"independent",url:"https://github.com/chroma-core/chroma",repo:"https://github.com/chroma-core/chroma",setup:"Install the current Chroma package or server and connect an embedding model.",platform:"Python and server options.",features:"Vector storage, similarity search and metadata filtering."},
+{name:"Qdrant",cat:"Vector databases",icon:"🔎",desc:"Vector search engine with filtering and deployment options for retrieval applications.",compat:"Independent local component",kind:"independent",url:"https://github.com/qdrant/qdrant",repo:"https://github.com/qdrant/qdrant",setup:"Run locally or with Docker and configure an embedding pipeline.",platform:"Docker and multiple deployment options.",features:"Vector search, payload filters and collections."},
+{name:"Milvus",cat:"Vector databases",icon:"🗂️",desc:"Vector database designed for large-scale similarity search and AI retrieval.",compat:"Independent local component",kind:"independent",url:"https://github.com/milvus-io/milvus",repo:"https://github.com/milvus-io/milvus",setup:"Follow the current standalone or Docker Compose installation guide.",platform:"Self-hosted and cloud options.",features:"Vector indexing, similarity search and scalable retrieval."},
+{name:"Weaviate",cat:"Vector databases",icon:"🧊",desc:"Vector database supporting semantic search, hybrid search and AI data applications.",compat:"Independent local component",kind:"independent",url:"https://github.com/weaviate/weaviate",repo:"https://github.com/weaviate/weaviate",setup:"Deploy locally and configure vectorization according to the current documentation.",platform:"Docker and other deployment options.",features:"Vector and hybrid search, schema and data APIs."},
+{name:"FAISS",cat:"Vector databases",icon:"📐",desc:"Library for efficient similarity search and clustering of dense vectors.",compat:"Independent local component",kind:"independent",url:"https://github.com/facebookresearch/faiss",repo:"https://github.com/facebookresearch/faiss",setup:"Install the appropriate CPU or GPU build and integrate it into your application.",platform:"C++ and Python; platform/build support varies.",features:"Vector indexing and nearest-neighbor search."},
+{name:"PostgreSQL + pgvector",cat:"Vector databases",icon:"🐘",desc:"Store vectors alongside relational data using the pgvector PostgreSQL extension.",compat:"Independent local component",kind:"independent",url:"https://github.com/pgvector/pgvector",repo:"https://github.com/pgvector/pgvector",setup:"Install PostgreSQL with pgvector and create a vector column matching your embedding dimensions.",platform:"PostgreSQL extension.",features:"Vector similarity search and SQL-based data workflows."},
+{name:"RAGFlow",cat:"RAG & documents",icon:"📑",desc:"Open-source RAG engine focused on document understanding and retrieval workflows.",compat:"Provider/configuration dependent",kind:"api",url:"https://github.com/infiniflow/ragflow",repo:"https://github.com/infiniflow/ragflow",setup:"Deploy with the official instructions and configure supported LLM and embedding services.",platform:"Self-hosted; review resource requirements.",features:"Document parsing, knowledge bases and RAG pipelines."},
+{name:"MaxKB",cat:"RAG & documents",icon:"📂",desc:"Knowledge-base Q&A and workflow platform for building AI assistants over private content.",compat:"Model provider dependent",kind:"api",url:"https://github.com/1Panel-dev/MaxKB",repo:"https://github.com/1Panel-dev/MaxKB",setup:"Follow its current installation guide and configure an available local model provider.",platform:"Self-hosted; check release requirements.",features:"Knowledge bases, Q&A and workflow capabilities."},
+{name:"Onyx",cat:"Search & research",icon:"🧭",desc:"Open-source enterprise search and AI assistant project for searching connected knowledge sources.",compat:"Provider dependent",kind:"independent",url:"https://github.com/onyx-dot-app/onyx",repo:"https://github.com/onyx-dot-app/onyx",setup:"Deploy using current docs and configure the model provider and connectors.",platform:"Self-hosted; review deployment requirements.",features:"Search, connectors and knowledge assistant workflows."},
+{name:"Perplexica",cat:"Search & research",icon:"🔍",desc:"Open-source AI-powered search interface that can use configurable model providers.",compat:"Ollama configuration",kind:"native",url:"https://github.com/ItzCrazyKns/Perplexica",repo:"https://github.com/ItzCrazyKns/Perplexica",setup:"Deploy using official instructions and configure Ollama and a supported search provider.",platform:"Self-hosted web application.",features:"Search-assisted answers and source-oriented research."},
+{name:"ComfyUI",cat:"Image & media AI",icon:"🖼️",desc:"Node-based interface for building image-generation and diffusion workflows.",compat:"Independent local AI tool",kind:"independent",url:"https://github.com/comfyanonymous/ComfyUI",repo:"https://github.com/comfyanonymous/ComfyUI",setup:"Install ComfyUI and compatible model files following the official guide; it is separate from Ollama.",platform:"Local desktop/server; GPU support depends on backend.",features:"Visual node workflows for image and media generation."},
+{name:"AUTOMATIC1111",cat:"Image & media AI",icon:"🎨",desc:"Popular web UI for Stable Diffusion image-generation workflows.",compat:"Independent local AI tool",kind:"independent",url:"https://github.com/AUTOMATIC1111/stable-diffusion-webui",repo:"https://github.com/AUTOMATIC1111/stable-diffusion-webui",setup:"Follow the repository's platform-specific installation guide and model instructions.",platform:"Local web UI; GPU compatibility varies.",features:"Text-to-image, image-to-image and extensions."},
+{name:"InvokeAI",cat:"Image & media AI",icon:"🖌️",desc:"Creative AI image-generation application with a workflow-oriented interface.",compat:"Independent local AI tool",kind:"independent",url:"https://github.com/invoke-ai/InvokeAI",repo:"https://github.com/invoke-ai/InvokeAI",setup:"Install from the official documentation and acquire compatible model weights.",platform:"Check current supported systems and hardware.",features:"Image generation, canvas and creative workflows."},
+{name:"Fooocus",cat:"Image & media AI",icon:"✨",desc:"Image-generation interface designed to simplify Stable Diffusion XL workflows.",compat:"Independent local AI tool",kind:"independent",url:"https://github.com/lllyasviel/Fooocus",repo:"https://github.com/lllyasviel/Fooocus",setup:"Check repository maintenance status and install instructions before choosing it for a new deployment.",platform:"Local application; requirements depend on model and hardware.",features:"Simplified image generation workflows."},
+{name:"Whisper",cat:"Speech & audio AI",icon:"🎙️",desc:"OpenAI's speech recognition model family for transcription and speech-related tasks.",compat:"Independent local AI tool",kind:"independent",url:"https://github.com/openai/whisper",repo:"https://github.com/openai/whisper",setup:"Install the package and required dependencies according to the official repository.",platform:"Python; CPU/GPU execution options.",features:"Speech-to-text and multilingual transcription."},
+{name:"faster-whisper",cat:"Speech & audio AI",icon:"⚡",desc:"Optimized Whisper implementation using CTranslate2 for faster transcription.",compat:"Independent local AI tool",kind:"independent",url:"https://github.com/SYSTRAN/faster-whisper",repo:"https://github.com/SYSTRAN/faster-whisper",setup:"Install the package and select an appropriate compute type.",platform:"Python; CPU and GPU options.",features:"Efficient speech recognition and transcription."},
+{name:"whisper.cpp",cat:"Speech & audio AI",icon:"🎧",desc:"C/C++ implementation of Whisper for efficient local speech recognition.",compat:"Independent local AI tool",kind:"independent",url:"https://github.com/ggml-org/whisper.cpp",repo:"https://github.com/ggml-org/whisper.cpp",setup:"Build or download a supported release and obtain a compatible model file.",platform:"Multiple platforms; check build instructions.",features:"Local transcription with CPU and accelerator backends."},
+{name:"Piper",cat:"Speech & audio AI",icon:"🗣️",desc:"Fast local neural text-to-speech system and voice tooling.",compat:"Independent local AI tool",kind:"independent",url:"https://github.com/rhasspy/piper",repo:"https://github.com/rhasspy/piper",setup:"Review the current project status and successor/maintained distribution guidance before installation.",platform:"Local TTS; voice and platform availability vary.",features:"Offline text-to-speech."},
+{name:"OpenVoice",cat:"Speech & audio AI",icon:"🔊",desc:"Open-source voice cloning and multilingual voice generation research toolkit.",compat:"Independent local AI tool",kind:"independent",url:"https://github.com/myshell-ai/OpenVoice",repo:"https://github.com/myshell-ai/OpenVoice",setup:"Follow the repository setup, model download and responsible-use guidance.",platform:"Python and model dependencies.",features:"Voice style control and speech generation; use only authorized voice data."},
+{name:"Langfuse",cat:"Observability & evaluation",icon:"📈",desc:"Open-source LLM engineering platform for tracing, evaluation and prompt management.",compat:"Framework/API instrumentation",kind:"independent",url:"https://github.com/langfuse/langfuse",repo:"https://github.com/langfuse/langfuse",setup:"Deploy or use its supported hosting option and instrument your AI application.",platform:"Self-hosted and hosted options.",features:"Tracing, prompts, datasets and evaluation."},
+{name:"Opik",cat:"Observability & evaluation",icon:"🧪",desc:"Open-source platform for tracing, evaluating and improving LLM applications.",compat:"Framework/API instrumentation",kind:"independent",url:"https://github.com/comet-ml/opik",repo:"https://github.com/comet-ml/opik",setup:"Follow the current quickstart and instrument the application or framework you use.",platform:"Self-hosted and hosted options.",features:"LLM traces, evaluations and experiment workflows."},
+{name:"OpenLIT",cat:"Observability & evaluation",icon:"🔭",desc:"Open-source observability tooling for AI applications and LLM operations.",compat:"Framework/API instrumentation",kind:"independent",url:"https://github.com/openlit/openlit",repo:"https://github.com/openlit/openlit",setup:"Install the supported instrumentation and configure your telemetry backend.",platform:"Python/JS and deployment options; check docs.",features:"Tracing, metrics and AI observability."},
+{name:"AppFlowy",cat:"Productivity",icon:"📝",desc:"Open-source workspace and productivity application with local-first options.",compat:"Independent productivity app",kind:"independent",url:"https://github.com/AppFlowy-IO/AppFlowy",repo:"https://github.com/AppFlowy-IO/AppFlowy",setup:"Install the desktop app or self-hosted services and review available AI integrations.",platform:"Desktop and self-hosted options.",features:"Notes, docs, tasks and workspace organization."},
+{name:"Obsidian",cat:"Productivity",icon:"💎",desc:"Knowledge-management application with a local Markdown vault and community plugin ecosystem.",compat:"Community plugins may connect to local models",kind:"independent",url:"https://obsidian.md/",repo:"https://obsidian.md/",setup:"Install Obsidian and evaluate individual community plugins for local model connectivity.",platform:"Windows, macOS, Linux and mobile.",features:"Local notes, linking and extensible knowledge management."},
+{name:"OpenClaw",cat:"Agents & workflows",icon:"🦞",desc:"Open-source personal AI assistant/agent project; review security posture and project documentation carefully.",compat:"Provider dependent",kind:"independent",url:"https://github.com/openclaw/openclaw",repo:"https://github.com/openclaw/openclaw",setup:"Review the official repository, permissions, integrations and security model before running.",platform:"Check current supported deployment options.",features:"Personal assistant and agent integrations; treat tool access as privileged."},
+{name:"Semantic Kernel",cat:"Developer frameworks",icon:"🧠",desc:"Microsoft open-source SDK for integrating AI models, plugins and orchestration into applications.",compat:"Connector / OpenAI-compatible options",kind:"api",url:"https://github.com/microsoft/semantic-kernel",repo:"https://github.com/microsoft/semantic-kernel",setup:"Configure a supported connector or compatible endpoint using the SDK version documentation.",platform:".NET, Python and Java support varies by feature.",features:"AI orchestration, plugins and agent abstractions."},
+{name:"R2R",cat:"RAG & documents",icon:"🧱",desc:"Framework and API for retrieval-augmented generation and knowledge graph workflows.",compat:"Provider configuration dependent",kind:"api",url:"https://github.com/SciPhi-AI/R2R",repo:"https://github.com/SciPhi-AI/R2R",setup:"Use current docs to configure LLM, embedding and vector storage providers.",platform:"Self-hosted; check current deployment guide.",features:"RAG APIs, ingestion and retrieval workflows."},
+{name:"Stable Diffusion WebUI Forge",cat:"Image & media AI",icon:"🧵",desc:"Alternative web UI focused on performance and workflow improvements for Stable Diffusion.",compat:"Independent local AI tool",kind:"independent",url:"https://github.com/lllyasviel/stable-diffusion-webui-forge",repo:"https://github.com/lllyasviel/stable-diffusion-webui-forge",setup:"Follow its repository installation and model compatibility instructions.",platform:"Local web UI; GPU support varies.",features:"Image generation and memory/performance-oriented workflows."}
+];
+const categories=["All categories",...new Set(apps.map(a=>a.cat))];
+const grid=document.getElementById("ollama-app-grid"), search=document.getElementById("ollama-search"), chips=document.getElementById("ollama-category-chips");
+let activeCat="All categories", savedOnly=false, favorites=JSON.parse(localStorage.getItem("ollama-favs")||"[]");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderChips(){chips.innerHTML=categories.map(c=>`<button class="ollama-chip ${c===activeCat?"active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");}
+function renderApps(){
+ let q=search.value.toLowerCase().trim(), sort=document.getElementById("ollama-sort").value;
+ let list=apps.filter(a=>(activeCat==="All categories"||a.cat===activeCat)&&(!savedOnly||favorites.includes(a.name))&&(!q||[a.name,a.cat,a.desc,a.compat,a.features].join(" ").toLowerCase().includes(q)));
+ list.sort((a,b)=>sort==="category"?(a.cat+a.name).localeCompare(b.cat+b.name):a.name.localeCompare(b.name));
+ document.getElementById("ollama-results-count").textContent=`${list.length} of ${apps.length} applications`;
+ document.getElementById("ollama-app-count").textContent=apps.length+"+";
+ grid.innerHTML=list.length?list.map(a=>`<article class="ollama-app"><div class="ollama-app-top"><div class="ollama-app-icon">${a.icon}</div><button class="ollama-fav ${favorites.includes(a.name)?"saved":""}" data-fav="${esc(a.name)}" aria-label="Save ${esc(a.name)}">${favorites.includes(a.name)?"★":"☆"}</button></div><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p><div class="ollama-tags"><span class="ollama-tag">${esc(a.cat)}</span><span class="ollama-tag ${a.kind==="native"?"native":""}">${esc(a.compat)}</span></div><div class="ollama-card-actions"><a href="${esc(a.url)}" target="_blank" rel="noopener">Official project ↗</a><button data-details="${esc(a.name)}">View details →</button></div></article>`).join(""):`<div class="ollama-empty">No applications match your search. Try another keyword or category.</div>`;
+}
+renderChips();renderApps();
+chips.addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(!b)return;activeCat=b.dataset.cat;renderChips();renderApps();});
+search.addEventListener("input",renderApps);document.getElementById("ollama-sort").addEventListener("change",renderApps);
+document.getElementById("ollama-favorites-only").addEventListener("click",e=>{savedOnly=!savedOnly;e.currentTarget.classList.toggle("ollama-btn-primary",savedOnly);e.currentTarget.textContent=savedOnly?"★ Showing saved":"☆ Saved";renderApps();});
+grid.addEventListener("click",e=>{
+ let f=e.target.closest("[data-fav]");if(f){let n=f.dataset.fav;favorites=favorites.includes(n)?favorites.filter(x=>x!==n):[...favorites,n];localStorage.setItem("ollama-favs",JSON.stringify(favorites));renderApps();return;}
+ let d=e.target.closest("[data-details]");if(d){let a=apps.find(x=>x.name===d.dataset.details);if(!a)return;document.getElementById("ollama-modal-title").textContent=a.icon+" "+a.name;document.getElementById("ollama-modal-body").innerHTML=`<p>${esc(a.desc)}</p><div class="ollama-modal-meta"><span class="ollama-tag">${esc(a.cat)}</span><span class="ollama-tag">${esc(a.compat)}</span></div><p><strong>What it does</strong><br>${esc(a.features)}</p><p><strong>Getting started</strong><br>${esc(a.setup)}</p><p><strong>Platform notes</strong><br>${esc(a.platform)}</p><p><strong>Official project</strong><br><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.url)} ↗</a></p><p class="ollama-note">Before installing, check the project's current release, license, security advisories, system requirements and model-provider compatibility.</p>`;document.getElementById("ollama-modal").classList.add("open");}
+});
+function closeModal(){document.getElementById("ollama-modal").classList.remove("open");}
+document.getElementById("ollama-modal-close").addEventListener("click",closeModal);
+document.getElementById("ollama-modal").addEventListener("click",e=>{if(e.target.id==="ollama-modal")closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy.replace(/&#10;/g,"\n"));b.textContent="Copied!";setTimeout(()=>b.textContent="Copy",1300);}catch{b.textContent="Select manually";}}));
+document.getElementById("ollama-theme").addEventListener("click",()=>{let root=document.documentElement;root.dataset.ollamaTheme=root.dataset.ollamaTheme==="dark"?"light":"dark";});
+document.querySelectorAll(".ollama-nav button").forEach(b=>b.addEventListener("click",()=>{document.getElementById(b.dataset.target).scrollIntoView({behavior:"smooth"});document.querySelectorAll(".ollama-nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");}));
+document.getElementById("ollama-estimate").addEventListener("click",()=>{
+ let ram=Number(document.getElementById("ollama-ram").value),gpu=document.getElementById("ollama-gpu").value,goal=document.getElementById("ollama-goal").value;
+ let msg=ram<=8?"Begin with compact, quantized models and modest context lengths. Avoid running several AI services simultaneously.":ram<=16?"Start with small-to-medium quantized models. Test memory use before choosing a larger model or running RAG services alongside it.":ram<=32?"You have more room for experimentation with medium-sized quantized models, local interfaces and a small RAG prototype.": "Your system may support larger experiments, but model-specific RAM/VRAM and context requirements still determine what will fit.";
+ if(gpu==="none")msg+=" CPU-only inference is possible, but generation may be slower; prioritize smaller models.";
+ else if(gpu==="apple")msg+=" Apple Silicon unified memory is shared by the system and model; leave headroom for macOS and other applications.";
+ else msg+=` A ${gpu} GB VRAM GPU can accelerate compatible models, but the model must fit available VRAM or use a supported offload strategy.`;
+ if(goal==="rag")msg+=" For RAG, also budget memory for embeddings, vector storage, document parsing and the context sent to the model.";
+ if(goal==="vision")msg+=" For vision tasks, verify that the selected model and client support image inputs.";
+ if(goal==="code")msg+=" Coding workflows benefit from adequate context and a model that follows repository instructions reliably.";
+ document.getElementById("ollama-hardware-result").innerHTML=`<strong>Suggested starting approach</strong><br>${esc(msg)}<br><span class="ollama-note">This is a broad planning estimate, not a compatibility guarantee. Check the exact model's published requirements.</span>`;
+});
+const apiExamples={
+chat:["POST /api/chat",`curl http://localhost:11434/api/chat -d '{\n  "model": "llama3.2",\n  "messages": [\n    {"role": "user", "content": "Explain RAG in simple terms"}\n  ],\n  "stream": false\n}'`],
+generate:["POST /api/generate",`curl http://localhost:11434/api/generate -d '{\n  "model": "llama3.2",\n  "prompt": "Write a Java method to reverse a string",\n  "stream": false\n}'`],
+embed:["POST /api/embed",`curl http://localhost:11434/api/embed -d '{\n  "model": "nomic-embed-text",\n  "input": ["RAG uses retrieval to ground answers."]\n}'`],
+tags:["GET /api/tags",`curl http://localhost:11434/api/tags`],
+pull:["POST /api/pull",`curl http://localhost:11434/api/pull -d '{\n  "name": "llama3.2",\n  "stream": false\n}'`]
+};
+function showApi(key){document.querySelectorAll(".ollama-tab").forEach(b=>b.classList.toggle("active",b.dataset.api===key));document.getElementById("ollama-api-title").textContent=apiExamples[key][0];document.getElementById("ollama-api-code").textContent=apiExamples[key][1];}
+document.getElementById("ollama-api-tabs").addEventListener("click",e=>{let b=e.target.closest("[data-api]");if(b)showApi(b.dataset.api);});
+document.getElementById("ollama-copy-api").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("ollama-api-code").textContent);const copyButton=document.getElementById("ollama-copy-api");copyButton.textContent="Copied!";setTimeout(()=>copyButton.textContent="Copy example",1200);}catch{document.getElementById("ollama-copy-api").textContent="Copy unavailable";}});
+showApi("chat");
+})();
+</script>
+</body>
+</html>
+</main></div>
+<footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">same as all ways</div><div class="footer-copy">© <span id="currentYear"></span> All rights reserved.</div></div><nav class="footer-links" aria-label="Footer navigation"><a href="./python.html">Python</a><a href="./java-tech-stack.html">Java Tech Stack</a><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./converter-tools.html">converter-tools</a><a href="./ollama.html">ollama</a></nav></div></footer>
+</div><script>(function(){const toggle=document.getElementById('menuToggle');const nav=document.getElementById('mainNav');const icon=document.getElementById('menuIcon');function setOpen(open){nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');icon.textContent=open?'×':'☰'}toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));nav.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){setOpen(false)}});window.addEventListener('resize',()=>{if(window.innerWidth>720)setOpen(false)});const path=location.pathname.replace(/\/+$/,'');nav.querySelectorAll('a').forEach(a=>{try{if(new URL(a.href,location.href).pathname.replace(/\/+$/,'')===path)a.setAttribute('aria-current','page')}catch(e){}});document.getElementById('currentYear').textContent=new Date().getFullYear()})();</script>
+</body></html>
