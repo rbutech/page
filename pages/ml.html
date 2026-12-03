@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101828"><title>Machine Leaning</title>
+<style>
+:root{--primary:#5145e5;--primary-dark:#3930b8;--ink:#172033;--muted:#667085;--border:#e6e8ef;--surface:#fff;--background:#f7f8fc;--max:1240px;--radius:18px;--shadow:0 12px 36px rgba(16,24,40,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--background);color:var(--ink);font:16px/1.7 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #a5a0ff;outline-offset:4px}.site{width:100%;min-height:100vh;overflow:clip}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(16px)}.header-inner{max-width:var(--max);min-height:80px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-width:0}.brand-mark{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;border-radius:14px;background:linear-gradient(135deg,#6558f5,#4035bd);color:#fff;font-size:22px;font-weight:800;box-shadow:0 6px 16px rgba(81,69,229,.24)}.site-title{display:block;color:var(--ink);font-size:19px;font-weight:750;line-height:1.3;letter-spacing:-.5px;overflow-wrap:anywhere}.brand-caption{display:block;margin-top:3px;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.7px;text-transform:uppercase}.header-actions{display:flex;align-items:center;gap:14px}.main-nav{display:flex;align-items:center;gap:5px;min-width:0}.main-nav a{display:inline-flex;align-items:center;padding:9px 12px;border-radius:10px;color:#475467;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}.main-nav a:hover,.main-nav a[aria-current=page]{background:#f0efff;color:var(--primary)}.main-nav .sep{display:none}.contact-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:10px 17px;border-radius:11px;background:var(--primary);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}.contact-button:hover{background:var(--primary-dark);transform:translateY(-1px)}.menu-toggle{display:none;width:43px;height:43px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
+.body{display:grid;grid-template-columns:230px minmax(0,1fr);width:100%;max-width:var(--max);margin:0 auto;padding:36px 28px 60px;gap:28px;align-items:start;min-width:0}.body>*{min-width:0}.body.no-sidebar{grid-template-columns:minmax(0,1fr)}.sidebar{position:sticky;top:108px;min-width:0;padding:21px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}.sidebar:empty{display:none}.sidebar:not(:empty)::before{content:"ON THIS PAGE";display:block;margin:0 10px 13px;color:#98a2b3;font-size:10px;font-weight:800;letter-spacing:1.3px}.sidebar a{display:flex;align-items:center;margin:4px 0;padding:10px 11px;border-radius:10px;color:#475467;font-size:13px;font-weight:600;line-height:1.5;text-decoration:none;overflow-wrap:anywhere;transition:background .2s,color .2s}.sidebar a:hover,.sidebar a[aria-current=page]{background:#f0efff;color:var(--primary)}.content{display:block;width:100%;min-width:0;max-width:100%;padding:clamp(32px,5vw,64px);border:1px solid #e8e5ff;border-radius:24px;background:radial-gradient(ellipse at 100% 0%,rgba(170,158,255,.20),transparent 42%),linear-gradient(135deg,#fff 0%,#f7f6ff 100%);box-shadow:var(--shadow);font-size:17px;line-height:1.8;overflow-wrap:break-word;word-break:normal;white-space:normal}.content h1{max-width:100%;margin:0 0 22px;color:#141b34;font-size:clamp(32px,4.5vw,52px);font-weight:780;line-height:1.15;letter-spacing:-1.2px;overflow-wrap:break-word;word-break:normal;white-space:normal}.content h2{max-width:100%;margin:34px 0 14px;color:var(--ink);font-size:clamp(23px,3vw,30px);line-height:1.3;letter-spacing:-.5px;overflow-wrap:break-word;word-break:normal}.content h3{max-width:100%;margin:26px 0 10px;font-size:20px;line-height:1.4;overflow-wrap:break-word;word-break:normal}.content p,.content li{max-width:100%;color:#475467;font-size:17px;line-height:1.85;overflow-wrap:break-word;word-break:normal;white-space:normal}.content a{color:var(--primary);text-underline-offset:3px}.content img{max-width:100%;height:auto;border-radius:12px}.content table{width:100%;max-width:100%;border-collapse:collapse;overflow-wrap:break-word;background:#fff}.content th,.content td{padding:12px;border:1px solid var(--border);text-align:left}.content th{background:#f8f8fc}.content blockquote{margin:20px 0;padding:8px 18px;border-left:4px solid var(--primary);background:#f5f4ff;color:#475467}.content pre{max-width:100%;overflow:auto;padding:16px;border-radius:12px;background:#101828;color:#f8fafc}.content code{overflow-wrap:anywhere;word-break:normal}.site-footer{border-top:1px solid var(--border);background:#fff}.footer-inner{max-width:var(--max);margin:0 auto;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}.footer-brand{color:var(--ink);font-size:13px;font-weight:750}.footer-copy{margin-top:3px;color:var(--muted);font-size:12px}.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-links a{color:#667085;font-size:12px;text-decoration:none}.footer-links a:hover{color:var(--primary)}
+@media(max-width:980px){.header-inner{padding:12px 20px}.header-actions{gap:8px}.main-nav a{padding:8px 9px;font-size:13px}.body{grid-template-columns:190px minmax(0,1fr);gap:18px;padding:22px 20px 40px}.content{padding:32px}}
+@media(max-width:720px){.header-inner{min-height:70px;padding:11px 16px;gap:10px}.brand-mark{width:39px;height:39px;font-size:19px}.site-title{font-size:16px}.brand-caption{font-size:9px}.header-actions{gap:8px}.contact-button{display:none}.menu-toggle{display:grid;place-items:center;flex-shrink:0}.main-nav{display:none;position:absolute;top:100%;left:0;right:0;padding:12px 16px 17px;flex-direction:column;align-items:stretch;gap:4px;border-bottom:1px solid var(--border);background:#fff;box-shadow:0 14px 20px rgba(16,24,40,.06)}.main-nav.is-open{display:flex}.main-nav a{padding:11px 13px;font-size:14px}.body{display:flex;flex-direction:column;gap:16px;padding:16px 14px 30px}.sidebar{position:static;width:100%;padding:12px}.sidebar:not(:empty)::before{margin:0 8px 6px}.sidebar a{display:inline-flex;margin:3px;padding:8px 9px;font-size:12px}.content{width:100%;padding:28px 21px;border-radius:18px}.content h1{font-size:clamp(31px,8vw,42px);letter-spacing:-1.3px}.content p,.content li{font-size:16px}.content table{display:block;overflow-x:auto}.footer-inner{padding:22px 16px;align-items:flex-start;flex-direction:column}.footer-links{gap:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body><div class="site">
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.html" aria-label="Home"><span class="brand-mark" aria-hidden="true">S</span><span><span class="site-title">same as all ways</span><span class="brand-caption">Ideas. Solutions. Growth.</span></span></a><div class="header-actions"><nav class="main-nav" id="mainNav" aria-label="Main navigation"><a href="./python.html">Python</a><a href="./java-tech-stack.html">Java Tech Stack</a><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./converter-tools.html">converter-tools</a><a href="./ollama.html">ollama</a></nav><a class="contact-button" href="./contact.html">Let's Talk ↗</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="mainNav" aria-expanded="false"><span id="menuIcon" aria-hidden="true">☰</span></button></div></div></header>
+<div class="body no-sidebar"><aside class="sidebar" aria-label="Child pages"></aside><main class="content"><h1>Machine Learning</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RBUtech Machine Learning course: concepts, algorithms, Python examples, pretrained models and practical projects.">
+<title>Python Learning - Machine Learning | RBUtech</title>
+<style>
+:root{
+ --ml-primary:#2457a7;--ml-primary-dark:#173e7a;--ml-bg:#f4f7fb;
+ --ml-card:#fff;--ml-text:#243247;--ml-muted:#64748b;
+ --ml-border:#dce5f0;--ml-green:#13845b;--ml-red:#b43c3c;
+ --ml-shadow:0 5px 20px rgba(25,50,90,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:15px}
+body{margin:0;background:var(--ml-bg);color:var(--ml-text);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+.ml-shell{max-width:1600px;margin:auto;padding:18px;
+ display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px}
+.ml-sidebar{position:sticky;top:15px;align-self:start;max-height:calc(100vh - 30px);
+ overflow-y:auto;background:#fff;border:1px solid var(--ml-border);
+ border-radius:15px;padding:17px;box-shadow:var(--ml-shadow)}
+.ml-brand{font-size:1.25rem;font-weight:800;color:var(--ml-primary)}
+.ml-side-sub{font-size:.82rem;color:var(--ml-muted);margin-bottom:18px}
+.ml-progress-wrap{padding:12px;background:#f4f7fc;border-radius:10px;margin-bottom:15px}
+.ml-progress-top{display:flex;justify-content:space-between;font-size:.8rem}
+.ml-progress{height:8px;background:#dce5f0;border-radius:20px;overflow:hidden;margin-top:8px}
+.ml-progress span{display:block;height:100%;width:0;background:var(--ml-primary);transition:width .2s}
+.ml-nav{display:flex;flex-direction:column;gap:3px}
+.ml-nav a{font-size:.86rem;text-decoration:none;color:#40516a;padding:7px 9px;
+ border-radius:7px;display:block}
+.ml-nav a:hover,.ml-nav a.ml-active{background:#eaf1fc;color:var(--ml-primary);font-weight:700}
+.ml-main{min-width:0}
+.ml-hero{background:linear-gradient(135deg,#173e7a,#3678c7);color:#fff;
+ padding:30px;border-radius:16px;margin-bottom:18px;box-shadow:var(--ml-shadow)}
+.ml-kicker{text-transform:uppercase;letter-spacing:1.5px;font-size:.76rem;opacity:.85}
+.ml-hero h1{font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.2;margin:12px 0}
+.ml-hero p{max-width:900px;color:#edf4ff}
+.ml-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.ml-badge{background:#ffffff20;border:1px solid #ffffff55;border-radius:30px;
+ padding:5px 11px;font-size:.78rem}
+.ml-section{background:var(--ml-card);border:1px solid var(--ml-border);
+ border-radius:14px;padding:23px;margin-bottom:17px;box-shadow:var(--ml-shadow)}
+.ml-section h2{font-size:1.35rem;color:var(--ml-primary-dark);margin:0 0 13px;
+ padding-bottom:9px;border-bottom:1px solid var(--ml-border)}
+.ml-section h3{font-size:1.04rem;margin:18px 0 8px;color:#29476e}
+.ml-section p{margin:9px 0}
+.ml-lead{font-size:1.04rem;color:#40516a}
+.ml-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ml-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ml-card{border:1px solid var(--ml-border);border-radius:11px;padding:15px;background:#fff}
+.ml-card h3{margin:0 0 7px}
+.ml-card p{margin:5px 0;font-size:.93rem}
+.ml-callout{border-left:4px solid var(--ml-primary);background:#eef4ff;
+ padding:13px 15px;border-radius:8px;margin:14px 0}
+.ml-warning{border-left-color:#d18a20;background:#fff7e8}
+.ml-success{border-left-color:var(--ml-green);background:#eaf8f1}
+.ml-code-wrap{position:relative;margin:12px 0}
+.ml-code{background:#101d30;color:#e4edf9;padding:17px;border-radius:10px;
+ overflow-x:auto;font: .86rem/1.6 Consolas,Monaco,monospace;white-space:pre}
+.ml-copy{position:absolute;right:8px;top:8px;border:0;border-radius:6px;
+ padding:6px 10px;background:#dbeafe;color:#173e7a;cursor:pointer;font-weight:700}
+.ml-output{background:#edf8f2;border:1px solid #c9e8d5;border-radius:8px;
+ padding:11px;margin:10px 0;font-family:Consolas,monospace;font-size:.88rem}
+.ml-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}
+.ml-table th,.ml-table td{border:1px solid var(--ml-border);padding:9px;text-align:left}
+.ml-table th{background:#edf3fb;color:#24456f}
+.ml-flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
+ padding:15px;background:#f5f8fc;border-radius:10px}
+.ml-node{background:#fff;border:1px solid #b9cbe2;border-radius:9px;
+ padding:10px 13px;text-align:center;font-size:.88rem;font-weight:700}
+.ml-arrow{color:var(--ml-primary);font-weight:900}
+.ml-btn{background:var(--ml-primary);color:#fff;border:0;border-radius:8px;
+ padding:9px 14px;cursor:pointer;font-weight:700;font-size:.9rem}
+.ml-btn:hover{background:var(--ml-primary-dark)}
+.ml-light{background:#eaf0f8;color:#24456f}
+.ml-input{width:100%;max-width:320px;padding:10px;border:1px solid #bac9dc;
+ border-radius:8px;font-size:1rem;margin:5px 0}
+.ml-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.ml-details{border:1px solid var(--ml-border);border-radius:9px;padding:12px;margin:10px 0}
+.ml-details summary{cursor:pointer;font-weight:700;color:#29476e}
+.ml-quiz-q{border:1px solid var(--ml-border);padding:14px;border-radius:10px;margin:12px 0}
+.ml-quiz-q label{display:block;padding:5px;cursor:pointer}
+.ml-feedback{font-weight:700;margin-top:7px}
+.ml-checklist{display:grid;gap:8px}
+.ml-check{display:flex;gap:9px;padding:10px;background:#f7f9fc;
+ border:1px solid var(--ml-border);border-radius:8px}
+.ml-check input{margin-top:5px;accent-color:var(--ml-primary)}
+.ml-muted{color:var(--ml-muted);font-size:.87rem}
+.ml-link{color:#1c5da8;font-weight:700}
+.ml-tree{background:#f3f6fa;border:1px solid var(--ml-border);
+ padding:14px;border-radius:8px;font-family:Consolas,monospace;white-space:pre;overflow:auto}
+.ml-footer{text-align:center;color:var(--ml-muted);padding:22px;font-size:.85rem}
+.ml-section[id],.ml-hero[id]{scroll-margin-top:15px}
+@media(max-width:1000px){
+ .ml-shell{grid-template-columns:1fr;padding:12px}
+ .ml-sidebar{position:relative;top:auto;max-height:none}
+ .ml-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ml-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .ml-grid,.ml-three{grid-template-columns:1fr}
+ .ml-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ml-section{padding:16px}
+ .ml-hero{padding:21px}
+ .ml-table{font-size:.8rem}
+ .ml-table th,.ml-table td{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="ml-shell">
+
+<aside class="ml-sidebar" aria-label="Page navigation">
+ <div class="ml-brand">RBUtech · Python</div>
+ <div class="ml-side-sub">Artificial Intelligence Learning Path · Page 6</div>
+ <div class="ml-progress-wrap">
+  <div class="ml-progress-top"><span>Page reading progress</span><strong id="ml-progress-text">0%</strong></div>
+  <div class="ml-progress" id="ml-progress"><span id="ml-progress-bar"></span></div>
+ </div>
+ <nav class="ml-nav" id="ml-nav">
+  <a href="#ml-intro">Introduction</a>
+  <a href="#ml-objectives">Objectives</a>
+  <a href="#ml-mindmap">Mind map</a>
+  <a href="#ml-ai">AI vs ML vs DL</a>
+  <a href="#ml-workflow">ML workflow</a>
+  <a href="#ml-types">Types of ML</a>
+  <a href="#ml-data">Data fundamentals</a>
+  <a href="#ml-preprocessing">Preprocessing</a>
+  <a href="#ml-supervised">Supervised learning</a>
+  <a href="#ml-regression">Regression</a>
+  <a href="#ml-classification">Classification</a>
+  <a href="#ml-unsupervised">Unsupervised learning</a>
+  <a href="#ml-clustering">Clustering</a>
+  <a href="#ml-dimensions">Dimensionality reduction</a>
+  <a href="#ml-advanced">Advanced algorithms</a>
+  <a href="#ml-evaluation">Model evaluation</a>
+  <a href="#ml-overfit">Overfitting</a>
+  <a href="#ml-deep">Deep learning</a>
+  <a href="#ml-neural">Neural networks</a>
+  <a href="#ml-nlp">NLP and LLMs</a>
+  <a href="#ml-computer-vision">Computer vision</a>
+  <a href="#ml-reinforcement">Reinforcement learning</a>
+  <a href="#ml-python">Python ML toolkit</a>
+  <a href="#ml-example">Interactive ML lab</a>
+  <a href="#ml-models">Pretrained models</a>
+  <a href="#ml-download">Download and run models</a>
+  <a href="#ml-projects">Real-world projects</a>
+  <a href="#ml-deploy">Deployment and MLOps</a>
+  <a href="#ml-responsible">Responsible AI</a>
+  <a href="#ml-exercises">Exercises</a>
+  <a href="#ml-quiz">Quiz</a>
+  <a href="#ml-summary">Summary</a>
+ </nav>
+</aside>
+
+<main class="ml-main">
+
+<header class="ml-hero" id="ml-intro">
+ <div class="ml-kicker">🌈 Python learning path · Page 6 of 6 🌈</div>
+ <h1>Machine Learning — From Fundamentals to Real-World AI Models</h1>
+ <p>Understand machine learning step by step. Learn important algorithms, train models using Python, experiment with pretrained models, and build practical AI applications using real-world datasets.</p>
+ <div class="ml-badges">
+  <span class="ml-badge">Beginner to Advanced</span>
+  <span class="ml-badge">Python Examples</span>
+  <span class="ml-badge">Hands-on Practice</span>
+  <span class="ml-badge">Pretrained Models</span>
+  <span class="ml-badge">Real-world Projects</span>
+ </div>
+</header>
+
+<section class="ml-section">
+ <h2>Welcome: What will you learn?</h2>
+ <p class="ml-lead">Imagine teaching a computer to predict house prices, identify spam emails, recognize objects in images or understand customer messages. Instead of writing every rule manually, we provide examples and allow the computer to learn patterns from data. This is the central idea of Machine Learning.</p>
+ <div class="ml-grid ml-three">
+  <div class="ml-card"><h3>📊 Learn from data</h3><p>Discover patterns and relationships in historical information.</p></div>
+  <div class="ml-card"><h3>🧠 Train models</h3><p>Use algorithms to build a model that makes predictions.</p></div>
+  <div class="ml-card"><h3>🚀 Build applications</h3><p>Use trained models in websites, APIs and business applications.</p></div>
+ </div>
+ <div class="ml-callout ml-warning"><strong>Important distinction:</strong> This webpage contains browser-based demonstrations. Python code examples are educational code to copy and run in your local Python environment. A GitHub Pages website cannot directly execute Python training code on its server.</div>
+</section>
+
+<section class="ml-section" id="ml-objectives">
+ <h2>1. Learning objectives</h2>
+ <p>By completing this chapter, you should be able to:</p>
+ <ul>
+  <li>Explain Artificial Intelligence, Machine Learning and Deep Learning.</li>
+  <li>Understand supervised, unsupervised and reinforcement learning.</li>
+  <li>Identify important machine learning algorithms and their use cases.</li>
+  <li>Prepare datasets and select meaningful features.</li>
+  <li>Train regression and classification models using Python.</li>
+  <li>Evaluate accuracy and understand model performance.</li>
+  <li>Find, download and run existing pretrained models.</li>
+  <li>Understand how machine learning models are deployed in real applications.</li>
+ </ul>
+ <div class="ml-callout"><strong>Recommended background:</strong> Basic Python, variables, functions, lists, dictionaries, loops and basic mathematics. Familiarity with NumPy and Pandas is helpful.</div>
+</section>
+
+<section class="ml-section" id="ml-mindmap">
+ <h2>2. Machine Learning mind map</h2>
+ <div class="ml-flow">
+  <div class="ml-node">Artificial Intelligence</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Machine Learning</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Deep Learning</div>
+ </div>
+ <div class="ml-grid ml-three">
+  <div class="ml-card"><h3>Learning methods</h3><p>Supervised · Unsupervised · Reinforcement · Self-supervised</p></div>
+  <div class="ml-card"><h3>Algorithms</h3><p>Linear Regression · Decision Trees · SVM · KNN · Random Forest · Clustering</p></div>
+  <div class="ml-card"><h3>Applications</h3><p>Finance · Healthcare · Telecom · Retail · NLP · Computer Vision</p></div>
+  <div class="ml-card"><h3>Data</h3><p>Features · Labels · Cleaning · Transformation · Splitting</p></div>
+  <div class="ml-card"><h3>Evaluation</h3><p>Accuracy · Precision · Recall · F1 · RMSE · Validation</p></div>
+  <div class="ml-card"><h3>Production</h3><p>Model files · APIs · Monitoring · Retraining · MLOps</p></div>
+ </div>
+</section>
+
+<section class="ml-section" id="ml-ai">
+ <h2>3. Artificial Intelligence vs Machine Learning vs Deep Learning</h2>
+ <p>These three terms are related, but they do not mean exactly the same thing.</p>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>Artificial Intelligence (AI)</h3><p>A broad field focused on building systems that perform tasks associated with intelligent behaviour, such as reasoning, planning, language understanding and perception.</p><p><strong>Example:</strong> A virtual assistant that answers customer questions.</p></div>
+  <div class="ml-card"><h3>Machine Learning (ML)</h3><p>A branch of AI where systems learn patterns from data and use those patterns to make predictions or decisions.</p><p><strong>Example:</strong> Predicting whether a customer may cancel a subscription.</p></div>
+  <div class="ml-card"><h3>Deep Learning (DL)</h3><p>A branch of ML using neural networks with multiple layers to learn complex patterns, often from large datasets.</p><p><strong>Example:</strong> Recognizing objects in photographs.</p></div>
+  <div class="ml-card"><h3>Generative AI</h3><p>AI systems that generate new content such as text, images, audio, video or code.</p><p><strong>Example:</strong> A language model generating a Java method from a prompt.</p></div>
+ </div>
+ <div class="ml-callout"><strong>Easy way to remember:</strong> AI is the broad field; ML is one way to achieve AI; Deep Learning is one approach within ML; Generative AI focuses on creating new content.</div>
+</section>
+
+<section class="ml-section" id="ml-workflow">
+ <h2>4. Machine Learning workflow</h2>
+ <p>A machine learning project generally follows a repeatable process.</p>
+ <div class="ml-flow">
+  <div class="ml-node">Business problem</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Collect data</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Prepare data</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Train model</div>
+ </div>
+ <div class="ml-flow">
+  <div class="ml-node">Evaluate</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Improve</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Deploy</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Monitor</div>
+ </div>
+ <ol>
+  <li><strong>Define the problem:</strong> What do we want to predict or automate?</li>
+  <li><strong>Collect data:</strong> Obtain relevant historical examples.</li>
+  <li><strong>Prepare data:</strong> Clean missing values and convert data into useful formats.</li>
+  <li><strong>Select an algorithm:</strong> Choose a suitable model for the task.</li>
+  <li><strong>Train:</strong> Let the model learn from training data.</li>
+  <li><strong>Evaluate:</strong> Test how well it performs on unseen data.</li>
+  <li><strong>Deploy:</strong> Make the model available to an application.</li>
+  <li><strong>Monitor:</strong> Check performance as real-world data changes.</li>
+ </ol>
+</section>
+
+<section class="ml-section" id="ml-types">
+ <h2>5. Types of Machine Learning</h2>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>1. Supervised learning</h3><p>Training data contains inputs and known correct answers (labels).</p><p><strong>Example:</strong> Predict house prices using historical house sales.</p></div>
+  <div class="ml-card"><h3>2. Unsupervised learning</h3><p>Training data has no target labels. The model discovers structure or groups.</p><p><strong>Example:</strong> Group customers based on purchasing behaviour.</p></div>
+  <div class="ml-card"><h3>3. Reinforcement learning</h3><p>An agent learns actions through rewards and penalties from an environment.</p><p><strong>Example:</strong> A robot learning to navigate a room.</p></div>
+  <div class="ml-card"><h3>4. Self-supervised learning</h3><p>A system creates learning targets from the data itself.</p><p><strong>Example:</strong> A language model learning to predict missing or next tokens.</p></div>
+ </div>
+ <table class="ml-table">
+  <tr><th>Learning type</th><th>Correct answers available?</th><th>Typical objective</th></tr>
+  <tr><td>Supervised</td><td>Yes</td><td>Predict a known target</td></tr>
+  <tr><td>Unsupervised</td><td>No</td><td>Discover patterns or groups</td></tr>
+  <tr><td>Reinforcement</td><td>Reward signal</td><td>Learn actions through interaction</td></tr>
+  <tr><td>Self-supervised</td><td>Generated from data</td><td>Learn useful representations</td></tr>
+ </table>
+</section>
+
+<section class="ml-section" id="ml-data">
+ <h2>6. Data fundamentals: Features, Labels and Datasets</h2>
+ <p>Data is the foundation of machine learning. A dataset usually contains rows (records) and columns (attributes).</p>
+ <table class="ml-table">
+  <tr><th>Size (sq ft)</th><th>Bedrooms</th><th>Age (years)</th><th>Price (AED)</th></tr>
+  <tr><td>900</td><td>2</td><td>10</td><td>450000</td></tr>
+  <tr><td>1200</td><td>3</td><td>5</td><td>620000</td></tr>
+  <tr><td>1500</td><td>3</td><td>3</td><td>780000</td></tr>
+  <tr><td>1800</td><td>4</td><td>2</td><td>950000</td></tr>
+ </table>
+ <ul>
+  <li><strong>Features (X):</strong> Inputs used to make a prediction, such as size, bedrooms and age.</li>
+  <li><strong>Label / Target (y):</strong> The value we want to predict, such as house price.</li>
+  <li><strong>Sample:</strong> One row or observation.</li>
+  <li><strong>Dataset:</strong> A collection of samples.</li>
+ </ul>
+ <h3>Python example: create a small dataset</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>import pandas as pd
+
+data = {
+    "size": [900, 1200, 1500, 1800],
+    "bedrooms": [2, 3, 3, 4],
+    "age": [10, 5, 3, 2],
+    "price": [450000, 620000, 780000, 950000]
+}
+
+df = pd.DataFrame(data)
+
+print(df.head())
+print(df.describe())</code></pre></div>
+ <p class="ml-muted">The numbers are illustrative training examples, not current property market valuations.</p>
+</section>
+
+<section class="ml-section" id="ml-preprocessing">
+ <h2>7. Data preprocessing and feature engineering</h2>
+ <p>Real-world data is rarely perfect. Preprocessing prepares raw information for model training.</p>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>Missing values</h3><p>Fill missing values or remove unsuitable records.</p></div>
+  <div class="ml-card"><h3>Duplicate records</h3><p>Identify and remove duplicate observations when appropriate.</p></div>
+  <div class="ml-card"><h3>Scaling</h3><p>Bring numerical features to comparable scales.</p></div>
+  <div class="ml-card"><h3>Encoding</h3><p>Convert categories such as city or product type into numerical representations.</p></div>
+  <div class="ml-card"><h3>Feature selection</h3><p>Choose useful input columns and remove irrelevant ones.</p></div>
+  <div class="ml-card"><h3>Feature engineering</h3><p>Create useful new inputs from existing data.</p></div>
+ </div>
+ <h3>Python example: preprocessing with scikit-learn</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>import pandas as pd
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+
+data = pd.DataFrame({
+    "age": [20, 30, None, 40],
+    "salary": [3000, 5000, 4500, 8000]
+})
+
+imputer = SimpleImputer(strategy="mean")
+filled = imputer.fit_transform(data)
+
+scaler = StandardScaler()
+scaled = scaler.fit_transform(filled)
+
+print(scaled)</code></pre></div>
+ <div class="ml-callout ml-warning"><strong>Data leakage:</strong> Never allow information from your test dataset to influence training or preprocessing. Fit transformations on training data and apply them to test data.</div>
+</section>
+
+<section class="ml-section" id="ml-supervised">
+ <h2>8. Supervised learning</h2>
+ <p>In supervised learning, the model receives examples containing both inputs and expected outputs. It learns a relationship between them.</p>
+ <div class="ml-flow">
+  <div class="ml-node">Input features (X)</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Learning algorithm</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Prediction (y)</div>
+ </div>
+ <h3>Example: telecom customer churn</h3>
+ <p>Suppose a telecom company has historical customer records. Each record contains monthly bill, contract type, complaints and whether the customer left.</p>
+ <table class="ml-table">
+  <tr><th>Monthly bill</th><th>Complaints</th><th>Contract</th><th>Churn?</th></tr>
+  <tr><td>150</td><td>0</td><td>Annual</td><td>No</td></tr>
+  <tr><td>400</td><td>4</td><td>Monthly</td><td>Yes</td></tr>
+  <tr><td>250</td><td>1</td><td>Annual</td><td>No</td></tr>
+ </table>
+ <p>The model learns from previous examples and predicts the likelihood of churn for a new customer. The result supports business decisions; it does not prove why a customer will leave.</p>
+</section>
+
+<section class="ml-section" id="ml-regression">
+ <h2>9. Regression algorithms</h2>
+ <p>Regression predicts a continuous numerical value.</p>
+ <p><strong>Examples:</strong> House price, monthly sales, electricity consumption, delivery time and demand forecasting.</p>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>Linear Regression</h3><p>Models a linear relationship between input features and a numerical target.</p></div>
+  <div class="ml-card"><h3>Polynomial Regression</h3><p>Uses polynomial feature relationships to model curved patterns.</p></div>
+  <div class="ml-card"><h3>Ridge Regression</h3><p>Uses L2 regularization to reduce excessively large coefficients.</p></div>
+  <div class="ml-card"><h3>Lasso Regression</h3><p>Uses L1 regularization and can reduce some coefficients to zero.</p></div>
+  <div class="ml-card"><h3>Decision Tree Regressor</h3><p>Predicts values using a sequence of feature-based splits.</p></div>
+  <div class="ml-card"><h3>Random Forest Regressor</h3><p>Combines predictions from multiple decision trees.</p></div>
+ </div>
+ <h3>Linear Regression equation</h3>
+ \[
+ y = mx + c
+ \]
+ <p>Here, x is the input, y is the predicted output, m is the slope and c is the intercept.</p>
+ <h3>Python: house price prediction</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>from sklearn.linear_model import LinearRegression
+
+# Input: house size in square feet
+X = [[800], [1000], [1200], [1500], [1800]]
+
+# Target: illustrative house prices in AED
+y = [400000, 500000, 600000, 750000, 900000]
+
+model = LinearRegression()
+model.fit(X, y)
+
+prediction = model.predict([[1300]])
+
+print("Predicted price:", prediction[0])</code></pre></div>
+ <div class="ml-output">Expected approximate prediction: AED 650,000. The result depends on this small illustrative dataset.</div>
+</section>
+
+<section class="ml-section" id="ml-classification">
+ <h2>10. Classification algorithms</h2>
+ <p>Classification predicts a category or class rather than a continuous number.</p>
+ <p><strong>Examples:</strong> Spam or not spam, fraudulent or legitimate, customer churn or no churn, defective or acceptable product.</p>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>Logistic Regression</h3><p>Estimates class probabilities, commonly for binary classification.</p></div>
+  <div class="ml-card"><h3>Decision Tree Classifier</h3><p>Uses feature-based rules to assign a class.</p></div>
+  <div class="ml-card"><h3>Random Forest Classifier</h3><p>Combines multiple decision trees to improve generalization.</p></div>
+  <div class="ml-card"><h3>Support Vector Machine</h3><p>Finds a separating boundary with a large margin between classes.</p></div>
+  <div class="ml-card"><h3>K-Nearest Neighbours</h3><p>Uses nearby training examples to classify a new sample.</p></div>
+  <div class="ml-card"><h3>Naive Bayes</h3><p>Uses Bayes' theorem with conditional independence assumptions.</p></div>
+ </div>
+ <h3>Python: spam classification example</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+messages = [
+    "win a free prize now",
+    "claim your reward",
+    "meeting scheduled tomorrow",
+    "please review the project"
+]
+
+labels = ["spam", "spam", "normal", "normal"]
+
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(messages)
+
+model = MultinomialNB()
+model.fit(X, labels)
+
+new_message = ["win a reward now"]
+new_X = vectorizer.transform(new_message)
+
+print(model.predict(new_X))</code></pre></div>
+ <div class="ml-callout">This tiny dataset demonstrates the workflow only. Real spam detection needs a larger, representative and carefully evaluated dataset.</div>
+</section>
+
+<section class="ml-section" id="ml-unsupervised">
+ <h2>11. Unsupervised learning</h2>
+ <p>Unsupervised learning works with data that does not have predefined target labels. The algorithm attempts to find structure or relationships.</p>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>Customer segmentation</h3><p>Discover groups of customers with similar purchasing behaviour.</p></div>
+  <div class="ml-card"><h3>Anomaly detection</h3><p>Identify observations that differ significantly from normal patterns.</p></div>
+  <div class="ml-card"><h3>Association rules</h3><p>Discover items that frequently occur together in transactions.</p></div>
+  <div class="ml-card"><h3>Dimensionality reduction</h3><p>Represent high-dimensional information using fewer variables.</p></div>
+ </div>
+ <h3>Example</h3>
+ <p>A retailer has customer purchase history but does not know customer categories in advance. Clustering may discover groups such as frequent buyers, occasional buyers and high-value buyers.</p>
+</section>
+
+<section class="ml-section" id="ml-clustering">
+ <h2>12. Clustering algorithms</h2>
+ <p>Clustering groups similar observations together.</p>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>K-Means</h3><p>Partitions data into a chosen number of clusters using cluster centroids.</p></div>
+  <div class="ml-card"><h3>Hierarchical Clustering</h3><p>Builds a hierarchy of clusters, often visualized as a dendrogram.</p></div>
+  <div class="ml-card"><h3>DBSCAN</h3><p>Finds dense regions and can identify noise points without requiring a fixed cluster count.</p></div>
+  <div class="ml-card"><h3>Gaussian Mixture Models</h3><p>Models data as a mixture of probability distributions.</p></div>
+ </div>
+ <h3>Python: K-Means customer grouping</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>from sklearn.cluster import KMeans
+
+# Example: annual spending and visits
+X = [
+    [10, 2], [12, 3], [15, 2],
+    [70, 15], [75, 18], [80, 17],
+    [35, 8], [40, 9], [38, 7]
+]
+
+model = KMeans(n_clusters=3, random_state=42, n_init=10)
+model.fit(X)
+
+print("Cluster assignments:", model.labels_)
+print("Cluster centres:", model.cluster_centers_)</code></pre></div>
+ <p class="ml-muted">The cluster numbers do not have an inherent business meaning. Interpret them by examining the observations and cluster centres.</p>
+</section>
+
+<section class="ml-section" id="ml-dimensions">
+ <h2>13. Dimensionality reduction</h2>
+ <p>Datasets can contain hundreds or thousands of features. Dimensionality reduction represents data using fewer dimensions while trying to preserve useful information.</p>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>PCA</h3><p>Principal Component Analysis finds directions that capture high variance in the data.</p></div>
+  <div class="ml-card"><h3>t-SNE</h3><p>Creates low-dimensional visualizations that emphasize local neighbourhood structure.</p></div>
+  <div class="ml-card"><h3>UMAP</h3><p>Creates low-dimensional representations useful for exploring complex datasets.</p></div>
+  <div class="ml-card"><h3>Feature selection</h3><p>Selects a subset of original features instead of creating new components.</p></div>
+ </div>
+ <h3>Python: PCA example</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+X = [
+    [10, 100, 5],
+    [20, 200, 8],
+    [30, 300, 10],
+    [40, 400, 12]
+]
+
+scaled = StandardScaler().fit_transform(X)
+
+pca = PCA(n_components=2)
+reduced = pca.fit_transform(scaled)
+
+print(reduced)
+print("Explained variance:", pca.explained_variance_ratio_)</code></pre></div>
+</section>
+
+<section class="ml-section" id="ml-advanced">
+ <h2>14. Important advanced ML algorithms</h2>
+ <table class="ml-table">
+  <tr><th>Algorithm / Method</th><th>Purpose</th><th>Example use case</th></tr>
+  <tr><td>Gradient Boosting</td><td>Builds models sequentially to correct earlier errors</td><td>Risk prediction</td></tr>
+  <tr><td>XGBoost</td><td>Optimized gradient-boosted trees</td><td>Tabular business data</td></tr>
+  <tr><td>LightGBM</td><td>Efficient gradient boosting implementation</td><td>Large tabular datasets</td></tr>
+  <tr><td>CatBoost</td><td>Gradient boosting with strong categorical-feature support</td><td>Customer analytics</td></tr>
+  <tr><td>Ensemble Learning</td><td>Combines multiple models</td><td>Prediction improvement</td></tr>
+  <tr><td>Isolation Forest</td><td>Detects unusual observations</td><td>Fraud investigation support</td></tr>
+  <tr><td>Association Rules</td><td>Finds frequent item relationships</td><td>Market basket analysis</td></tr>
+  <tr><td>Time Series Models</td><td>Models data ordered over time</td><td>Sales forecasting</td></tr>
+ </table>
+ <h3>Gradient boosting example</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>from sklearn.ensemble import HistGradientBoostingRegressor
+
+X = [[800], [1000], [1200], [1500], [1800]]
+y = [400000, 500000, 600000, 750000, 900000]
+
+model = HistGradientBoostingRegressor(random_state=42)
+model.fit(X, y)
+
+print(model.predict([[1300]]))</code></pre></div>
+ <p>Advanced tree-based methods are often strong choices for structured business datasets. Model selection should still be based on validation results and the problem's requirements.</p>
+</section>
+
+<section class="ml-section" id="ml-evaluation">
+ <h2>15. Model evaluation metrics</h2>
+ <p>Training a model is not enough. We must measure how well it performs on data it has not seen during training.</p>
+ <h3>Classification metrics</h3>
+ <table class="ml-table">
+  <tr><th>Metric</th><th>Meaning</th></tr>
+  <tr><td>Accuracy</td><td>Fraction of predictions that are correct.</td></tr>
+  <tr><td>Precision</td><td>Of the predicted positives, how many were actually positive?</td></tr>
+  <tr><td>Recall</td><td>Of all actual positives, how many did the model find?</td></tr>
+  <tr><td>F1-score</td><td>Harmonic mean of precision and recall.</td></tr>
+  <tr><td>Confusion Matrix</td><td>Counts correct and incorrect predictions by class.</td></tr>
+  <tr><td>ROC-AUC</td><td>Measures ranking performance across classification thresholds.</td></tr>
+ </table>
+ <h3>Regression metrics</h3>
+ <table class="ml-table">
+  <tr><th>Metric</th><th>Meaning</th></tr>
+  <tr><td>MAE</td><td>Mean absolute prediction error.</td></tr>
+  <tr><td>MSE</td><td>Mean squared prediction error.</td></tr>
+  <tr><td>RMSE</td><td>Square root of mean squared error, in target units.</td></tr>
+  <tr><td>R²</td><td>Coefficient of determination, compared with a mean baseline.</td></tr>
+ </table>
+ <h3>Python: evaluation example</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>from sklearn.metrics import (
+    accuracy_score, precision_score,
+    recall_score, f1_score,
+    confusion_matrix
+)
+
+actual = [1, 0, 1, 1, 0, 0]
+predicted = [1, 0, 0, 1, 0, 1]
+
+print("Accuracy:", accuracy_score(actual, predicted))
+print("Precision:", precision_score(actual, predicted))
+print("Recall:", recall_score(actual, predicted))
+print("F1:", f1_score(actual, predicted))
+print(confusion_matrix(actual, predicted))</code></pre></div>
+ <div class="ml-callout ml-warning"><strong>Business context matters:</strong> In fraud detection, missing a fraudulent transaction may be more costly than investigating a legitimate transaction. Accuracy alone may hide this difference.</div>
+</section>
+
+<section class="ml-section" id="ml-overfit">
+ <h2>16. Overfitting, underfitting and model improvement</h2>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>Overfitting</h3><p>The model learns training examples too closely and performs poorly on unseen data.</p><p><strong>Example:</strong> Memorizing training records instead of learning general patterns.</p></div>
+  <div class="ml-card"><h3>Underfitting</h3><p>The model is too simple or insufficiently trained to capture important patterns.</p><p><strong>Example:</strong> Using a straight line for a strongly nonlinear relationship.</p></div>
+  <div class="ml-card"><h3>Good generalization</h3><p>The model performs consistently on training and unseen validation or test data.</p></div>
+ </div>
+ <h3>Ways to improve a model</h3>
+ <ul>
+  <li>Collect more representative training data.</li>
+  <li>Improve data quality and feature engineering.</li>
+  <li>Use regularization where appropriate.</li>
+  <li>Control tree depth and model complexity.</li>
+  <li>Use cross-validation for model selection.</li>
+  <li>Tune hyperparameters using a validation process.</li>
+  <li>Check for data leakage and distribution changes.</li>
+ </ul>
+ <h3>Training, validation and test split</h3>
+ <div class="ml-flow">
+  <div class="ml-node">Full dataset</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Training set</div>
+  <div class="ml-node">Validation set</div>
+  <div class="ml-node">Test set</div>
+ </div>
+ <p>Training data fits the model, validation data supports model selection and tuning, and test data provides a final evaluation. The test set should not be repeatedly used to tune the model.</p>
+</section>
+
+<section class="ml-section" id="ml-deep">
+ <h2>17. Deep Learning fundamentals</h2>
+ <p>Deep Learning uses neural networks with multiple layers to learn complex patterns from data.</p>
+ <div class="ml-flow">
+  <div class="ml-node">Input layer</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Hidden layers</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Output layer</div>
+ </div>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>CNN</h3><p>Convolutional Neural Networks are widely used for image and spatial data.</p></div>
+  <div class="ml-card"><h3>RNN</h3><p>Recurrent Neural Networks process sequences using recurrent connections.</p></div>
+  <div class="ml-card"><h3>LSTM / GRU</h3><p>Recurrent architectures designed to handle sequence dependencies.</p></div>
+  <div class="ml-card"><h3>Transformers</h3><p>Use attention mechanisms and are widely used in language, vision and multimodal systems.</p></div>
+  <div class="ml-card"><h3>Autoencoders</h3><p>Learn compressed representations by reconstructing input data.</p></div>
+  <div class="ml-card"><h3>GANs</h3><p>Generative Adversarial Networks use generator and discriminator networks.</p></div>
+  <div class="ml-card"><h3>Diffusion models</h3><p>Learn to generate data by reversing a gradual noise process.</p></div>
+  <div class="ml-card"><h3>Graph Neural Networks</h3><p>Learn from relationships represented as graph nodes and edges.</p></div>
+ </div>
+</section>
+
+<section class="ml-section" id="ml-neural">
+ <h2>18. Neural networks explained</h2>
+ <p>A neural network contains connected computational units called neurons. Each connection has a weight, and neurons apply activation functions to calculate outputs.</p>
+ <h3>Basic neuron idea</h3>
+ \[
+ z = w_1x_1 + w_2x_2 + b
+ \]
+ \[
+ output = activation(z)
+ \]
+ <ul>
+  <li><strong>Weights:</strong> Parameters learned during training.</li>
+  <li><strong>Bias:</strong> An additional trainable parameter.</li>
+  <li><strong>Activation:</strong> A function such as ReLU, sigmoid or tanh.</li>
+  <li><strong>Loss:</strong> Measures prediction error.</li>
+  <li><strong>Backpropagation:</strong> Computes gradients used to update parameters.</li>
+  <li><strong>Optimizer:</strong> Updates model parameters, for example using SGD or Adam.</li>
+ </ul>
+ <h3>Simple neural network using TensorFlow / Keras</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+
+model = keras.Sequential([
+    layers.Input(shape=(4,)),
+    layers.Dense(16, activation="relu"),
+    layers.Dense(8, activation="relu"),
+    layers.Dense(1, activation="sigmoid")
+])
+
+model.compile(
+    optimizer="adam",
+    loss="binary_crossentropy",
+    metrics=["accuracy"]
+)
+
+# X_train and y_train must contain prepared training data.
+# model.fit(X_train, y_train, epochs=20, validation_split=0.2)</code></pre></div>
+ <p class="ml-muted">This is a model structure example. Supply a correctly prepared dataset and choose the output layer and loss function for your actual task.</p>
+</section>
+
+<section class="ml-section" id="ml-nlp">
+ <h2>19. Natural Language Processing, Transformers and LLMs</h2>
+ <p>Natural Language Processing (NLP) enables computers to work with human language.</p>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>Text classification</h3><p>Classify messages, reviews, tickets or emails.</p></div>
+  <div class="ml-card"><h3>Named Entity Recognition</h3><p>Find names, organizations, dates, locations and other entities.</p></div>
+  <div class="ml-card"><h3>Sentiment analysis</h3><p>Estimate the sentiment expressed in text.</p></div>
+  <div class="ml-card"><h3>Translation</h3><p>Translate text between languages.</p></div>
+  <div class="ml-card"><h3>Question answering</h3><p>Find answers using a model and relevant context.</p></div>
+  <div class="ml-card"><h3>Text embeddings</h3><p>Convert text into numerical vectors for similarity and retrieval.</p></div>
+ </div>
+ <h3>Important NLP concepts</h3>
+ <ul>
+  <li>Tokenization: splitting text into tokens.</li>
+  <li>Embeddings: numerical representations of tokens or text.</li>
+  <li>Attention: a mechanism for relating different parts of input.</li>
+  <li>Transformer: a neural network architecture built around attention.</li>
+  <li>LLM: a large language model trained on large collections of text and other data.</li>
+  <li>RAG: Retrieval-Augmented Generation, which retrieves external information to provide context for generation.</li>
+  <li>Fine-tuning: further training a pretrained model for a particular task or domain.</li>
+ </ul>
+ <h3>Hugging Face sentiment analysis example</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code># Install:
+# pip install transformers torch
+
+from transformers import pipeline
+
+classifier = pipeline("sentiment-analysis")
+
+result = classifier(
+    "The customer support team solved my problem quickly."
+)
+
+print(result)</code></pre></div>
+ <p class="ml-muted">The first run may download model files. Choose a model appropriate for your language, task, licence and available hardware.</p>
+</section>
+
+<section class="ml-section" id="ml-computer-vision">
+ <h2>20. Computer Vision</h2>
+ <p>Computer Vision enables machines to interpret images and videos.</p>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>Image classification</h3><p>Predict the main class in an image.</p></div>
+  <div class="ml-card"><h3>Object detection</h3><p>Locate and classify multiple objects using bounding boxes.</p></div>
+  <div class="ml-card"><h3>Image segmentation</h3><p>Classify pixels or regions within an image.</p></div>
+  <div class="ml-card"><h3>OCR</h3><p>Extract text from images and documents.</p></div>
+  <div class="ml-card"><h3>Face analysis</h3><p>Analyze facial image characteristics, subject to privacy and legal safeguards.</p></div>
+  <div class="ml-card"><h3>Video analytics</h3><p>Analyze objects, actions and events across video frames.</p></div>
+ </div>
+ <h3>PyTorch TorchVision pretrained model example</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code># Install a compatible PyTorch and TorchVision build first.
+import torch
+from torchvision.models import resnet50, ResNet50_Weights
+
+weights = ResNet50_Weights.DEFAULT
+model = resnet50(weights=weights)
+model.eval()
+
+preprocess = weights.transforms()
+
+# Load an image with PIL.
+from PIL import Image
+image = Image.open("my_image.jpg").convert("RGB")
+
+batch = preprocess(image).unsqueeze(0)
+
+with torch.no_grad():
+    prediction = model(batch).squeeze(0).softmax(0)
+
+class_id = prediction.argmax().item()
+category = weights.meta["categories"][class_id]
+
+print(category)</code></pre></div>
+ <p>Use images you have permission to process. Check the model and dataset licence before commercial use.</p>
+</section>
+
+<section class="ml-section" id="ml-reinforcement">
+ <h2>21. Reinforcement Learning</h2>
+ <p>Reinforcement Learning (RL) involves an agent interacting with an environment and learning a policy based on rewards.</p>
+ <div class="ml-flow">
+  <div class="ml-node">Agent</div><span class="ml-arrow">→ Action →</span>
+  <div class="ml-node">Environment</div>
+ </div>
+ <div class="ml-flow">
+  <div class="ml-node">Environment</div><span class="ml-arrow">→ State + Reward →</span>
+  <div class="ml-node">Agent</div>
+ </div>
+ <ul>
+  <li><strong>Agent:</strong> The learner or decision-maker.</li>
+  <li><strong>Environment:</strong> The world the agent interacts with.</li>
+  <li><strong>State:</strong> The current situation.</li>
+  <li><strong>Action:</strong> A decision made by the agent.</li>
+  <li><strong>Reward:</strong> Feedback about the action.</li>
+  <li><strong>Policy:</strong> A strategy for selecting actions.</li>
+ </ul>
+ <h3>Common reinforcement learning methods</h3>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>Q-Learning</h3><p>Learns action values using a temporal-difference update.</p></div>
+  <div class="ml-card"><h3>SARSA</h3><p>An on-policy temporal-difference learning algorithm.</p></div>
+  <div class="ml-card"><h3>DQN</h3><p>Uses a neural network to approximate action values.</p></div>
+  <div class="ml-card"><h3>Policy Gradient</h3><p>Optimizes a policy directly using gradient methods.</p></div>
+  <div class="ml-card"><h3>Actor-Critic</h3><p>Combines policy learning with value estimation.</p></div>
+  <div class="ml-card"><h3>PPO</h3><p>A policy optimization method commonly used in deep RL.</p></div>
+ </div>
+ <p><strong>Practical examples:</strong> game-playing agents, robotics research, simulated traffic control and resource allocation.</p>
+</section>
+
+<section class="ml-section" id="ml-python">
+ <h2>22. Python Machine Learning toolkit</h2>
+ <table class="ml-table">
+  <tr><th>Library</th><th>Purpose</th><th>Where to start</th></tr>
+  <tr><td>NumPy</td><td>Numerical arrays and mathematics</td><td><a class="ml-link" href="https://numpy.org/doc/" target="_blank" rel="noopener">Documentation</a></td></tr>
+  <tr><td>Pandas</td><td>Data cleaning and tabular analysis</td><td><a class="ml-link" href="https://pandas.pydata.org/docs/" target="_blank" rel="noopener">Documentation</a></td></tr>
+  <tr><td>Matplotlib</td><td>Charts and visualization</td><td><a class="ml-link" href="https://matplotlib.org/stable/" target="_blank" rel="noopener">Documentation</a></td></tr>
+  <tr><td>Scikit-learn</td><td>Classical machine learning</td><td><a class="ml-link" href="https://scikit-learn.org/stable/" target="_blank" rel="noopener">Documentation</a></td></tr>
+  <tr><td>TensorFlow</td><td>Machine learning and deep learning</td><td><a class="ml-link" href="https://www.tensorflow.org/learn" target="_blank" rel="noopener">Learning resources</a></td></tr>
+  <tr><td>PyTorch</td><td>Deep learning and neural networks</td><td><a class="ml-link" href="https://pytorch.org/tutorials/" target="_blank" rel="noopener">Tutorials</a></td></tr>
+  <tr><td>Hugging Face</td><td>Pretrained models and Transformers</td><td><a class="ml-link" href="https://huggingface.co/docs" target="_blank" rel="noopener">Documentation</a></td></tr>
+  <tr><td>XGBoost</td><td>Gradient-boosted trees</td><td><a class="ml-link" href="https://xgboost.readthedocs.io/" target="_blank" rel="noopener">Documentation</a></td></tr>
+ </table>
+ <h3>Install a beginner ML environment</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>python -m venv ml-env
+
+# Windows PowerShell:
+.\ml-env\Scripts\Activate.ps1
+
+# Install core packages:
+python -m pip install --upgrade pip
+pip install numpy pandas matplotlib scikit-learn jupyter</code></pre></div>
+ <h3>First complete machine learning program</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+
+# Load an example dataset
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+# Separate training and testing data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42,
+    stratify=y
+)
+
+# Train the model
+model = RandomForestClassifier(
+    n_estimators=100, random_state=42
+)
+model.fit(X_train, y_train)
+
+# Evaluate
+predictions = model.predict(X_test)
+print("Accuracy:", accuracy_score(y_test, predictions))
+
+# Predict one new observation
+print("Prediction:", model.predict([X_test[0]]))</code></pre></div>
+ <p>This example uses a built-in educational dataset, so you can begin without downloading a separate CSV file.</p>
+</section>
+
+<section class="ml-section" id="ml-example">
+ <h2>23. Interactive ML lab: House-price prediction</h2>
+ <p>Try a small regression demonstration. The browser trains a simple linear model using the sample data below and estimates a price for a house size you enter.</p>
+ <div class="ml-callout ml-success"><strong>What happens here?</strong> The JavaScript calculates a best-fit straight line from sample points. This is an educational regression simulation, not a Python model and not a live property-market price service.</div>
+ <h3>Training dataset</h3>
+ <table class="ml-table">
+  <tr><th>House size (sq ft)</th><th>Example price (AED)</th></tr>
+  <tr><td>800</td><td>400,000</td></tr>
+  <tr><td>1000</td><td>500,000</td></tr>
+  <tr><td>1200</td><td>600,000</td></tr>
+  <tr><td>1500</td><td>750,000</td></tr>
+  <tr><td>1800</td><td>900,000</td></tr>
+ </table>
+ <div class="ml-card">
+  <h3>Predict a house price</h3>
+  <label for="ml-house-size"><strong>Enter house size (square feet)</strong></label>
+  <input class="ml-input" id="ml-house-size" type="number" min="300" max="5000" value="1300">
+  <div class="ml-controls">
+   <button class="ml-btn" id="ml-train">Train model</button>
+   <button class="ml-btn ml-light" id="ml-predict">Predict price</button>
+  </div>
+  <div id="ml-model-status" class="ml-output" aria-live="polite">Model has not been trained yet.</div>
+  <div id="ml-prediction" class="ml-output" aria-live="polite">Your prediction will appear here.</div>
+ </div>
+ <h3>Try changing the input</h3>
+ <p>Test 900, 1300, 1600 and 2000 square feet. Observe how the predicted price changes as the input increases.</p>
+ <h3>What is the real Python equivalent?</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>from sklearn.linear_model import LinearRegression
+
+X = [[800], [1000], [1200], [1500], [1800]]
+y = [400000, 500000, 600000, 750000, 900000]
+
+model = LinearRegression()
+model.fit(X, y)
+
+new_house = [[1300]]
+print(model.predict(new_house))</code></pre></div>
+</section>
+
+<section class="ml-section" id="ml-models">
+ <h2>24. Existing pretrained models to download and practice</h2>
+ <p>You do not always need to train a model from scratch. Many organizations and research communities publish pretrained models that you can download, evaluate and use for learning.</p>
+ <div class="ml-grid">
+  <div class="ml-card">
+   <h3>🖼️ ResNet</h3><p><strong>Task:</strong> Image classification.</p>
+   <p><strong>Practice:</strong> Classify photographs of everyday objects.</p>
+   <p><a class="ml-link" href="https://pytorch.org/vision/stable/models.html" target="_blank" rel="noopener">Official TorchVision model catalogue ↗</a></p>
+  </div>
+  <div class="ml-card">
+   <h3>📝 BERT</h3><p><strong>Task:</strong> Language understanding, classification and embeddings.</p>
+   <p><strong>Practice:</strong> Classify customer feedback or extract text representations.</p>
+   <p><a class="ml-link" href="https://huggingface.co/google-bert/bert-base-uncased" target="_blank" rel="noopener">BERT model page ↗</a></p>
+  </div>
+  <div class="ml-card">
+   <h3>🎙️ Whisper</h3><p><strong>Task:</strong> Speech recognition and transcription.</p>
+   <p><strong>Practice:</strong> Convert recorded speech into text.</p>
+   <p><a class="ml-link" href="https://huggingface.co/openai/whisper-small" target="_blank" rel="noopener">Whisper model page ↗</a></p>
+  </div>
+  <div class="ml-card">
+   <h3>🎯 YOLO</h3><p><strong>Task:</strong> Object detection.</p>
+   <p><strong>Practice:</strong> Detect objects in images and video frames.</p>
+   <p><a class="ml-link" href="https://docs.ultralytics.com/" target="_blank" rel="noopener">Ultralytics documentation ↗</a></p>
+  </div>
+  <div class="ml-card">
+   <h3>🔤 Sentence Transformers</h3><p><strong>Task:</strong> Text embeddings and semantic similarity.</p>
+   <p><strong>Practice:</strong> Search documents using meaning rather than exact words.</p>
+   <p><a class="ml-link" href="https://huggingface.co/sentence-transformers" target="_blank" rel="noopener">Model collection ↗</a></p>
+  </div>
+  <div class="ml-card">
+   <h3>🌐 TensorFlow Hub</h3><p><strong>Task:</strong> Reusable TensorFlow models.</p>
+   <p><strong>Practice:</strong> Explore image, text and other model examples.</p>
+   <p><a class="ml-link" href="https://www.tensorflow.org/hub" target="_blank" rel="noopener">TensorFlow Hub ↗</a></p>
+  </div>
+ </div>
+ <div class="ml-callout ml-warning"><strong>Before downloading:</strong> Check the model's licence, intended use, supported framework, model size, hardware requirements, security information and any restrictions. A model being publicly downloadable does not automatically mean it is suitable for commercial use.</div>
+ <h3>More model libraries</h3>
+ <ul>
+  <li><a class="ml-link" href="https://huggingface.co/models" target="_blank" rel="noopener">Hugging Face Models</a> — browse models by task, framework and other filters.</li>
+  <li><a class="ml-link" href="https://github.com/onnx/models" target="_blank" rel="noopener">ONNX Model Zoo</a> — models in the ONNX ecosystem.</li>
+  <li><a class="ml-link" href="https://spacy.io/models" target="_blank" rel="noopener">spaCy Models</a> — NLP pipelines and language models.</li>
+  <li><a class="ml-link" href="https://www.tensorflow.org/tutorials" target="_blank" rel="noopener">TensorFlow Tutorials</a> — practical training and transfer-learning guides.</li>
+  <li><a class="ml-link" href="https://pytorch.org/tutorials/" target="_blank" rel="noopener">PyTorch Tutorials</a> — neural networks and pretrained model workflows.</li>
+ </ul>
+</section>
+
+<section class="ml-section" id="ml-download">
+ <h2>25. How to download and run pretrained models</h2>
+ <h3>Option A: Download a model using Hugging Face Transformers</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code># Install the library
+pip install transformers torch
+
+# Python code
+from transformers import pipeline
+
+classifier = pipeline(
+    "sentiment-analysis",
+    model="distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+)
+
+result = classifier(
+    "I really enjoyed learning machine learning."
+)
+
+print(result)</code></pre></div>
+ <p>The first run downloads the model files into the local model cache. Later runs can reuse the cached files.</p>
+ <h3>Option B: Download a model with Hugging Face CLI</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code># Install the Hugging Face CLI package
+pip install -U huggingface_hub
+
+# Download a public model repository
+hf download google-bert/bert-base-uncased
+
+# Download files into a chosen local folder
+hf download google-bert/bert-base-uncased \
+  --local-dir ./models/bert-base-uncased</code></pre></div>
+ <h3>Option C: Use a pretrained ResNet image model</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>pip install torch torchvision pillow
+
+import torch
+from torchvision.models import resnet18, ResNet18_Weights
+
+weights = ResNet18_Weights.DEFAULT
+model = resnet18(weights=weights)
+model.eval()
+
+print("Pretrained ResNet model loaded")</code></pre></div>
+ <h3>Typical local project structure</h3>
+ <div class="ml-tree">machine-learning-practice/
+├── datasets/
+│   └── sample.csv
+├── models/
+│   └── downloaded-models/
+├── notebooks/
+│   └── experiments.ipynb
+├── src/
+│   ├── train.py
+│   ├── predict.py
+│   └── evaluate.py
+├── requirements.txt
+└── README.md</div>
+ <div class="ml-callout">For large models, check available disk space and memory before downloading. GPU support depends on the framework, drivers, hardware and compatible package versions.</div>
+</section>
+
+<section class="ml-section" id="ml-projects">
+ <h2>26. Real-world Machine Learning projects</h2>
+ <p>Practice with projects that resemble real business requirements.</p>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>1. House price prediction</h3><p>Use size, location, age and property features to predict a numerical price.</p><p><strong>Type:</strong> Regression</p></div>
+  <div class="ml-card"><h3>2. Customer churn prediction</h3><p>Identify customers who may discontinue a service.</p><p><strong>Type:</strong> Classification</p></div>
+  <div class="ml-card"><h3>3. Spam email detection</h3><p>Classify messages as spam or legitimate.</p><p><strong>Type:</strong> NLP classification</p></div>
+  <div class="ml-card"><h3>4. Customer segmentation</h3><p>Group customers using purchasing and engagement behaviour.</p><p><strong>Type:</strong> Clustering</p></div>
+  <div class="ml-card"><h3>5. Product recommendation</h3><p>Recommend products based on user behaviour or item similarity.</p><p><strong>Type:</strong> Recommendation</p></div>
+  <div class="ml-card"><h3>6. Fraud detection support</h3><p>Identify unusual transaction patterns for further investigation.</p><p><strong>Type:</strong> Classification / anomaly detection</p></div>
+  <div class="ml-card"><h3>7. Speech-to-text</h3><p>Transcribe recorded conversations into written text.</p><p><strong>Type:</strong> Deep Learning / audio</p></div>
+  <div class="ml-card"><h3>8. Object detection</h3><p>Locate objects in an image or video.</p><p><strong>Type:</strong> Computer Vision</p></div>
+ </div>
+ <h3>Suggested project: Telecom Customer Churn</h3>
+ <ol>
+  <li>Collect a permitted customer dataset.</li>
+  <li>Explore missing values and customer distributions.</li>
+  <li>Prepare features such as tenure, monthly charges and contract type.</li>
+  <li>Split training and test data.</li>
+  <li>Train Logistic Regression and Random Forest models.</li>
+  <li>Compare precision, recall, F1-score and confusion matrices.</li>
+  <li>Explain model limitations and possible business actions.</li>
+  <li>Expose the chosen model through a Python API.</li>
+ </ol>
+</section>
+
+<section class="ml-section" id="ml-deploy">
+ <h2>27. Model deployment, APIs and MLOps</h2>
+ <p>A trained model becomes useful when an application can send it data and receive predictions.</p>
+ <div class="ml-flow">
+  <div class="ml-node">Web / Mobile App</div><span class="ml-arrow">→</span>
+  <div class="ml-node">REST API</div><span class="ml-arrow">→</span>
+  <div class="ml-node">ML Model</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Prediction</div>
+ </div>
+ <h3>Save and load a scikit-learn model</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code>import joblib
+from sklearn.linear_model import LinearRegression
+
+X = [[800], [1000], [1200], [1500], [1800]]
+y = [400000, 500000, 600000, 750000, 900000]
+
+model = LinearRegression()
+model.fit(X, y)
+
+# Save model
+joblib.dump(model, "house_price_model.joblib")
+
+# Load model
+loaded_model = joblib.load("house_price_model.joblib")
+
+print(loaded_model.predict([[1300]]))</code></pre></div>
+ <h3>Expose a model using FastAPI</h3>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code># app.py
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+import joblib
+
+app = FastAPI(title="House Price Prediction API")
+
+model = joblib.load("house_price_model.joblib")
+
+class HouseInput(BaseModel):
+    size: float = Field(gt=0, le=10000)
+
+@app.get("/")
+def home():
+    return {"message": "House price prediction API"}
+
+@app.post("/predict")
+def predict(data: HouseInput):
+    prediction = model.predict([[data.size]])[0]
+    return {"predicted_price": float(prediction)}</code></pre></div>
+ <div class="ml-code-wrap"><button class="ml-copy">Copy code</button><pre class="ml-code"><code># Install and run
+pip install fastapi uvicorn scikit-learn joblib
+
+uvicorn app:app --reload
+
+# Open API documentation:
+# http://127.0.0.1:8000/docs</code></pre></div>
+ <h3>MLOps concepts</h3>
+ <ul>
+  <li>Model versioning and reproducibility.</li>
+  <li>Dataset and experiment tracking.</li>
+  <li>Automated training and deployment pipelines.</li>
+  <li>Model monitoring and data drift detection.</li>
+  <li>Model performance and prediction logging.</li>
+  <li>Model rollback and retraining strategy.</li>
+  <li>Security, access control and API governance.</li>
+ </ul>
+ <h3>For Java developers</h3>
+ <p>You can integrate a Python ML service with a Java/Spring Boot application through REST APIs. The Java service can validate requests, manage business workflows and call the Python model service for predictions.</p>
+ <div class="ml-flow">
+  <div class="ml-node">Spring Boot</div><span class="ml-arrow">→ REST →</span>
+  <div class="ml-node">FastAPI</div><span class="ml-arrow">→</span>
+  <div class="ml-node">Python ML Model</div>
+ </div>
+</section>
+
+<section class="ml-section" id="ml-responsible">
+ <h2>28. Responsible and trustworthy Machine Learning</h2>
+ <p>Machine learning models can make mistakes and may reproduce bias present in their training data. Responsible use requires more than accuracy.</p>
+ <div class="ml-grid">
+  <div class="ml-card"><h3>Privacy</h3><p>Protect personal information and use data only with an appropriate legal basis.</p></div>
+  <div class="ml-card"><h3>Fairness</h3><p>Test whether errors or outcomes differ unfairly across relevant groups.</p></div>
+  <div class="ml-card"><h3>Explainability</h3><p>Understand and communicate important factors behind model outputs where possible.</p></div>
+  <div class="ml-card"><h3>Security</h3><p>Protect datasets, model files, endpoints and credentials.</p></div>
+  <div class="ml-card"><h3>Human oversight</h3><p>Keep suitable human review for high-impact decisions.</p></div>
+  <div class="ml-card"><h3>Monitoring</h3><p>Watch for changing data, degraded performance and unexpected behaviour.</p></div>
+ </div>
+ <div class="ml-callout ml-warning"><strong>Remember:</strong> A model prediction is not automatically a fact. Do not use a learning demo to make medical, legal, financial or other high-impact decisions.</div>
+</section>
+
+<section class="ml-section" id="ml-exercises">
+ <h2>29. Hands-on exercises</h2>
+ <h3>Beginner exercises</h3>
+ <ol>
+  <li>Install NumPy, Pandas and scikit-learn.</li>
+  <li>Load the Iris dataset and display the first five rows.</li>
+  <li>Identify its features and target labels.</li>
+  <li>Train a Logistic Regression model.</li>
+  <li>Calculate its accuracy on test data.</li>
+ </ol>
+ <h3>Intermediate exercises</h3>
+ <ol>
+  <li>Build a house-price prediction model using a CSV dataset.</li>
+  <li>Compare Linear Regression, Decision Tree and Random Forest.</li>
+  <li>Build a customer segmentation model using K-Means.</li>
+  <li>Use a confusion matrix to examine classification errors.</li>
+  <li>Save a trained model and load it in another Python program.</li>
+ </ol>
+ <h3>Advanced exercises</h3>
+ <ol>
+  <li>Use a pretrained BERT model for text classification.</li>
+  <li>Use ResNet for image classification.</li>
+  <li>Build a FastAPI endpoint around a trained model.</li>
+  <li>Connect the Python API to a Java Spring Boot application.</li>
+  <li>Design model monitoring and retraining steps.</li>
+ </ol>
+</section>
+
+<section class="ml-section" id="ml-quiz">
+ <h2>30. Machine Learning knowledge quiz</h2>
+ <p>Choose one answer for each question and check your score.</p>
+ <form id="ml-quiz-form">
+  <div class="ml-quiz-q" data-answer="b">
+   <strong>1. What does supervised learning require?</strong>
+   <label><input type="radio" name="mlq1" value="a"> Only random numbers</label>
+   <label><input type="radio" name="mlq1" value="b"> Training examples with known target labels</label>
+   <label><input type="radio" name="mlq1" value="c"> No training data</label>
+   <div class="ml-feedback"></div>
+  </div>
+  <div class="ml-quiz-q" data-answer="a">
+   <strong>2. Which algorithm is commonly used for clustering?</strong>
+   <label><input type="radio" name="mlq2" value="a"> K-Means</label>
+   <label><input type="radio" name="mlq2" value="b"> Linear Regression</label>
+   <label><input type="radio" name="mlq2" value="c"> Logistic Regression</label>
+   <div class="ml-feedback"></div>
+  </div>
+  <div class="ml-quiz-q" data-answer="c">
+   <strong>3. What is a regression model generally used to predict?</strong>
+   <label><input type="radio" name="mlq3" value="a"> Only image labels</label>
+   <label><input type="radio" name="mlq3" value="b"> A database table</label>
+   <label><input type="radio" name="mlq3" value="c"> A numerical value</label>
+   <div class="ml-feedback"></div>
+  </div>
+  <div class="ml-quiz-q" data-answer="b">
+   <strong>4. Which metric is useful for evaluating classification?</strong>
+   <label><input type="radio" name="mlq4" value="a"> RMSE only</label>
+   <label><input type="radio" name="mlq4" value="b"> Precision</label>
+   <label><input type="radio" name="mlq4" value="c"> Mean house size</label>
+   <div class="ml-feedback"></div>
+  </div>
+  <div class="ml-quiz-q" data-answer="a">
+   <strong>5. Which library is widely used for classical machine learning in Python?</strong>
+   <label><input type="radio" name="mlq5" value="a"> Scikit-learn</label>
+   <label><input type="radio" name="mlq5" value="b"> Flask only</label>
+   <label><input type="radio" name="mlq5" value="c"> BeautifulSoup only</label>
+   <div class="ml-feedback"></div>
+  </div>
+  <div class="ml-quiz-q" data-answer="c">
+   <strong>6. What is overfitting?</strong>
+   <label><input type="radio" name="mlq6" value="a"> A model that has no parameters</label>
+   <label><input type="radio" name="mlq6" value="b"> A model that never trains</label>
+   <label><input type="radio" name="mlq6" value="c"> A model that learns training details too closely and generalizes poorly</label>
+   <div class="ml-feedback"></div>
+  </div>
+  <div class="ml-quiz-q" data-answer="b">
+   <strong>7. What does a pretrained model mean?</strong>
+   <label><input type="radio" name="mlq7" value="a"> A model that cannot be used again</label>
+   <label><input type="radio" name="mlq7" value="b"> A model whose parameters have already been trained on data</label>
+   <label><input type="radio" name="mlq7" value="c"> A model without any learned parameters</label>
+   <div class="ml-feedback"></div>
+  </div>
+  <div class="ml-quiz-q" data-answer="a">
+   <strong>8. What is the purpose of a test dataset?</strong>
+   <label><input type="radio" name="mlq8" value="a"> Evaluate model performance on data not used for training</label>
+   <label><input type="radio" name="mlq8" value="b"> Store passwords</label>
+   <label><input type="radio" name="mlq8" value="c"> Replace the model algorithm</label>
+   <div class="ml-feedback"></div>
+  </div>
+  <div class="ml-quiz-q" data-answer="c">
+   <strong>9. Which architecture is widely used in modern language models?</strong>
+   <label><input type="radio" name="mlq9" value="a"> SQL</label>
+   <label><input type="radio" name="mlq9" value="b"> CSS Grid</label>
+   <label><input type="radio" name="mlq9" value="c"> Transformer</label>
+   <div class="ml-feedback"></div>
+  </div>
+  <div class="ml-quiz-q" data-answer="b">
+   <strong>10. What is MLOps mainly concerned with?</strong>
+   <label><input type="radio" name="mlq10" value="a"> Designing HTML colours</label>
+   <label><input type="radio" name="mlq10" value="b"> Managing the ML lifecycle, deployment and monitoring</label>
+   <label><input type="radio" name="mlq10" value="c"> Writing only SQL queries</label>
+   <div class="ml-feedback"></div>
+  </div>
+  <div class="ml-controls">
+   <button class="ml-btn" type="submit">Check answers</button>
+   <button class="ml-btn ml-light" type="reset">Reset quiz</button>
+   <strong id="ml-quiz-score" aria-live="polite"></strong>
+  </div>
+ </form>
+</section>
+
+<section class="ml-section" id="ml-summary">
+ <h2>31. Course completion checklist</h2>
+ <p>Track your learning progress. Your checklist can be saved in this browser.</p>
+ <div class="ml-checklist" id="ml-checklist">
+  <label class="ml-check"><input type="checkbox"> I can explain AI, ML, Deep Learning and Generative AI.</label>
+  <label class="ml-check"><input type="checkbox"> I understand supervised, unsupervised and reinforcement learning.</label>
+  <label class="ml-check"><input type="checkbox"> I can identify features, labels and datasets.</label>
+  <label class="ml-check"><input type="checkbox"> I can clean and preprocess data using Pandas and scikit-learn.</label>
+  <label class="ml-check"><input type="checkbox"> I can train a regression model.</label>
+  <label class="ml-check"><input type="checkbox"> I can train a classification model.</label>
+  <label class="ml-check"><input type="checkbox"> I understand clustering and dimensionality reduction.</label>
+  <label class="ml-check"><input type="checkbox"> I can evaluate models using appropriate metrics.</label>
+  <label class="ml-check"><input type="checkbox"> I understand overfitting and underfitting.</label>
+  <label class="ml-check"><input type="checkbox"> I have run at least one pretrained model.</label>
+  <label class="ml-check"><input type="checkbox"> I understand how to save and load a model.</label>
+  <label class="ml-check"><input type="checkbox"> I can explain how a Python ML API can integrate with Java.</label>
+  <label class="ml-check"><input type="checkbox"> I have completed one practical ML project.</label>
+ </div>
+ <div class="ml-controls">
+  <button class="ml-btn" id="ml-save">Save progress</button>
+  <button class="ml-btn ml-light" id="ml-clear">Clear checklist</button>
+  <span class="ml-muted" id="ml-check-status" aria-live="polite"></span>
+ </div>
+ <div class="ml-callout ml-success"><strong>Recommended next step:</strong> Build a complete Customer Churn Prediction application using Python, Pandas, scikit-learn and FastAPI. Then integrate it with a Java Spring Boot service and deploy it with monitoring.</div>
+ <h3>Suggested learning sequence</h3>
+ <ol>
+  <li>Week 1: Python data tools, NumPy, Pandas and data visualization.</li>
+  <li>Week 2: Regression, classification and model evaluation.</li>
+  <li>Week 3: Clustering, feature engineering and advanced algorithms.</li>
+  <li>Week 4: Neural networks, NLP and pretrained models.</li>
+  <li>Week 5: Build a real-world project and expose it through an API.</li>
+  <li>Week 6: Deployment, monitoring and MLOps fundamentals.</li>
+ </ol>
+ <div class="ml-controls" style="justify-content:space-between">
+  <a class="ml-btn ml-light" href="python_learning_page5_mysql_crud.html">← Page 5: MySQL & CRUD</a>
+  <a class="ml-btn" href="#ml-intro">Back to top ↑</a>
+ </div>
+</section>
+
+<footer class="ml-footer">
+ RBUtech · Python Programming & Machine Learning Learning Path · Page 6 of 6
+ <br>Educational content. Check model licences, data permissions and deployment requirements before real-world use.
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+const $ = (selector, root=document) => root.querySelector(selector);
+const $$ = (selector, root=document) => Array.from(root.querySelectorAll(selector));
+
+/* Copy code buttons */
+$$(".ml-copy").forEach(button=>{
+ button.addEventListener("click",async()=>{
+  const code=$("code",button.parentElement);
+  if(!code)return;
+  try{
+   if(navigator.clipboard && window.isSecureContext){
+    await navigator.clipboard.writeText(code.innerText);
+   }else{
+    const area=document.createElement("textarea");
+    area.value=code.innerText;
+    area.style.position="fixed";
+    area.style.opacity="0";
+    document.body.appendChild(area);
+    area.select();
+    const ok=document.execCommand("copy");
+    area.remove();
+    if(!ok)throw new Error("Copy unavailable");
+   }
+   button.textContent="Copied!";
+  }catch(error){
+   button.textContent="Select code";
+   const range=document.createRange();
+   range.selectNodeContents(code);
+   const selection=window.getSelection();
+   selection.removeAllRanges();
+   selection.addRange(range);
+  }
+  setTimeout(()=>button.textContent="Copy code",1400);
+ });
+});
+
+/* Reading progress */
+function updateProgress(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ const percent=max>0?Math.round(window.scrollY/max*100):100;
+ $("#ml-progress-bar").style.width=percent+"%";
+ $("#ml-progress-text").textContent=percent+"%";
+}
+window.addEventListener("scroll",updateProgress,{passive:true});
+window.addEventListener("resize",updateProgress);
+updateProgress();
+
+/* Active navigation */
+const navLinks=$$("#ml-nav a");
+if("IntersectionObserver" in window){
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    navLinks.forEach(link=>{
+     link.classList.toggle(
+      "ml-active",
+      link.hash==="#"+entry.target.id
+     );
+    });
+   }
+  });
+ },{rootMargin:"-15% 0px -70% 0px"});
+ $$("main section[id],main header[id]").forEach(section=>observer.observe(section));
+}
+
+/* Interactive linear regression demonstration */
+const trainingX=[800,1000,1200,1500,1800];
+const trainingY=[400000,500000,600000,750000,900000];
+let trainedModel=null;
+
+function trainLinearModel(xValues,yValues){
+ const n=xValues.length;
+ const meanX=xValues.reduce((a,b)=>a+b,0)/n;
+ const meanY=yValues.reduce((a,b)=>a+b,0)/n;
+ let numerator=0;
+ let denominator=0;
+
+ for(let i=0;i<n;i++){
+  numerator+=(xValues[i]-meanX)*(yValues[i]-meanY);
+  denominator+=(xValues[i]-meanX)**2;
+ }
+
+ const slope=denominator===0?0:numerator/denominator;
+ const intercept=meanY-slope*meanX;
+
+ return {slope,intercept};
+}
+
+function formatAED(value){
+ return new Intl.NumberFormat("en-AE",{
+  style:"currency",
+  currency:"AED",
+  maximumFractionDigits:0
+ }).format(value);
+}
+
+$("#ml-train").addEventListener("click",()=>{
+ trainedModel=trainLinearModel(trainingX,trainingY);
+ $("#ml-model-status").textContent=
+  "Model trained successfully. Slope: "+
+  trainedModel.slope.toFixed(2)+
+  " AED per sq ft. Intercept: "+
+  formatAED(trainedModel.intercept);
+ $("#ml-prediction").textContent="Now enter a house size and click Predict price.";
+});
+
+$("#ml-predict").addEventListener("click",()=>{
+ if(!trainedModel){
+  $("#ml-prediction").textContent="Please train the model first.";
+  return;
+ }
+
+ const size=Number($("#ml-house-size").value);
+
+ if(!Number.isFinite(size)||size<300||size>5000){
+  $("#ml-prediction").textContent="Enter a house size between 300 and 5000 sq ft.";
+  return;
+ }
+
+ const prediction=trainedModel.slope*size+trainedModel.intercept;
+
+ $("#ml-prediction").textContent=
+  "Estimated example price for "+size.toLocaleString()+
+  " sq ft: "+formatAED(prediction);
+});
+
+/* Quiz */
+$("#ml-quiz-form").addEventListener("submit",event=>{
+ event.preventDefault();
+ const questions=$$(".ml-quiz-q",event.currentTarget);
+ let score=0;
+ let answered=0;
+
+ questions.forEach(question=>{
+  const selected=$("input:checked",question);
+  const feedback=$(".ml-feedback",question);
+  if(!selected){
+   feedback.textContent="Please choose an answer.";
+   feedback.style.color="#a16a14";
+   return;
+  }
+  answered++;
+  if(selected.value===question.dataset.answer){
+   score++;
+   feedback.textContent="Correct!";
+   feedback.style.color="#13845b";
+  }else{
+   feedback.textContent="Incorrect. Try reviewing this topic.";
+   feedback.style.color="#b43c3c";
+  }
+ });
+
+ $("#ml-quiz-score").textContent=
+  "Score: "+score+"/"+questions.length+
+  " · Answered: "+answered+"/"+questions.length;
+});
+
+$("#ml-quiz-form").addEventListener("reset",()=>{
+ setTimeout(()=>{
+  $$(".ml-feedback").forEach(item=>item.textContent="");
+  $("#ml-quiz-score").textContent="";
+ },0);
+});
+
+/* Checklist persistence */
+const checklist=()=>$$('#ml-checklist input[type="checkbox"]');
+
+function updateChecklistStatus(){
+ const items=checklist();
+ const completed=items.filter(item=>item.checked).length;
+ $("#ml-check-status").textContent=
+  completed+" of "+items.length+" completed.";
+}
+
+$("#ml-save").addEventListener("click",()=>{
+ try{
+  localStorage.setItem(
+   "rbutech-ml-checklist",
+   JSON.stringify(checklist().map(item=>item.checked))
+  );
+  $("#ml-check-status").textContent="Progress saved on this device.";
+ }catch(error){
+  $("#ml-check-status").textContent="Browser storage is unavailable.";
+ }
+});
+
+$("#ml-clear").addEventListener("click",()=>{
+ checklist().forEach(item=>item.checked=false);
+ try{localStorage.removeItem("rbutech-ml-checklist");}catch(error){}
+ updateChecklistStatus();
+});
+
+try{
+ const saved=JSON.parse(localStorage.getItem("rbutech-ml-checklist")||"null");
+ if(Array.isArray(saved)){
+  checklist().forEach((item,index)=>{
+   item.checked=Boolean(saved[index]);
+  });
+ }
+}catch(error){}
+
+checklist().forEach(item=>{
+ item.addEventListener("change",updateChecklistStatus);
+});
+updateChecklistStatus();
+
+})();
+</script>
+</body>
+</html>
+</main></div>
+<footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">same as all ways</div><div class="footer-copy">© <span id="currentYear"></span> All rights reserved.</div></div><nav class="footer-links" aria-label="Footer navigation"><a href="./python.html">Python</a><a href="./java-tech-stack.html">Java Tech Stack</a><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./converter-tools.html">converter-tools</a><a href="./ollama.html">ollama</a></nav></div></footer>
+</div><script>(function(){const toggle=document.getElementById('menuToggle');const nav=document.getElementById('mainNav');const icon=document.getElementById('menuIcon');function setOpen(open){nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');icon.textContent=open?'×':'☰'}toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));nav.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){setOpen(false)}});window.addEventListener('resize',()=>{if(window.innerWidth>720)setOpen(false)});const path=location.pathname.replace(/\/+$/,'');nav.querySelectorAll('a').forEach(a=>{try{if(new URL(a.href,location.href).pathname.replace(/\/+$/,'')===path)a.setAttribute('aria-current','page')}catch(e){}});document.getElementById('currentYear').textContent=new Date().getFullYear()})();</script>
+</body></html>
