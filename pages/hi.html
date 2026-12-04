@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101828"><title>hi</title>
+<style>
+:root{--primary:#5145e5;--primary-dark:#3930b8;--ink:#172033;--muted:#667085;--border:#e6e8ef;--surface:#fff;--background:#f7f8fc;--max:1240px;--radius:18px;--shadow:0 12px 36px rgba(16,24,40,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--background);color:var(--ink);font:16px/1.7 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #a5a0ff;outline-offset:4px}.site{width:100%;min-height:100vh;overflow:clip}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(16px)}.header-inner{max-width:var(--max);min-height:80px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-width:0}.brand-mark{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;border-radius:14px;background:linear-gradient(135deg,#6558f5,#4035bd);color:#fff;font-size:22px;font-weight:800;box-shadow:0 6px 16px rgba(81,69,229,.24)}.site-title{display:block;color:var(--ink);font-size:19px;font-weight:750;line-height:1.3;letter-spacing:-.5px;overflow-wrap:anywhere}.brand-caption{display:block;margin-top:3px;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.7px;text-transform:uppercase}.header-actions{display:flex;align-items:center;gap:14px}.main-nav{display:flex;align-items:center;gap:5px;min-width:0}.main-nav a{display:inline-flex;align-items:center;padding:9px 12px;border-radius:10px;color:#475467;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}.main-nav a:hover,.main-nav a[aria-current=page]{background:#f0efff;color:var(--primary)}.main-nav .sep{display:none}.contact-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:10px 17px;border-radius:11px;background:var(--primary);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}.contact-button:hover{background:var(--primary-dark);transform:translateY(-1px)}.menu-toggle{display:none;width:43px;height:43px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
+.body{display:grid;grid-template-columns:230px minmax(0,1fr);width:100%;max-width:var(--max);margin:0 auto;padding:36px 28px 60px;gap:28px;align-items:start;min-width:0}.body>*{min-width:0}.body.no-sidebar{grid-template-columns:minmax(0,1fr)}.sidebar{position:sticky;top:108px;min-width:0;padding:21px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}.sidebar:empty{display:none}.sidebar:not(:empty)::before{content:"ON THIS PAGE";display:block;margin:0 10px 13px;color:#98a2b3;font-size:10px;font-weight:800;letter-spacing:1.3px}.sidebar a{display:flex;align-items:center;margin:4px 0;padding:10px 11px;border-radius:10px;color:#475467;font-size:13px;font-weight:600;line-height:1.5;text-decoration:none;overflow-wrap:anywhere;transition:background .2s,color .2s}.sidebar a:hover,.sidebar a[aria-current=page]{background:#f0efff;color:var(--primary)}.content{display:block;width:100%;min-width:0;max-width:100%;padding:clamp(32px,5vw,64px);border:1px solid #e8e5ff;border-radius:24px;background:radial-gradient(ellipse at 100% 0%,rgba(170,158,255,.20),transparent 42%),linear-gradient(135deg,#fff 0%,#f7f6ff 100%);box-shadow:var(--shadow);font-size:17px;line-height:1.8;overflow-wrap:break-word;word-break:normal;white-space:normal}.content h1{max-width:100%;margin:0 0 22px;color:#141b34;font-size:clamp(32px,4.5vw,52px);font-weight:780;line-height:1.15;letter-spacing:-1.2px;overflow-wrap:break-word;word-break:normal;white-space:normal}.content h2{max-width:100%;margin:34px 0 14px;color:var(--ink);font-size:clamp(23px,3vw,30px);line-height:1.3;letter-spacing:-.5px;overflow-wrap:break-word;word-break:normal}.content h3{max-width:100%;margin:26px 0 10px;font-size:20px;line-height:1.4;overflow-wrap:break-word;word-break:normal}.content p,.content li{max-width:100%;color:#475467;font-size:17px;line-height:1.85;overflow-wrap:break-word;word-break:normal;white-space:normal}.content a{color:var(--primary);text-underline-offset:3px}.content img{max-width:100%;height:auto;border-radius:12px}.content table{width:100%;max-width:100%;border-collapse:collapse;overflow-wrap:break-word;background:#fff}.content th,.content td{padding:12px;border:1px solid var(--border);text-align:left}.content th{background:#f8f8fc}.content blockquote{margin:20px 0;padding:8px 18px;border-left:4px solid var(--primary);background:#f5f4ff;color:#475467}.content pre{max-width:100%;overflow:auto;padding:16px;border-radius:12px;background:#101828;color:#f8fafc}.content code{overflow-wrap:anywhere;word-break:normal}.site-footer{border-top:1px solid var(--border);background:#fff}.footer-inner{max-width:var(--max);margin:0 auto;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}.footer-brand{color:var(--ink);font-size:13px;font-weight:750}.footer-copy{margin-top:3px;color:var(--muted);font-size:12px}.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-links a{color:#667085;font-size:12px;text-decoration:none}.footer-links a:hover{color:var(--primary)}
+@media(max-width:980px){.header-inner{padding:12px 20px}.header-actions{gap:8px}.main-nav a{padding:8px 9px;font-size:13px}.body{grid-template-columns:190px minmax(0,1fr);gap:18px;padding:22px 20px 40px}.content{padding:32px}}
+@media(max-width:720px){.header-inner{min-height:70px;padding:11px 16px;gap:10px}.brand-mark{width:39px;height:39px;font-size:19px}.site-title{font-size:16px}.brand-caption{font-size:9px}.header-actions{gap:8px}.contact-button{display:none}.menu-toggle{display:grid;place-items:center;flex-shrink:0}.main-nav{display:none;position:absolute;top:100%;left:0;right:0;padding:12px 16px 17px;flex-direction:column;align-items:stretch;gap:4px;border-bottom:1px solid var(--border);background:#fff;box-shadow:0 14px 20px rgba(16,24,40,.06)}.main-nav.is-open{display:flex}.main-nav a{padding:11px 13px;font-size:14px}.body{display:flex;flex-direction:column;gap:16px;padding:16px 14px 30px}.sidebar{position:static;width:100%;padding:12px}.sidebar:not(:empty)::before{margin:0 8px 6px}.sidebar a{display:inline-flex;margin:3px;padding:8px 9px;font-size:12px}.content{width:100%;padding:28px 21px;border-radius:18px}.content h1{font-size:clamp(31px,8vw,42px);letter-spacing:-1.3px}.content p,.content li{font-size:16px}.content table{display:block;overflow-x:auto}.footer-inner{padding:22px 16px;align-items:flex-start;flex-direction:column}.footer-links{gap:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body><div class="site">
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.html" aria-label="Home"><span class="brand-mark" aria-hidden="true">S</span><span><span class="site-title">same as all ways</span><span class="brand-caption">Ideas. Solutions. Growth.</span></span></a><div class="header-actions"><nav class="main-nav" id="mainNav" aria-label="Main navigation"><a href="./python.html">Python</a><a href="./java-tech-stack.html">Java Tech Stack</a><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./converter-tools.html">converter-tools</a><a href="./ollama.html">ollama</a></nav><a class="contact-button" href="./contact.html">Let's Talk ↗</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="mainNav" aria-expanded="false"><span id="menuIcon" aria-hidden="true">☰</span></button></div></div></header>
+<div class="body no-sidebar"><aside class="sidebar" aria-label="Child pages"></aside><main class="content"><h1>H-I</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Learning vs AI Learning Algorithms | RBUtech</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#f4f7fc;--card:#fff;--text:#1c2940;--muted:#64748b;
+ --blue:#2563eb;--purple:#7c3aed;--green:#16834a;
+ --orange:#d97706;--red:#dc3545;--cyan:#0891b2;
+ --border:#dce5f1;
+}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font:15px/1.65 Arial,Helvetica,sans-serif;
+}
+header{
+ background:linear-gradient(120deg,#14284b,#344f91,#7146a5);
+ color:white;padding:35px 22px;
+}
+header .inner{max-width:1250px;margin:auto}
+header h1{font-size:32px;line-height:1.2;margin:8px 0}
+header p{max-width:850px;color:#e0e9ff}
+.layout{
+ max-width:1250px;margin:25px auto;padding:0 18px;
+ display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;
+}
+aside{
+ position:sticky;top:12px;align-self:start;
+ background:white;border:1px solid var(--border);
+ padding:16px;border-radius:13px;max-height:90vh;overflow:auto;
+}
+aside strong{display:block;margin-bottom:12px}
+aside a{
+ display:block;text-decoration:none;color:#42536e;
+ padding:8px 9px;border-radius:7px;font-size:13px;
+}
+aside a:hover{background:#eaf0ff;color:var(--blue)}
+main{min-width:0}
+section{margin-bottom:35px;scroll-margin-top:20px}
+h2{font-size:25px;line-height:1.25;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 8px}
+p{margin:7px 0}
+.lead{color:var(--muted);margin-bottom:17px}
+.card{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:13px;padding:17px;box-shadow:0 3px 12px #172d4b08;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:13px;
+}
+.tag{
+ display:inline-block;padding:3px 9px;border-radius:20px;
+ font-size:11px;font-weight:bold;margin-top:7px;
+}
+.green{background:#dcfce7;color:#166534}
+.amber{background:#fef3c7;color:#92400e}
+.red{background:#ffe4e6;color:#9f1239}
+.blue{background:#dbeafe;color:#1e40af}
+.purple{background:#ede9fe;color:#5b21b6}
+.cyan{background:#cffafe;color:#155e75}
+.mind{
+ background:linear-gradient(135deg,#152847,#293c6a);
+ border-radius:17px;padding:20px;color:white;
+}
+.root{
+ text-align:center;margin:auto auto 18px;max-width:290px;
+ background:white;color:#172a4d;padding:15px;
+ border-radius:12px;font-weight:bold;font-size:20px;
+}
+.mindgrid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+}
+.node{
+ background:#ffffff13;border:1px solid #ffffff3c;
+ padding:13px;border-radius:10px;
+}
+.node b{display:block;color:#a8d5ff;margin-bottom:5px}
+.node span{font-size:12px;color:#e4edff}
+.flow{
+ display:flex;justify-content:center;align-items:center;
+ gap:9px;flex-wrap:wrap;margin:17px 0;
+}
+.step{
+ background:white;border:2px solid #cbd8ed;border-radius:10px;
+ padding:12px;text-align:center;font-weight:bold;min-width:125px;
+}
+.arrow{font-size:22px;color:#657895}
+table{width:100%;border-collapse:collapse;background:white;font-size:13px}
+th{background:#e8eef9;text-align:left;color:#304362}
+th,td{padding:11px;border:1px solid var(--border);vertical-align:top}
+td:first-child{font-weight:bold}
+.tablewrap{overflow-x:auto;border-radius:12px}
+input,select{
+ border:1px solid #cbd5e1;padding:11px;border-radius:8px;
+ font:inherit;background:white;
+}
+.searchbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.searchbar input{flex:1;min-width:180px}
+button{
+ background:var(--blue);color:white;border:0;padding:9px 13px;
+ border-radius:8px;cursor:pointer;font-weight:bold;
+}
+button:hover{opacity:.85}
+.callout{
+ padding:15px 17px;background:#eeeaff;
+ border-left:4px solid var(--purple);border-radius:8px;
+ margin:14px 0;
+}
+details{
+ background:white;border:1px solid var(--border);
+ border-radius:10px;padding:13px;margin:9px 0;
+}
+summary{font-weight:bold;cursor:pointer}
+.small{font-size:12px;color:var(--muted)}
+footer{padding:20px;border-top:1px solid var(--border);color:var(--muted)}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ aside{position:relative;top:0;max-height:none}
+ aside nav{display:grid;grid-template-columns:repeat(2,1fr)}
+ .mindgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:450px){
+ header h1{font-size:25px}
+ .mindgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="inner">
+<div>🌍 RBUtech | Artificial Intelligence Learning Series</div>
+<h1>Human Learning Techniques vs AI Learning Algorithms</h1>
+<p>How do humans learn? How do machines learn? Which human learning techniques have already been implemented in AI, and which capabilities remain unsolved?</p>
+</div>
+</header>
+
+<div class="layout">
+
+<aside>
+<strong>📚 Page Contents</strong>
+<nav>
+<a href="#intro">1. Introduction</a>
+<a href="#mindmap">2. Human Mind Map</a>
+<a href="#families">3. Learning Families</a>
+<a href="#catalogue">4. All Techniques</a>
+<a href="#algorithms">5. AI Algorithms</a>
+<a href="#comparison">6. Comparison</a>
+<a href="#gaps">7. AI Limitations</a>
+<a href="#professions">8. All Professions</a>
+<a href="#examples">9. Practical Examples</a>
+<a href="#future">10. Future AI</a>
+<a href="#quiz">11. Knowledge Test</a>
+</nav>
+</aside>
+
+<main>
+
+<section id="intro">
+<h2>1. Introduction: How does a human learn?</h2>
+<div class="card">
+<p>Imagine a child learning to ride a bicycle.</p>
+<p>The child observes another person, listens to instructions, tries riding, falls down, receives feedback, corrects mistakes and practises repeatedly.</p>
+<p>After enough practice, the child can ride without consciously thinking about every movement.</p>
+<p><b>Question:</b> Can an AI system learn using similar mechanisms?</p>
+<p>Yes, several of these learning mechanisms have computational equivalents. However, AI does not reproduce the complete human learning experience.</p>
+</div>
+
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>👁️ Observation</h3>Learning by watching other people.</div>
+<div class="card"><h3>🔁 Practice</h3>Learning through repeated actions.</div>
+<div class="card"><h3>❌ Mistakes</h3>Learning through errors and corrections.</div>
+<div class="card"><h3>🧑‍🏫 Teaching</h3>Learning from an instructor or mentor.</div>
+<div class="card"><h3>🧠 Reasoning</h3>Learning through logical thinking.</div>
+<div class="card"><h3>💡 Discovery</h3>Learning by exploring unknown things.</div>
+<div class="card"><h3>❤️ Emotion</h3>Learning influenced by feelings and motivation.</div>
+<div class="card"><h3>🤝 Society</h3>Learning from groups and communities.</div>
+</div>
+
+<div class="callout">
+<b>Fundamental idea:</b> Machine Learning is one family of computational learning techniques. Human learning is a much broader combination of biological, psychological, social and experiential processes.
+</div>
+</section>
+
+<section id="mindmap">
+<h2>2. Complete Human Learning Mind Map</h2>
+<p class="lead">Remember these 12 major branches. Every learning technique can be grouped under one or more of them.</p>
+
+<div class="mind">
+<div class="root">🧠 HUMAN LEARNING</div>
+<div class="mindgrid">
+<div class="node"><b>1. EXPERIENCE</b><span>Observation, exploration, immersion, trial and error, discovery.</span></div>
+<div class="node"><b>2. PRACTICE</b><span>Repetition, drills, deliberate practice, habits, simulation.</span></div>
+<div class="node"><b>3. FEEDBACK</b><span>Correction, coaching, mistakes, reflection, assessment.</span></div>
+<div class="node"><b>4. SOCIAL</b><span>Imitation, teaching, discussion, collaboration, mentorship.</span></div>
+<div class="node"><b>5. THINKING</b><span>Reasoning, analogy, abstraction, problem-solving, logic.</span></div>
+<div class="node"><b>6. MEMORY</b><span>Recall, association, chunking, storytelling, spaced repetition.</span></div>
+<div class="node"><b>7. CREATIVITY</b><span>Innovation, imagination, experimentation, recombination.</span></div>
+<div class="node"><b>8. MOTIVATION</b><span>Curiosity, goals, emotions, purpose, persistence.</span></div>
+<div class="node"><b>9. EMBODIED</b><span>Movement, touch, sensory learning, coordination.</span></div>
+<div class="node"><b>10. CONTEXT</b><span>Culture, language, environment, transfer of knowledge.</span></div>
+<div class="node"><b>11. SELF-REGULATION</b><span>Planning, monitoring, strategy selection, metacognition.</span></div>
+<div class="node"><b>12. EXPERTISE</b><span>Intuition, tacit knowledge, judgement, pattern recognition.</span></div>
+</div>
+</div>
+</section>
+
+<section id="families">
+<h2>3. Major Learning Families Explained</h2>
+<p class="lead">These categories organize the techniques used across education, science, sports and industry.</p>
+
+<div class="grid">
+<div class="card"><h3>👀 Experiential learning</h3><p>Learning through direct experiences, observation and exploration.</p><span class="tag green">AI: Self-supervised learning</span></div>
+<div class="card"><h3>🎯 Behavioural learning</h3><p>Learning through repetition, rewards, consequences and habits.</p><span class="tag green">AI: Reinforcement learning</span></div>
+<div class="card"><h3>🧑‍🏫 Social learning</h3><p>Learning by watching, copying and interacting with others.</p><span class="tag green">AI: Imitation learning</span></div>
+<div class="card"><h3>📖 Cognitive learning</h3><p>Understanding, organizing, recalling and connecting information.</p><span class="tag amber">AI: Representation learning</span></div>
+<div class="card"><h3>🔬 Discovery learning</h3><p>Discovering principles through experimentation and investigation.</p><span class="tag green">AI: Active learning</span></div>
+<div class="card"><h3>🧩 Constructivist learning</h3><p>Building new knowledge on top of existing knowledge.</p><span class="tag amber">AI: Transfer learning</span></div>
+<div class="card"><h3>🧠 Metacognitive learning</h3><p>Thinking about how you think and choosing better learning strategies.</p><span class="tag amber">AI: Meta-learning</span></div>
+<div class="card"><h3>🎨 Creative learning</h3><p>Generating new ideas by combining existing concepts.</p><span class="tag amber">AI: Generative models</span></div>
+</div>
+</section>
+
+<section id="catalogue">
+<h2>4. Human Learning Techniques: Complete Catalogue</h2>
+<p class="lead">Search and filter the techniques. Coverage describes the availability of a useful AI analogue, not an exact human equivalent.</p>
+
+<div class="searchbar">
+<input id="techSearch" placeholder="Search technique or AI algorithm...">
+<select id="techFilter">
+<option value="all">All techniques</option>
+<option value="covered">Established AI analogue</option>
+<option value="partial">Partially covered</option>
+<option value="gap">Major open gap</option>
+</select>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead><tr>
+<th>Human technique</th><th>Human explanation</th><th>AI correlation</th><th>Coverage</th>
+</tr></thead>
+<tbody id="techRows"></tbody>
+</table>
+</div>
+<p id="resultCount" class="small"></p>
+</section>
+
+<section id="algorithms">
+<h2>5. Major AI Learning Algorithms</h2>
+<p class="lead">Understand these algorithm families and their human-learning analogies.</p>
+
+<div class="tablewrap">
+<table>
+<thead><tr><th>AI algorithm family</th><th>How it works</th><th>Human analogy</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Supervised Learning</td><td>Trains using labelled examples.</td><td>Learning from a teacher who provides correct answers.</td><td>Identifying spam emails.</td></tr>
+<tr><td>Unsupervised Learning</td><td>Finds patterns without labelled answers.</td><td>Discovering patterns independently.</td><td>Grouping customers.</td></tr>
+<tr><td>Self-Supervised Learning</td><td>Creates learning signals from the data itself.</td><td>Learning by observing context and experience.</td><td>Language models.</td></tr>
+<tr><td>Reinforcement Learning</td><td>Uses rewards and penalties to improve actions.</td><td>Trial and error.</td><td>Game-playing agents.</td></tr>
+<tr><td>Imitation Learning</td><td>Learns behaviour from demonstrations.</td><td>Copying an expert.</td><td>Robot learning.</td></tr>
+<tr><td>Transfer Learning</td><td>Reuses knowledge from a previous task.</td><td>Applying existing knowledge to a new subject.</td><td>Pretrained image models.</td></tr>
+<tr><td>Few-Shot Learning</td><td>Learns a task from very few examples.</td><td>Learning a new skill after a few demonstrations.</td><td>Few-example classification.</td></tr>
+<tr><td>Meta-Learning</td><td>Learns how to adapt to new tasks.</td><td>Learning how to learn.</td><td>MAML-style methods.</td></tr>
+<tr><td>Active Learning</td><td>Selects the most useful examples to learn from.</td><td>Asking the most important questions.</td><td>Medical image annotation.</td></tr>
+<tr><td>Continual Learning</td><td>Updates knowledge across sequential tasks.</td><td>Lifelong learning.</td><td>Incremental classification.</td></tr>
+<tr><td>Bayesian Learning</td><td>Updates probability beliefs as evidence arrives.</td><td>Changing your opinion after receiving evidence.</td><td>Probabilistic diagnosis.</td></tr>
+<tr><td>Evolutionary Algorithms</td><td>Searches through variation and selection.</td><td>Evolution and natural selection.</td><td>Optimizing engineering designs.</td></tr>
+<tr><td>Multi-Agent Learning</td><td>Multiple agents learn through interaction.</td><td>Group learning and competition.</td><td>Multi-robot coordination.</td></tr>
+<tr><td>Causal Learning</td><td>Investigates cause-and-effect relationships.</td><td>Understanding why something happens.</td><td>Finding causes of failures.</td></tr>
+<tr><td>Generative Learning</td><td>Learns data patterns to create new outputs.</td><td>Creating new ideas from learned knowledge.</td><td>Image and text generation.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="comparison">
+<h2>6. Human Learning vs AI Learning</h2>
+
+<div class="flow">
+<div class="step">Experience<br>👁️</div>
+<div class="arrow">→</div>
+<div class="step">Understanding<br>🧠</div>
+<div class="arrow">→</div>
+<div class="step">Practice<br>🛠️</div>
+<div class="arrow">→</div>
+<div class="step">Feedback<br>📊</div>
+<div class="arrow">↺</div>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Human learning cycle</h3>
+<ol>
+<li>Observe the environment.</li>
+<li>Connect new information to existing knowledge.</li>
+<li>Form an understanding.</li>
+<li>Try an action.</li>
+<li>Receive feedback.</li>
+<li>Reflect on mistakes.</li>
+<li>Update future behaviour.</li>
+</ol>
+</div>
+<div class="card">
+<h3>Typical AI training cycle</h3>
+<ol>
+<li>Collect training data.</li>
+<li>Represent data numerically.</li>
+<li>Generate a prediction or action.</li>
+<li>Calculate loss or reward.</li>
+<li>Update model parameters.</li>
+<li>Evaluate performance.</li>
+<li>Repeat training.</li>
+</ol>
+</div>
+</div>
+
+<h3 style="margin-top:18px">Important differences</h3>
+<div class="tablewrap">
+<table>
+<tr><th>Dimension</th><th>Human</th><th>AI</th></tr>
+<tr><td>Learning data</td><td>Experience, senses, language and society.</td><td>Datasets, interaction and model inputs.</td></tr>
+<tr><td>Memory</td><td>Biological and associative memory.</td><td>Parameters, context and external memory systems.</td></tr>
+<tr><td>Motivation</td><td>Curiosity, emotions, needs and purpose.</td><td>Specified objectives, rewards and optimization.</td></tr>
+<tr><td>Learning speed</td><td>Can learn some concepts from few examples.</td><td>Often needs substantial data or training, though few-shot capabilities exist.</td></tr>
+<tr><td>Forgetting</td><td>Natural forgetting and memory consolidation.</td><td>Forgetting through interference, updates or context limits.</td></tr>
+<tr><td>Understanding</td><td>Grounded in lived experience.</td><td>Learned representations and inference; grounding is incomplete.</td></tr>
+<tr><td>Creativity</td><td>Influenced by personal experience and meaning.</td><td>Generated through learned patterns and search.</td></tr>
+</table>
+</div>
+</section>
+
+<section id="gaps">
+<h2>7. Which Human Learning Techniques Are Not Yet Fully Covered by AI?</h2>
+<p class="lead">AI has partial research equivalents for many of these mechanisms. The missing part is robust, general human-like capability.</p>
+
+<div class="grid">
+<div class="card">
+<h3>❤️ 1. Emotion-based learning</h3>
+<p>Humans learn differently when excited, afraid, happy or disappointed.</p>
+<p><b>AI status:</b> Affective computing can recognize and model emotional signals, but does not establish subjective human feelings.</p>
+<span class="tag red">Not fully covered</span>
+</div>
+<div class="card">
+<h3>🌱 2. Genuine intrinsic curiosity</h3>
+<p>Humans explore questions simply because they want to know.</p>
+<p><b>AI status:</b> Curiosity-driven RL uses novelty and information-gain rewards, but these are computational proxies.</p>
+<span class="tag amber">Partially covered</span>
+</div>
+<div class="card">
+<h3>🧭 3. Self-developed purpose</h3>
+<p>Humans develop ambitions and personal goals based on identity and experience.</p>
+<p><b>AI status:</b> AI can optimize assigned goals, but independently developing human-compatible life purposes is unresolved.</p>
+<span class="tag red">Major open gap</span>
+</div>
+<div class="card">
+<h3>🧩 4. Deep common sense</h3>
+<p>Humans understand everyday physical and social consequences.</p>
+<p><b>AI status:</b> World models and knowledge graphs help, but models still make basic real-world reasoning mistakes.</p>
+<span class="tag amber">Partially covered</span>
+</div>
+<div class="card">
+<h3>🎯 5. Tacit expertise</h3>
+<p>An experienced surgeon, athlete or mechanic often knows what to do without explaining every detail.</p>
+<p><b>AI status:</b> Neural networks learn implicit patterns, but robust expert judgement across unfamiliar situations remains difficult.</p>
+<span class="tag amber">Partially covered</span>
+</div>
+<div class="card">
+<h3>🤝 6. Deep social learning</h3>
+<p>Humans learn trust, empathy, culture and relationships through lived interactions.</p>
+<p><b>AI status:</b> Multi-agent learning and social modelling exist, but human social development is not fully reproduced.</p>
+<span class="tag amber">Partially covered</span>
+</div>
+<div class="card">
+<h3>🧠 7. Lifelong memory integration</h3>
+<p>People integrate new experiences with old knowledge throughout their lives.</p>
+<p><b>AI status:</b> Continual learning and memory-augmented models exist, but forgetting, updating and consistency remain challenges.</p>
+<span class="tag amber">Partially covered</span>
+</div>
+<div class="card">
+<h3>🎨 8. Human creative intent</h3>
+<p>People create based on personal meaning, taste and lived experience.</p>
+<p><b>AI status:</b> Generative AI can produce novel work, but human-like intent and meaning are not equivalent to generation.</p>
+<span class="tag amber">Partially covered</span>
+</div>
+<div class="card">
+<h3>🦾 9. Full embodied learning</h3>
+<p>Humans learn through the entire body, senses, movement and physical interaction.</p>
+<p><b>AI status:</b> Robotics and sensorimotor learning exist, but general human dexterity and adaptation remain challenging.</p>
+<span class="tag amber">Partially covered</span>
+</div>
+<div class="card">
+<h3>⚖️ 10. Moral development</h3>
+<p>Humans develop ethical judgement through culture, relationships, consequences and reflection.</p>
+<p><b>AI status:</b> Alignment methods and preference learning are useful, but moral reasoning and accountability remain open challenges.</p>
+<span class="tag amber">Partially covered</span>
+</div>
+</div>
+
+<div class="callout">
+<b>Remember:</b> AI may perform a task that resembles a human capability without having the same internal experience or learning mechanism.
+</div>
+</section>
+
+<section id="professions">
+<h2>8. Human Learning Techniques Across All Professions</h2>
+<p class="lead">Different professions use the same underlying learning mechanisms in different situations.</p>
+
+<div class="grid">
+<div class="card"><h3>🩺 Medicine</h3><p>Case studies, diagnosis, simulation, supervised practice, clinical feedback and pattern recognition.</p><b>AI:</b> Supervised learning, computer vision, causal inference.</div>
+<div class="card"><h3>💻 Software Engineering</h3><p>Code reading, debugging, pair programming, test-driven development, code reviews and experimentation.</p><b>AI:</b> Code models, reinforcement learning, program synthesis.</div>
+<div class="card"><h3>⚖️ Law</h3><p>Precedent analysis, argumentation, interpretation, mentorship and ethical reasoning.</p><b>AI:</b> NLP, retrieval, knowledge graphs.</div>
+<div class="card"><h3>🏗️ Civil Engineering</h3><p>Design experiments, measurement, field observation, simulation and fault diagnosis.</p><b>AI:</b> Predictive models, digital twins, optimization.</div>
+<div class="card"><h3>📊 Business</h3><p>Market observation, negotiation, scenario analysis, feedback and decision review.</p><b>AI:</b> Forecasting, causal models, bandits.</div>
+<div class="card"><h3>🎓 Teaching</h3><p>Explanation, questioning, retrieval practice, scaffolding and student feedback.</p><b>AI:</b> Intelligent tutoring, knowledge tracing.</div>
+<div class="card"><h3>🏅 Sports</h3><p>Repetition, coaching, motor learning, visualization and game awareness.</p><b>AI:</b> Reinforcement learning, computer vision, pose estimation.</div>
+<div class="card"><h3>🎼 Music</h3><p>Listening, imitation, repetition, performance, correction and creative improvisation.</p><b>AI:</b> Audio models, sequence learning, generative models.</div>
+<div class="card"><h3>🔬 Science</h3><p>Hypothesis testing, experimentation, peer review, observation and theory revision.</p><b>AI:</b> Bayesian learning, active learning, causal discovery.</div>
+<div class="card"><h3>🌾 Agriculture</h3><p>Seasonal observation, soil experience, experimentation and environmental adaptation.</p><b>AI:</b> Computer vision, forecasting, sensor fusion.</div>
+<div class="card"><h3>🍳 Culinary Arts</h3><p>Tasting, sensory calibration, demonstration, timing and customer feedback.</p><b>AI:</b> Recommendation systems, optimization, preference learning.</div>
+<div class="card"><h3>🚒 Emergency Services</h3><p>Simulation, teamwork, rapid judgement, safety drills and after-action reviews.</p><b>AI:</b> Simulation, anomaly detection, decision support.</div>
+<div class="card"><h3>🏦 Banking</h3><p>Risk assessment, financial analysis, fraud pattern recognition and regulatory learning.</p><b>AI:</b> Classification, anomaly detection, graph learning.</div>
+<div class="card"><h3>✈️ Aviation</h3><p>Flight simulation, checklists, procedural training and emergency response drills.</p><b>AI:</b> Reinforcement learning, predictive modelling, computer vision.</div>
+<div class="card"><h3>🛍️ Retail</h3><p>Customer observation, sales practice, product knowledge and feedback.</p><b>AI:</b> Recommendation systems, clustering, forecasting.</div>
+<div class="card"><h3>🧑‍🌾 Skilled Trades</h3><p>Apprenticeship, demonstration, physical practice and fault diagnosis.</p><b>AI:</b> Robotics, imitation learning, computer vision.</div>
+</div>
+</section>
+
+<section id="examples">
+<h2>9. Practical Examples: One Human Technique, One AI Algorithm</h2>
+
+<details open>
+<summary>Example 1: Learning from mistakes</summary>
+<p><b>Human:</b> A Java developer writes code, runs tests, finds a NullPointerException and corrects the code.</p>
+<p><b>AI:</b> A model predicts an output, calculates the difference between prediction and target, then updates parameters through optimization.</p>
+<p><b>Algorithm:</b> Gradient descent and backpropagation.</p>
+</details>
+
+<details>
+<summary>Example 2: Learning by watching an expert</summary>
+<p><b>Human:</b> A junior developer observes a senior developer designing a microservice.</p>
+<p><b>AI:</b> A robot observes demonstrations of a task and learns a policy to reproduce the actions.</p>
+<p><b>Algorithm:</b> Behavioural cloning and imitation learning.</p>
+</details>
+
+<details>
+<summary>Example 3: Learning through experimentation</summary>
+<p><b>Human:</b> A business owner tests different prices and observes customer behaviour.</p>
+<p><b>AI:</b> An agent tries different actions and uses reward signals to improve its strategy.</p>
+<p><b>Algorithm:</b> Reinforcement learning and contextual bandits.</p>
+</details>
+
+<details>
+<summary>Example 4: Learning a new subject using existing knowledge</summary>
+<p><b>Human:</b> A Java developer learns Python by comparing classes, loops, functions and data structures.</p>
+<p><b>AI:</b> A model trained on general language or images is adapted to a new task.</p>
+<p><b>Algorithm:</b> Transfer learning and fine-tuning.</p>
+</details>
+
+<details>
+<summary>Example 5: Asking questions to learn faster</summary>
+<p><b>Human:</b> A student asks a teacher which concept is most important to understand next.</p>
+<p><b>AI:</b> An algorithm selects the next data point that is expected to improve its model the most.</p>
+<p><b>Algorithm:</b> Active learning and information gain.</p>
+</details>
+
+<details>
+<summary>Example 6: Learning through repetition</summary>
+<p><b>Human:</b> A musician repeats a difficult piano passage until it becomes accurate.</p>
+<p><b>AI:</b> A model repeatedly processes training examples and adjusts its parameters.</p>
+<p><b>Algorithm:</b> Iterative optimization, gradient descent and replay.</p>
+</details>
+</section>
+
+<section id="future">
+<h2>10. Future AI: What Could We Build by Combining Human Learning?</h2>
+
+<p class="lead">Rather than depending on a single algorithm, future intelligent systems could combine several learning mechanisms.</p>
+
+<div class="mind">
+<div class="root">🚀 HUMAN-INSPIRED AI SYSTEM</div>
+<div class="mindgrid">
+<div class="node"><b>Memory Engine</b><span>Retrieval, long-term memory and knowledge graphs.</span></div>
+<div class="node"><b>Practice Engine</b><span>Reinforcement learning and simulation.</span></div>
+<div class="node"><b>Feedback Engine</b><span>Human feedback and evaluation.</span></div>
+<div class="node"><b>Curiosity Engine</b><span>Active learning and information gain.</span></div>
+<div class="node"><b>Reasoning Engine</b><span>Planning, causal reasoning and logic.</span></div>
+<div class="node"><b>Social Engine</b><span>Multi-agent learning and collaboration.</span></div>
+<div class="node"><b>Adaptation Engine</b><span>Transfer and continual learning.</span></div>
+<div class="node"><b>Creative Engine</b><span>Generative models and evolutionary search.</span></div>
+</div>
+</div>
+
+<h3 style="margin-top:20px">Suggested AI research projects</h3>
+<div class="grid">
+<div class="card"><h3>Project 1: AI Personal Tutor</h3><p>Understand the student's knowledge, identify weak topics, generate exercises and adjust teaching difficulty.</p></div>
+<div class="card"><h3>Project 2: AI Learning Memory</h3><p>Build a system that stores concepts, recalls previous mistakes and adapts future lessons.</p></div>
+<div class="card"><h3>Project 3: AI Curiosity Agent</h3><p>Use active learning to select the most useful next experiment or question.</p></div>
+<div class="card"><h3>Project 4: AI Software Engineer</h3><p>Observe code, run tests, identify failures, correct code and learn from reviewed outcomes.</p></div>
+<div class="card"><h3>Project 5: Multi-Agent Researcher</h3><p>Multiple agents investigate, debate, critique and validate different hypotheses.</p></div>
+<div class="card"><h3>Project 6: Lifelong Learning Agent</h3><p>Combine memory, retrieval, controlled updates and regression testing to retain useful knowledge.</p></div>
+</div>
+
+<div class="callout">
+<b>Career perspective:</b> An AI engineer who understands psychology, neuroscience, education, mathematics and machine-learning algorithms can identify opportunities beyond simply integrating existing AI APIs.
+</div>
+</section>
+
+<section id="quiz">
+<h2>11. Test Your Understanding</h2>
+<p class="lead">Check whether you can correlate human learning with AI algorithms.</p>
+<div class="card">
+<div id="question" style="font-size:18px;font-weight:bold"></div>
+<div id="answers" style="display:grid;gap:8px;margin:15px 0"></div>
+<div id="feedback"></div>
+<button onclick="nextQuestion()" id="next" style="margin-top:12px">Next Question →</button>
+<div class="small" id="progress" style="margin-top:10px"></div>
+</div>
+</section>
+
+<footer>
+<b>RBUtech | Human Learning and Artificial Intelligence</b>
+<p>Educational reference material. AI coverage is qualitative and represents current computational approaches, not proof of equivalence to human cognition.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+const techniques=[
+["Observation learning","Watching demonstrations and learning from experience.","Supervised / self-supervised learning","covered"],
+["Imitation","Copying the behaviour of an expert.","Imitation learning / behavioural cloning","covered"],
+["Trial and error","Trying actions and learning from outcomes.","Reinforcement learning","covered"],
+["Deliberate practice","Focused repetition with specific feedback.","Curriculum learning / optimization","partial"],
+["Repetition","Practising repeatedly to improve accuracy.","Iterative optimization","covered"],
+["Spaced repetition","Reviewing information over increasing intervals.","Replay and scheduled training","partial"],
+["Retrieval practice","Recalling information without looking at the answer.","Retrieval systems","partial"],
+["Learning by teaching","Explaining concepts to other people.","Self-explanation and synthetic training","partial"],
+["Self-explanation","Explaining why an answer or solution works.","Reasoning and rationale supervision","partial"],
+["Analogy","Understanding a new concept through a familiar concept.","Analogical reasoning","partial"],
+["Concept mapping","Connecting ideas and organizing relationships.","Knowledge graphs","covered"],
+["Chunking","Grouping information into meaningful units.","Hierarchical representations","partial"],
+["Association","Connecting related events and concepts.","Embedding learning","covered"],
+["Insight learning","Finding an unexpected solution.","Search and program synthesis","partial"],
+["Problem-based learning","Learning by solving practical problems.","Project-based training and RL","partial"],
+["Inquiry learning","Asking questions to discover knowledge.","Active learning","covered"],
+["Hypothesis testing","Testing explanations against evidence.","Bayesian inference and causal discovery","partial"],
+["Learning from mistakes","Correcting errors after observing outcomes.","Backpropagation and optimization","covered"],
+["Feedback learning","Improving from corrections and evaluations.","Human feedback and preference learning","partial"],
+["Reflection","Reviewing past performance.","Evaluation and reflective agents","partial"],
+["Metacognition","Monitoring your own understanding.","Meta-learning and uncertainty estimation","partial"],
+["Goal setting","Creating objectives and milestones.","Planning and hierarchical RL","partial"],
+["Motivation","Learning due to incentives and personal purpose.","Reward models","partial"],
+["Curiosity","Exploring unknown topics and questions.","Curiosity-driven reinforcement learning","partial"],
+["Emotion-based learning","Emotion influences attention and memory.","Affective computing","gap"],
+["Social learning","Learning from other people.","Multi-agent learning","partial"],
+["Debate","Comparing arguments and correcting beliefs.","Multi-agent critique","partial"],
+["Apprenticeship","Learning under an experienced professional.","Imitation and interactive tutoring","partial"],
+["Collaboration","Solving tasks together.","Distributed and multi-agent learning","covered"],
+["Competition","Improving by competing with others.","Self-play and adversarial learning","covered"],
+["Storytelling","Learning through narrative and context.","Sequence and generative models","partial"],
+["Motor learning","Learning movement through practice.","Sensorimotor reinforcement learning","partial"],
+["Sensory learning","Calibrating perception through experience.","Perceptual learning","partial"],
+["Immersion","Learning within the real environment.","Embodied AI and sim-to-real learning","partial"],
+["Transfer learning","Applying old knowledge to new problems.","Transfer learning","covered"],
+["Generalization","Applying knowledge to unseen cases.","Regularization and foundation models","partial"],
+["Creativity","Combining concepts into new ideas.","Generative models","partial"],
+["Aesthetic judgement","Developing taste through experience.","Preference learning","partial"],
+["Intuition","Fast decisions from accumulated experience.","Deep learning and pattern recognition","partial"],
+["Tacit knowledge","Knowing how without explaining every detail.","Implicit representations and imitation","partial"],
+["Common sense","Understanding everyday physical and social rules.","World models and knowledge graphs","partial"],
+["Cultural learning","Learning shared language and social practices.","Language models and cultural simulations","partial"],
+["Language learning","Learning vocabulary, grammar and meaning.","Self-supervised NLP","covered"],
+["Document learning","Learning from books, manuals and references.","Pretraining and RAG","covered"],
+["Mental rehearsal","Imagining actions before performing them.","Model-based RL and planning","partial"],
+["Risk learning","Learning caution from dangerous outcomes.","Safe reinforcement learning","partial"],
+["Habit formation","Developing automatic routines.","Policy learning","partial"],
+["Resilience","Recovering from failures and continuing.","Robust optimization","partial"],
+["Ethical learning","Developing moral judgement.","Preference learning and AI alignment","partial"],
+["Rare-event learning","Learning from unusual important events.","Anomaly detection","partial"],
+["Lifelong learning","Continuously integrating new knowledge.","Continual learning","partial"],
+["Causal reasoning","Understanding why events happen.","Causal inference","partial"],
+["Decision making","Choosing actions among alternatives.","Decision theory and reinforcement learning","covered"],
+["Visual learning","Understanding images and scenes.","Computer vision","covered"],
+["Auditory learning","Learning from sounds and speech.","Audio models","covered"],
+["Spatial learning","Understanding locations and relationships in space.","Spatial AI and robotics","partial"],
+["Learning from failure stories","Understanding mistakes made by others.","Case-based reasoning","partial"],
+["Values-based judgement","Making decisions based on values and priorities.","Constitutional AI and preference learning","partial"]
+];
+
+const body=document.getElementById("techRows");
+const search=document.getElementById("techSearch");
+const filter=document.getElementById("techFilter");
+
+function renderTech(){
+ const q=search.value.toLowerCase();
+ const f=filter.value;
+ const list=techniques.filter(x=>
+  (f==="all"||x[3]===f)&&x.join(" ").toLowerCase().includes(q)
+ );
+ body.innerHTML=list.map(x=>`
+ <tr>
+ <td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td>
+ <td><span class="tag ${x[3]==="covered"?"green":x[3]==="partial"?"amber":"red"}">
+ ${x[3]==="covered"?"ESTABLISHED":x[3]==="partial"?"PARTIAL":"OPEN GAP"}
+ </span></td></tr>`).join("");
+ document.getElementById("resultCount").textContent=
+ "Showing "+list.length+" of "+techniques.length+" learning techniques.";
+}
+search.addEventListener("input",renderTech);
+filter.addEventListener("change",renderTech);
+renderTech();
+
+const questions=[
+ {q:"A student learns by watching an expert perform a task. Which AI algorithm is closest?",a:["Clustering","Imitation Learning","Linear Regression","PCA"],c:1,e:"Imitation learning trains an agent using expert demonstrations."},
+ {q:"Learning through rewards and penalties is closest to which human technique?",a:["Trial and error","Chunking","Storytelling","Spaced repetition"],c:0,e:"Reinforcement learning uses reward signals to improve actions."},
+ {q:"Learning how to learn is associated with which AI family?",a:["Meta-learning","Classification","Clustering","Regression"],c:0,e:"Meta-learning develops the ability to adapt across tasks."},
+ {q:"Which AI family is associated with discovering hidden patterns without labels?",a:["Supervised learning","Unsupervised learning","Imitation learning","RLHF"],c:1,e:"Unsupervised learning finds structure without labelled target answers."},
+ {q:"Which human capability is not fully reproduced by AI?",a:["Image classification","Text prediction","Subjective emotion","Clustering"],c:2,e:"AI can model emotional signals but does not establish human subjective experience."},
+ {q:"Learning from previous knowledge to solve a new task is called?",a:["Transfer learning","Random search","Overfitting","Tokenization"],c:0,e:"Transfer learning reuses knowledge acquired from another task."},
+ {q:"Choosing which example to study next is closest to?",a:["Active learning","Image generation","Sorting","Compression"],c:0,e:"Active learning selects informative examples for further learning."}
+];
+let qi=0,score=0,answered=false;
+function showQuestion(){
+ answered=false;
+ const x=questions[qi];
+ document.getElementById("question").textContent=(qi+1)+". "+x.q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("answers").innerHTML=x.a.map((a,i)=>
+ `<button style="text-align:left;background:#edf3ff;color:#23395b;border:1px solid #cdd9ec" onclick="answer(${i})">${a}</button>`
+ ).join("");
+ document.getElementById("progress").textContent=
+ "Question "+(qi+1)+" of "+questions.length+" | Score: "+score;
+ document.getElementById("next").textContent=qi===questions.length-1?"See Results":"Next Question →";
+}
+function answer(i){
+ if(answered)return;
+ answered=true;
+ const x=questions[qi];
+ if(i===x.c)score++;
+ document.getElementById("feedback").innerHTML=
+ `<div class="callout"><b>${i===x.c?"✅ Correct!":"❌ Not quite."}</b><br>${x.e}</div>`;
+ document.getElementById("progress").textContent="Score: "+score+" / "+questions.length;
+}
+function nextQuestion(){
+ if(!answered){document.getElementById("feedback").textContent="Please select an answer first.";return;}
+ qi++;
+ if(qi>=questions.length){
+ document.getElementById("question").textContent="🎉 Quiz completed!";
+ document.getElementById("answers").innerHTML="";
+ document.getElementById("feedback").innerHTML=
+ `<h3>Your score: ${score} / ${questions.length}</h3><p>${score>=6?"Excellent understanding!":score>=4?"Good progress. Review the learning map once more.":"Keep practising. Revisit the algorithm comparison section."}</p>`;
+ document.getElementById("next").textContent="Restart Quiz";
+ document.getElementById("next").onclick=()=>{
+ qi=0;score=0;document.getElementById("next").onclick=nextQuestion;showQuestion();
+ };
+ return;
+ }
+ showQuestion();
+}
+showQuestion();
+</script>
+</body>
+</html>
+</main></div>
+<footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">same as all ways</div><div class="footer-copy">© <span id="currentYear"></span> All rights reserved.</div></div><nav class="footer-links" aria-label="Footer navigation"><a href="./python.html">Python</a><a href="./java-tech-stack.html">Java Tech Stack</a><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./converter-tools.html">converter-tools</a><a href="./ollama.html">ollama</a></nav></div></footer>
+</div><script>(function(){const toggle=document.getElementById('menuToggle');const nav=document.getElementById('mainNav');const icon=document.getElementById('menuIcon');function setOpen(open){nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');icon.textContent=open?'×':'☰'}toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));nav.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){setOpen(false)}});window.addEventListener('resize',()=>{if(window.innerWidth>720)setOpen(false)});const path=location.pathname.replace(/\/+$/,'');nav.querySelectorAll('a').forEach(a=>{try{if(new URL(a.href,location.href).pathname.replace(/\/+$/,'')===path)a.setAttribute('aria-current','page')}catch(e){}});document.getElementById('currentYear').textContent=new Date().getFullYear()})();</script>
+</body></html>
