@@ -1,0 +1,3028 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101828"><title>ML-T</title>
+<style>
+:root{--primary:#5145e5;--primary-dark:#3930b8;--ink:#172033;--muted:#667085;--border:#e6e8ef;--surface:#fff;--background:#f7f8fc;--max:1240px;--radius:18px;--shadow:0 12px 36px rgba(16,24,40,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--background);color:var(--ink);font:16px/1.7 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #a5a0ff;outline-offset:4px}.site{width:100%;min-height:100vh;overflow:clip}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(16px)}.header-inner{max-width:var(--max);min-height:80px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-width:0}.brand-mark{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;border-radius:14px;background:linear-gradient(135deg,#6558f5,#4035bd);color:#fff;font-size:22px;font-weight:800;box-shadow:0 6px 16px rgba(81,69,229,.24)}.site-title{display:block;color:var(--ink);font-size:19px;font-weight:750;line-height:1.3;letter-spacing:-.5px;overflow-wrap:anywhere}.brand-caption{display:block;margin-top:3px;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.7px;text-transform:uppercase}.header-actions{display:flex;align-items:center;gap:14px}.main-nav{display:flex;align-items:center;gap:5px;min-width:0}.main-nav a{display:inline-flex;align-items:center;padding:9px 12px;border-radius:10px;color:#475467;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}.main-nav a:hover,.main-nav a[aria-current=page]{background:#f0efff;color:var(--primary)}.main-nav .sep{display:none}.contact-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:10px 17px;border-radius:11px;background:var(--primary);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}.contact-button:hover{background:var(--primary-dark);transform:translateY(-1px)}.menu-toggle{display:none;width:43px;height:43px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
+.body{display:grid;grid-template-columns:230px minmax(0,1fr);width:100%;max-width:var(--max);margin:0 auto;padding:36px 28px 60px;gap:28px;align-items:start;min-width:0}.body>*{min-width:0}.body.no-sidebar{grid-template-columns:minmax(0,1fr)}.sidebar{position:sticky;top:108px;min-width:0;padding:21px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}.sidebar:empty{display:none}.sidebar:not(:empty)::before{content:"ON THIS PAGE";display:block;margin:0 10px 13px;color:#98a2b3;font-size:10px;font-weight:800;letter-spacing:1.3px}.sidebar a{display:flex;align-items:center;margin:4px 0;padding:10px 11px;border-radius:10px;color:#475467;font-size:13px;font-weight:600;line-height:1.5;text-decoration:none;overflow-wrap:anywhere;transition:background .2s,color .2s}.sidebar a:hover,.sidebar a[aria-current=page]{background:#f0efff;color:var(--primary)}.content{display:block;width:100%;min-width:0;max-width:100%;padding:clamp(32px,5vw,64px);border:1px solid #e8e5ff;border-radius:24px;background:radial-gradient(ellipse at 100% 0%,rgba(170,158,255,.20),transparent 42%),linear-gradient(135deg,#fff 0%,#f7f6ff 100%);box-shadow:var(--shadow);font-size:17px;line-height:1.8;overflow-wrap:break-word;word-break:normal;white-space:normal}.content h1{max-width:100%;margin:0 0 22px;color:#141b34;font-size:clamp(32px,4.5vw,52px);font-weight:780;line-height:1.15;letter-spacing:-1.2px;overflow-wrap:break-word;word-break:normal;white-space:normal}.content h2{max-width:100%;margin:34px 0 14px;color:var(--ink);font-size:clamp(23px,3vw,30px);line-height:1.3;letter-spacing:-.5px;overflow-wrap:break-word;word-break:normal}.content h3{max-width:100%;margin:26px 0 10px;font-size:20px;line-height:1.4;overflow-wrap:break-word;word-break:normal}.content p,.content li{max-width:100%;color:#475467;font-size:17px;line-height:1.85;overflow-wrap:break-word;word-break:normal;white-space:normal}.content a{color:var(--primary);text-underline-offset:3px}.content img{max-width:100%;height:auto;border-radius:12px}.content table{width:100%;max-width:100%;border-collapse:collapse;overflow-wrap:break-word;background:#fff}.content th,.content td{padding:12px;border:1px solid var(--border);text-align:left}.content th{background:#f8f8fc}.content blockquote{margin:20px 0;padding:8px 18px;border-left:4px solid var(--primary);background:#f5f4ff;color:#475467}.content pre{max-width:100%;overflow:auto;padding:16px;border-radius:12px;background:#101828;color:#f8fafc}.content code{overflow-wrap:anywhere;word-break:normal}.site-footer{border-top:1px solid var(--border);background:#fff}.footer-inner{max-width:var(--max);margin:0 auto;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}.footer-brand{color:var(--ink);font-size:13px;font-weight:750}.footer-copy{margin-top:3px;color:var(--muted);font-size:12px}.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-links a{color:#667085;font-size:12px;text-decoration:none}.footer-links a:hover{color:var(--primary)}
+@media(max-width:980px){.header-inner{padding:12px 20px}.header-actions{gap:8px}.main-nav a{padding:8px 9px;font-size:13px}.body{grid-template-columns:190px minmax(0,1fr);gap:18px;padding:22px 20px 40px}.content{padding:32px}}
+@media(max-width:720px){.header-inner{min-height:70px;padding:11px 16px;gap:10px}.brand-mark{width:39px;height:39px;font-size:19px}.site-title{font-size:16px}.brand-caption{font-size:9px}.header-actions{gap:8px}.contact-button{display:none}.menu-toggle{display:grid;place-items:center;flex-shrink:0}.main-nav{display:none;position:absolute;top:100%;left:0;right:0;padding:12px 16px 17px;flex-direction:column;align-items:stretch;gap:4px;border-bottom:1px solid var(--border);background:#fff;box-shadow:0 14px 20px rgba(16,24,40,.06)}.main-nav.is-open{display:flex}.main-nav a{padding:11px 13px;font-size:14px}.body{display:flex;flex-direction:column;gap:16px;padding:16px 14px 30px}.sidebar{position:static;width:100%;padding:12px}.sidebar:not(:empty)::before{margin:0 8px 6px}.sidebar a{display:inline-flex;margin:3px;padding:8px 9px;font-size:12px}.content{width:100%;padding:28px 21px;border-radius:18px}.content h1{font-size:clamp(31px,8vw,42px);letter-spacing:-1.3px}.content p,.content li{font-size:16px}.content table{display:block;overflow-x:auto}.footer-inner{padding:22px 16px;align-items:flex-start;flex-direction:column}.footer-links{gap:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body><div class="site">
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.html" aria-label="Home"><span class="brand-mark" aria-hidden="true">S</span><span><span class="site-title">same as all ways</span><span class="brand-caption">Ideas. Solutions. Growth.</span></span></a><div class="header-actions"><nav class="main-nav" id="mainNav" aria-label="Main navigation"><a href="./python.html">Python</a><a href="./java-tech-stack.html">Java Tech Stack</a><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./converter-tools.html">converter-tools</a><a href="./ollama.html">ollama</a></nav><a class="contact-button" href="./contact.html">Let's Talk ↗</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="mainNav" aria-expanded="false"><span id="menuIcon" aria-hidden="true">☰</span></button></div></div></header>
+<div class="body no-sidebar"><aside class="sidebar" aria-label="Child pages"></aside><main class="content"><h1>ML-T</h1><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RBUtech beginner-friendly Machine Learning course with Python examples, algorithms, interactive demonstrations and pretrained models.">
+<title>Machine Learning — Complete Beginner to Advanced Learning Path | RBUtech</title>
+
+<style>
+:root{
+ --py6-ink:#182338;--py6-muted:#5b6880;--py6-bg:#f4f7fb;
+ --py6-card:#fff;--py6-primary:#2457c5;--py6-secondary:#0e9384;
+ --py6-border:#dce4ef;--py6-code:#111827;--py6-warn:#fff4d7;
+ --py6-good:#e4f8ee;--py6-radius:16px;
+ --py6-shadow:0 8px 26px rgba(24,35,56,.07)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{
+ margin:0;background:var(--py6-bg);color:var(--py6-ink);
+ font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif
+}
+a{color:var(--py6-primary)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.py6-shell{
+ max-width:1500px;margin:auto;display:grid;
+ grid-template-columns:275px minmax(0,1fr);gap:24px;padding:22px
+}
+.py6-sidebar{
+ align-self:start;position:sticky;top:14px;
+ max-height:calc(100vh - 28px);overflow:auto;background:#fff;
+ border:1px solid var(--py6-border);border-radius:var(--py6-radius);
+ padding:18px;box-shadow:var(--py6-shadow)
+}
+.py6-brand{font-weight:900;font-size:1.2rem;color:var(--py6-primary)}
+.py6-side-sub{font-size:.82rem;color:var(--py6-muted);margin-bottom:14px}
+.py6-nav{display:grid;gap:4px}
+.py6-nav a{
+ text-decoration:none;padding:7px 10px;border-radius:9px;
+ color:#39465c;font-size:.88rem
+}
+.py6-nav a:hover,.py6-nav a.py6-active{
+ background:#eaf0ff;color:#1747b0;font-weight:700
+}
+.py6-progress-wrap{margin:14px 0 4px}
+.py6-progress-top{
+ display:flex;justify-content:space-between;
+ font-size:.82rem;color:var(--py6-muted)
+}
+.py6-progress{height:8px;background:#e7edf5;border-radius:99px;overflow:hidden}
+.py6-progress span{
+ display:block;width:0;height:100%;
+ background:linear-gradient(90deg,var(--py6-primary),var(--py6-secondary));
+ transition:width .2s
+}
+.py6-main{min-width:0}
+.py6-hero{
+ background:linear-gradient(130deg,#172b58,#2457c5 65%,#0e9384);
+ color:#fff;border-radius:22px;padding:clamp(24px,5vw,52px);
+ box-shadow:var(--py6-shadow);margin-bottom:20px
+}
+.py6-kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:800;opacity:.86}
+.py6-hero h1{line-height:1.13;font-size:clamp(2rem,4vw,3.25rem);margin:12px 0}
+.py6-hero p{max-width:850px;color:#eaf1ff;font-size:1.08rem}
+.py6-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.py6-badge{
+ display:inline-flex;align-items:center;border:1px solid #ffffff55;
+ background:#ffffff15;border-radius:99px;padding:5px 11px;font-size:.82rem
+}
+.py6-section{
+ background:var(--py6-card);border:1px solid var(--py6-border);
+ border-radius:var(--py6-radius);padding:clamp(18px,3vw,30px);
+ margin:18px 0;box-shadow:var(--py6-shadow)
+}
+.py6-section h2{font-size:clamp(1.45rem,2.5vw,2rem);line-height:1.25;margin:0 0 14px}
+.py6-section h3{margin:22px 0 8px;line-height:1.3}
+.py6-lead{font-size:1.05rem;color:#43516a}
+.py6-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.py6-grid.py6-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.py6-card{
+ border:1px solid var(--py6-border);border-radius:13px;
+ padding:16px;background:#fff;min-width:0
+}
+.py6-card h3{margin:0 0 8px}
+.py6-callout{
+ padding:14px 16px;border-left:4px solid var(--py6-primary);
+ background:#eef4ff;border-radius:9px;margin:14px 0
+}
+.py6-warning{background:var(--py6-warn);border-left-color:#d38a00}
+.py6-success{background:var(--py6-good);border-left-color:#15945e}
+.py6-muted{color:var(--py6-muted)}
+.py6-tag{
+ display:inline-block;background:#edf2ff;color:#204eae;
+ border-radius:7px;padding:2px 8px;font-size:.8rem;font-weight:750
+}
+.py6-diagram{
+ border:1px solid var(--py6-border);
+ background:linear-gradient(180deg,#fbfdff,#f2f6fc);
+ border-radius:14px;padding:18px;margin:14px 0;overflow:auto
+}
+.py6-flow{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:220px}
+.py6-node{
+ border:1px solid #a9bee9;background:#fff;border-radius:10px;
+ padding:10px 16px;text-align:center;font-weight:700;
+ min-width:160px;max-width:100%;box-shadow:0 3px 8px #172b580d
+}
+.py6-node.py6-blue{background:#eaf0ff;border-color:#9ab2f1}
+.py6-node.py6-green{background:#e4f8ee;border-color:#91d9b1}
+.py6-node.py6-orange{background:#fff4d7;border-color:#e7c56d}
+.py6-arrow{font-size:1.3rem;font-weight:900;color:var(--py6-primary);line-height:1}
+.py6-branches{display:grid;grid-template-columns:repeat(5,minmax(110px,1fr));gap:8px;width:100%}
+.py6-branches .py6-node{min-width:0;font-size:.9rem}
+.py6-tree{
+ font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+ background:#111827;color:#e5edff;padding:18px;border-radius:12px;
+ overflow:auto;white-space:pre;line-height:1.7
+}
+.py6-codewrap{position:relative;margin:12px 0}
+.py6-code{
+ display:block;background:var(--py6-code);color:#e5edff;
+ border-radius:12px;padding:18px;overflow:auto;white-space:pre;
+ font:.88rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4
+}
+.py6-copy{
+ position:absolute;right:8px;top:8px;border:1px solid #ffffff55;
+ background:#28364c;color:#fff;border-radius:7px;padding:5px 9px;font-size:.78rem
+}
+.py6-output{
+ background:#f0f4f8;border:1px dashed #c4d0df;border-radius:9px;
+ padding:12px;margin:8px 0;color:#27364b;
+ font:.9rem/1.6 ui-monospace,monospace;white-space:pre-wrap
+}
+.py6-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.93rem}
+.py6-table th,.py6-table td{
+ border:1px solid var(--py6-border);padding:10px;text-align:left;vertical-align:top
+}
+.py6-table th{background:#edf2fb}
+.py6-table code{overflow-wrap:anywhere}
+.py6-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.py6-btn{
+ border:0;border-radius:9px;background:var(--py6-primary);
+ color:#fff;font-weight:750;padding:9px 14px
+}
+.py6-btn.py6-light{background:#eaf0ff;color:#1b4db4}
+.py6-input,.py6-select{
+ border:1px solid #b9c7da;border-radius:8px;padding:9px;
+ background:#fff;color:var(--py6-ink);max-width:100%
+}
+.py6-checklist{display:grid;gap:9px}
+.py6-check{
+ display:flex;gap:10px;align-items:flex-start;
+ background:#f8faff;border:1px solid var(--py6-border);
+ border-radius:10px;padding:10px
+}
+.py6-check input{margin-top:6px;accent-color:var(--py6-primary)}
+details.py6-details{
+ border:1px solid var(--py6-border);border-radius:10px;
+ padding:11px 14px;margin:10px 0
+}
+details.py6-details summary{cursor:pointer;font-weight:750}
+.py6-quiz-q{border:1px solid var(--py6-border);border-radius:12px;padding:15px;margin:12px 0}
+.py6-quiz-q label{display:block;padding:6px 0;cursor:pointer}
+.py6-feedback{font-weight:750;margin-top:8px}
+.py6-good-text{color:#087443}
+.py6-bad-text{color:#a12a2a}
+.py6-footer{color:var(--py6-muted);text-align:center;padding:22px}
+.py6-mini{font-size:.88rem}
+.py6-pillrow{display:flex;gap:8px;flex-wrap:wrap}
+.py6-pill{padding:6px 10px;background:#edf4f9;border-radius:99px;font-size:.83rem}
+.py6-two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.py6-hidden{display:none!important}
+.py6-canvas{
+ width:100%;height:300px;border:1px solid var(--py6-border);
+ border-radius:12px;background:#fff;display:block
+}
+.py6-result{
+ background:#eaf8f1;border:1px solid #b8e2cc;
+ border-radius:10px;padding:12px;margin-top:10px;font-weight:700
+}
+@media(max-width:1000px){
+ .py6-shell{grid-template-columns:1fr;padding:12px}
+ .py6-sidebar{position:relative;top:auto;max-height:none}
+ .py6-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .py6-grid.py6-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .py6-branches{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .py6-grid,.py6-grid.py6-three,.py6-two-col{grid-template-columns:1fr}
+ .py6-nav{grid-template-columns:1fr 1fr}
+ .py6-section{padding:16px}
+ .py6-code{font-size:.8rem;padding:15px}
+ .py6-branches{grid-template-columns:1fr 1fr}
+ .py6-table{font-size:.82rem}
+ .py6-table th,.py6-table td{padding:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+
+<body>
+<div class="py6-shell">
+
+<aside class="py6-sidebar" aria-label="Page navigation">
+ <div class="py6-brand">RBUtech · Python + AI</div>
+ <div class="py6-side-sub">Machine Learning learning path</div>
+
+ <div class="py6-progress-wrap">
+  <div class="py6-progress-top">
+   <span>Page reading progress</span><strong id="py6-progress-text">0%</strong>
+  </div>
+  <div class="py6-progress" role="progressbar" aria-label="Page reading progress"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="py6-progress">
+   <span id="py6-progress-bar"></span>
+  </div>
+ </div>
+
+ <nav class="py6-nav" id="py6-nav">
+  <a href="#py6-intro">Introduction</a>
+  <a href="#py6-objectives">Learning objectives</a>
+  <a href="#py6-mindmap">ML mind map</a>
+  <a href="#py6-meaning">What is ML?</a>
+  <a href="#py6-workflow">ML workflow</a>
+  <a href="#py6-data">Data fundamentals</a>
+  <a href="#py6-types">Types of ML</a>
+  <a href="#py6-regression">Regression</a>
+  <a href="#py6-classification">Classification</a>
+  <a href="#py6-unsupervised">Unsupervised learning</a>
+  <a href="#py6-reinforcement">Reinforcement learning</a>
+  <a href="#py6-algorithms">ML algorithms</a>
+  <a href="#py6-preprocessing">Data preprocessing</a>
+  <a href="#py6-evaluation">Model evaluation</a>
+  <a href="#py6-overfitting">Overfitting</a>
+  <a href="#py6-feature">Feature engineering</a>
+  <a href="#py6-deep">Deep learning</a>
+  <a href="#py6-special">Special ML areas</a>
+  <a href="#py6-python">Python environment</a>
+  <a href="#py6-linear-lab">Interactive regression lab</a>
+  <a href="#py6-knn-lab">Interactive classification lab</a>
+  <a href="#py6-project">Complete ML project</a>
+  <a href="#py6-models">Download pretrained models</a>
+  <a href="#py6-deployment">Real-time prediction</a>
+  <a href="#py6-roadmap">Learning roadmap</a>
+  <a href="#py6-exercises">Exercises</a>
+  <a href="#py6-quiz">Knowledge quiz</a>
+  <a href="#py6-summary">Completion checklist</a>
+  <a href="#py6-references">References</a>
+ </nav>
+</aside>
+
+<main class="py6-main">
+
+<header class="py6-hero" id="py6-intro">
+ <div class="py6-kicker">Python learning path · Page 6</div>
+ <h1>Machine Learning — From Zero to Practical AI</h1>
+ <p>
+  Understand Machine Learning as a beginner, learn the important algorithms,
+  write Python programs, train models, evaluate predictions, experiment with
+  interactive examples and practise using pretrained AI models.
+ </p>
+ <div class="py6-badges">
+  <span class="py6-badge">Beginner friendly</span>
+  <span class="py6-badge">Python examples</span>
+  <span class="py6-badge">Practical algorithms</span>
+  <span class="py6-badge">Interactive labs</span>
+  <span class="py6-badge">Pretrained models</span>
+ </div>
+</header>
+
+<section class="py6-section">
+ <h2>Welcome: imagine teaching a computer like a student</h2>
+ <p class="py6-lead">
+  Imagine you are teaching a child to identify fruits. You show the child
+  100 pictures and tell them which pictures contain apples, bananas and oranges.
+  After enough examples, the child starts identifying fruits in new pictures.
+  Machine Learning follows a similar idea: a computer learns patterns from data.
+ </p>
+
+ <div class="py6-grid py6-three">
+  <div class="py6-card">
+   <h3>📚 Give examples</h3>
+   <p>Provide historical information such as house sizes and their selling prices.</p>
+  </div>
+  <div class="py6-card">
+   <h3>🧠 Learn patterns</h3>
+   <p>The algorithm discovers relationships between the input and the answer.</p>
+  </div>
+  <div class="py6-card">
+   <h3>🔮 Make predictions</h3>
+   <p>Give a new house size and ask the trained model to estimate its price.</p>
+  </div>
+ </div>
+
+ <div class="py6-callout py6-warning">
+  <strong>Teacher's note:</strong> Machine Learning does not mean that a computer
+  thinks exactly like a human. It means that an algorithm finds useful patterns
+  in data and uses those patterns to make predictions or decisions.
+ </div>
+</section>
+
+<section class="py6-section" id="py6-objectives">
+ <h2>1. What will you learn?</h2>
+ <div class="py6-grid">
+  <div class="py6-card">
+   <h3>Foundations</h3>
+   <ul>
+    <li>What is Artificial Intelligence?</li>
+    <li>What is Machine Learning?</li>
+    <li>AI vs ML vs Deep Learning</li>
+    <li>Data, features and labels</li>
+    <li>Training and testing</li>
+   </ul>
+  </div>
+  <div class="py6-card">
+   <h3>Algorithms</h3>
+   <ul>
+    <li>Linear and logistic regression</li>
+    <li>Decision trees and random forests</li>
+    <li>K-Nearest Neighbours</li>
+    <li>Support Vector Machines</li>
+    <li>K-Means clustering</li>
+    <li>Naive Bayes and gradient boosting</li>
+   </ul>
+  </div>
+  <div class="py6-card">
+   <h3>Practical engineering</h3>
+   <ul>
+    <li>Python, NumPy, Pandas and scikit-learn</li>
+    <li>Data cleaning and preprocessing</li>
+    <li>Model evaluation and improvement</li>
+    <li>Pretrained model downloads</li>
+    <li>Model serving with FastAPI</li>
+   </ul>
+  </div>
+  <div class="py6-card">
+   <h3>Advanced direction</h3>
+   <ul>
+    <li>Neural networks and deep learning</li>
+    <li>Natural Language Processing</li>
+    <li>Computer Vision</li>
+    <li>Time-series forecasting</li>
+    <li>Reinforcement Learning</li>
+    <li>MLOps and model monitoring</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="py6-section" id="py6-mindmap">
+ <h2>2. Machine Learning mind map</h2>
+ <p>First understand the complete landscape. We will study each branch separately.</p>
+
+ <div class="py6-diagram">
+  <div class="py6-mind-center">MACHINE LEARNING</div>
+  <div class="py6-branches">
+   <div class="py6-node py6-blue">Supervised Learning<br><small>Known answers</small></div>
+   <div class="py6-node py6-green">Unsupervised Learning<br><small>Find groups</small></div>
+   <div class="py6-node py6-orange">Reinforcement Learning<br><small>Rewards</small></div>
+   <div class="py6-node">Deep Learning<br><small>Neural networks</small></div>
+   <div class="py6-node">Model Evaluation<br><small>Measure quality</small></div>
+   <div class="py6-node">Data Engineering<br><small>Prepare data</small></div>
+   <div class="py6-node">Feature Engineering<br><small>Create useful inputs</small></div>
+   <div class="py6-node">NLP<br><small>Understand text</small></div>
+   <div class="py6-node">Computer Vision<br><small>Understand images</small></div>
+   <div class="py6-node">MLOps<br><small>Deploy and monitor</small></div>
+  </div>
+ </div>
+
+ <div class="py6-callout">
+  <strong>Remember this:</strong> algorithms are the learning methods.
+  Data is the material they learn from. A model is the result of training
+  an algorithm on data.
+ </div>
+</section>
+
+<section class="py6-section" id="py6-meaning">
+ <h2>3. What is Artificial Intelligence and Machine Learning?</h2>
+
+ <h3>Artificial Intelligence (AI)</h3>
+ <p>
+  Artificial Intelligence is the broad field of building computer systems
+  that perform tasks normally associated with human intelligence, such as
+  understanding language, recognising images, planning or making decisions.
+ </p>
+
+ <h3>Machine Learning (ML)</h3>
+ <p>
+  Machine Learning is a part of AI. Instead of writing every rule manually,
+  we provide data and let an algorithm learn patterns from that data.
+ </p>
+
+ <h3>Deep Learning (DL)</h3>
+ <p>
+  Deep Learning is a part of Machine Learning. It uses neural networks with
+  multiple layers to learn complex patterns. It is widely used in speech,
+  images, language and generative AI.
+ </p>
+
+ <div class="py6-diagram">
+  <div class="py6-flow">
+   <div class="py6-node py6-blue">Artificial Intelligence (AI)</div>
+   <div class="py6-arrow">↓ includes</div>
+   <div class="py6-node py6-green">Machine Learning (ML)</div>
+   <div class="py6-arrow">↓ includes</div>
+   <div class="py6-node py6-orange">Deep Learning (DL)</div>
+  </div>
+ </div>
+
+ <h3>Everyday examples</h3>
+ <table class="py6-table">
+  <thead><tr><th>Application</th><th>What it does</th><th>Possible technology</th></tr></thead>
+  <tbody>
+   <tr><td>Email spam filter</td><td>Predicts whether an email is spam.</td><td>Classification</td></tr>
+   <tr><td>Shopping recommendations</td><td>Suggests products based on behaviour.</td><td>Recommendation systems</td></tr>
+   <tr><td>Face recognition</td><td>Identifies patterns in faces.</td><td>Computer Vision / Deep Learning</td></tr>
+   <tr><td>Voice assistant</td><td>Converts speech into text and responds.</td><td>Speech AI / NLP</td></tr>
+   <tr><td>House price estimate</td><td>Predicts a numeric price.</td><td>Regression</td></tr>
+   <tr><td>Customer grouping</td><td>Groups similar customers.</td><td>Clustering</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Traditional programming vs Machine Learning</h3>
+ <div class="py6-grid">
+  <div class="py6-card">
+   <h3>Traditional programming</h3>
+   <div class="py6-tree">Input + Human-written rules
+             ↓
+        Program
+             ↓
+          Output</div>
+   <p>We manually define the rules.</p>
+  </div>
+  <div class="py6-card">
+   <h3>Machine Learning</h3>
+   <div class="py6-tree">Examples + Correct answers
+             ↓
+        Learning algorithm
+             ↓
+          Model
+             ↓
+      Prediction for new input</div>
+   <p>The algorithm learns patterns from examples.</p>
+  </div>
+ </div>
+
+ <h3>Python example: a manually written rule</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>temperature = 39
+
+if temperature > 37:
+    print("High temperature")
+else:
+    print("Normal temperature")</code></pre>
+ </div>
+ <div class="py6-output">Output:
+High temperature</div>
+ <p>
+  This is traditional rule-based programming. A Machine Learning model
+  would instead learn a relationship from many examples. In real healthcare,
+  a temperature alone is not enough to diagnose a person.
+ </p>
+</section>
+
+<section class="py6-section" id="py6-workflow">
+ <h2>4. How does a Machine Learning project work?</h2>
+ <p>
+  A Machine Learning project is not simply choosing an algorithm and calling
+  <code>fit()</code>. Most real work involves understanding, preparing and
+  validating data.
+ </p>
+
+ <div class="py6-diagram">
+  <div class="py6-flow">
+   <div class="py6-node">1. Understand the problem</div>
+   <div class="py6-arrow">↓</div>
+   <div class="py6-node">2. Collect data</div>
+   <div class="py6-arrow">↓</div>
+   <div class="py6-node">3. Clean and prepare data</div>
+   <div class="py6-arrow">↓</div>
+   <div class="py6-node py6-blue">4. Select an algorithm</div>
+   <div class="py6-arrow">↓</div>
+   <div class="py6-node">5. Train the model</div>
+   <div class="py6-arrow">↓</div>
+   <div class="py6-node">6. Evaluate the model</div>
+   <div class="py6-arrow">↓</div>
+   <div class="py6-node py6-green">7. Deploy the model</div>
+   <div class="py6-arrow">↓</div>
+   <div class="py6-node py6-orange">8. Monitor and improve</div>
+  </div>
+ </div>
+
+ <h3>Understand the example: house price prediction</h3>
+ <p>Suppose you want to predict the selling price of a house.</p>
+ <table class="py6-table">
+  <thead><tr><th>House size (sq ft)</th><th>Bedrooms</th><th>Age (years)</th><th>Price (AED)</th></tr></thead>
+  <tbody>
+   <tr><td>800</td><td>1</td><td>10</td><td>400,000</td></tr>
+   <tr><td>1,000</td><td>2</td><td>8</td><td>520,000</td></tr>
+   <tr><td>1,200</td><td>2</td><td>5</td><td>650,000</td></tr>
+   <tr><td>1,500</td><td>3</td><td>3</td><td>850,000</td></tr>
+  </tbody>
+ </table>
+
+ <p>
+  The model studies how house size, bedrooms and age relate to price.
+  Then we give it a new house and ask for a prediction.
+ </p>
+
+ <h3>Python: the smallest possible ML example</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.linear_model import LinearRegression
+
+# Input data: house size in square feet
+X = [[800], [1000], [1200], [1500]]
+
+# Correct answers: price in AED
+y = [400000, 520000, 650000, 850000]
+
+# Create a learning algorithm
+model = LinearRegression()
+
+# Learn from the examples
+model.fit(X, y)
+
+# Predict the price of a 1300 sq ft house
+prediction = model.predict([[1300]])
+
+print("Predicted price:", prediction[0])</code></pre>
+ </div>
+ <p class="py6-mini py6-muted">
+  The numbers are illustrative teaching data, not actual property valuations.
+  Exact predictions depend on the data and the model.
+ </p>
+</section>
+
+<section class="py6-section" id="py6-data">
+ <h2>5. Understand data: features, labels, rows and columns</h2>
+
+ <p>
+  Data is the foundation of Machine Learning. Think of a spreadsheet containing
+  student marks. Each row represents one student. Each column represents one
+  property of that student.
+ </p>
+
+ <table class="py6-table">
+  <thead><tr><th>Study hours</th><th>Attendance %</th><th>Previous marks</th><th>Passed?</th></tr></thead>
+  <tbody>
+   <tr><td>2</td><td>60</td><td>45</td><td>No</td></tr>
+   <tr><td>4</td><td>75</td><td>55</td><td>Yes</td></tr>
+   <tr><td>6</td><td>90</td><td>70</td><td>Yes</td></tr>
+   <tr><td>1</td><td>50</td><td>30</td><td>No</td></tr>
+  </tbody>
+ </table>
+
+ <div class="py6-grid">
+  <div class="py6-card">
+   <h3>Features (X)</h3>
+   <p>The input information used to make a prediction.</p>
+   <ul><li>Study hours</li><li>Attendance</li><li>Previous marks</li></ul>
+  </div>
+  <div class="py6-card">
+   <h3>Label / target (y)</h3>
+   <p>The answer we want the model to learn to predict.</p>
+   <ul><li>Passed or failed</li><li>House price</li><li>Customer churn</li></ul>
+  </div>
+ </div>
+
+ <h3>Python example using Pandas</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>import pandas as pd
+
+data = {
+    "study_hours": [2, 4, 6, 1],
+    "attendance": [60, 75, 90, 50],
+    "previous_marks": [45, 55, 70, 30],
+    "passed": [0, 1, 1, 0]
+}
+
+df = pd.DataFrame(data)
+
+# Features
+X = df[["study_hours", "attendance", "previous_marks"]]
+
+# Target
+y = df["passed"]
+
+print(X)
+print(y)</code></pre>
+ </div>
+
+ <div class="py6-output">The features are the three input columns.
+The target is the passed column.
+0 means No; 1 means Yes.</div>
+
+ <h3>Important data vocabulary</h3>
+ <table class="py6-table">
+  <thead><tr><th>Term</th><th>Simple meaning</th></tr></thead>
+  <tbody>
+   <tr><td>Dataset</td><td>The complete collection of examples.</td></tr>
+   <tr><td>Sample / instance</td><td>One row or one example.</td></tr>
+   <tr><td>Feature</td><td>An input property used for learning.</td></tr>
+   <tr><td>Label</td><td>The correct answer supplied during supervised training.</td></tr>
+   <tr><td>Target</td><td>The value the model is trying to predict.</td></tr>
+   <tr><td>Inference</td><td>Using a trained model to make a prediction.</td></tr>
+   <tr><td>Model</td><td>The learned mathematical patterns and parameters.</td></tr>
+  </tbody>
+ </table>
+
+ <div class="py6-callout py6-warning">
+  <strong>Common mistake:</strong> never include the answer column as an input
+  feature when the goal is to predict that same answer. This is a form of
+  target leakage and can make test results misleading.
+ </div>
+</section>
+
+<section class="py6-section" id="py6-types">
+ <h2>6. The three major types of Machine Learning</h2>
+
+ <h3>6.1 Supervised Learning</h3>
+ <p>
+  Supervised Learning means the training data contains both the input and
+  the correct answer. The model learns the relationship between them.
+ </p>
+ <p><strong>Teacher analogy:</strong> a teacher gives a question and its correct answer. The student learns from solved examples.</p>
+ <div class="py6-card">
+  <div class="py6-tree">Input: Study hours = 5
+Correct answer: Passed
+
+Input: Study hours = 1
+Correct answer: Failed
+
+Input: Study hours = 4
+Correct answer: Passed
+
+        ↓ Learn patterns
+
+New input: Study hours = 3
+Prediction: Passed / Failed</div>
+ </div>
+ <p><strong>Common uses:</strong> price prediction, spam detection, fraud classification, customer churn prediction.</p>
+
+ <h3>6.2 Unsupervised Learning</h3>
+ <p>
+  Unsupervised Learning means the data does not provide the correct answer.
+  The algorithm tries to discover patterns, similarities or groups.
+ </p>
+ <p><strong>Teacher analogy:</strong> a teacher gives 100 mixed objects and asks students to group similar objects without providing the categories.</p>
+ <div class="py6-card">
+  <div class="py6-tree">Customer data
+      ↓
+Find similarities
+      ↓
+Group 1: Budget shoppers
+Group 2: Premium shoppers
+Group 3: Occasional shoppers</div>
+ </div>
+ <p><strong>Common uses:</strong> customer segmentation, anomaly detection, grouping similar documents.</p>
+
+ <h3>6.3 Reinforcement Learning</h3>
+ <p>
+  Reinforcement Learning is based on an agent taking actions in an environment
+  and receiving rewards or penalties. It learns a strategy that aims to
+  maximise long-term reward.
+ </p>
+ <p><strong>Teacher analogy:</strong> a child learns a game by trying different moves. Good moves receive rewards; poor moves receive penalties.</p>
+ <div class="py6-card">
+  <div class="py6-tree">Agent
+  ↓ chooses action
+Environment
+  ↓ returns result
+Reward or penalty
+  ↓
+Agent improves its strategy</div>
+ </div>
+ <p><strong>Common uses:</strong> robotics research, game-playing agents, resource allocation and control systems.</p>
+
+ <table class="py6-table">
+  <thead><tr><th>Type</th><th>Training data</th><th>Main goal</th><th>Example</th></tr></thead>
+  <tbody>
+   <tr><td>Supervised</td><td>Inputs + correct answers</td><td>Predict an answer</td><td>Predict house price</td></tr>
+   <tr><td>Unsupervised</td><td>Inputs without labels</td><td>Discover patterns</td><td>Group customers</td></tr>
+   <tr><td>Reinforcement</td><td>Actions and rewards</td><td>Learn a strategy</td><td>Train a game agent</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section class="py6-section" id="py6-regression">
+ <h2>7. Regression: predicting a number</h2>
+
+ <p>
+  Regression is a supervised learning task. The target is a numeric value.
+  The model learns from historical examples and predicts a number for a new input.
+ </p>
+
+ <div class="py6-grid">
+  <div class="py6-card">
+   <h3>Examples</h3>
+   <ul>
+    <li>House price: AED 750,000</li>
+    <li>Monthly sales: AED 80,000</li>
+    <li>Delivery time: 35 minutes</li>
+    <li>Electricity consumption: 500 kWh</li>
+   </ul>
+  </div>
+  <div class="py6-card">
+   <h3>Typical algorithms</h3>
+   <ul>
+    <li>Linear Regression</li>
+    <li>Polynomial Regression</li>
+    <li>Decision Tree Regressor</li>
+    <li>Random Forest Regressor</li>
+    <li>Gradient Boosting Regressor</li>
+   </ul>
+  </div>
+ </div>
+
+ <h3>Linear Regression: understand the line</h3>
+ <p>
+  Imagine that house prices tend to increase as house size increases.
+  Linear Regression tries to fit a straight line that represents the
+  relationship between the input and the target.
+ </p>
+
+ <div class="py6-diagram">
+  <svg viewBox="0 0 600 280" width="100%" role="img" aria-label="Illustrative upward sloping regression line with house size on horizontal axis and price on vertical axis">
+   <line x1="60" y1="20" x2="60" y2="235" stroke="#52627a" stroke-width="2"/>
+   <line x1="60" y1="235" x2="560" y2="235" stroke="#52627a" stroke-width="2"/>
+   <text x="300" y="270" text-anchor="middle" fill="currentColor">House size →</text>
+   <text x="18" y="130" transform="rotate(-90 18 130)" text-anchor="middle" fill="currentColor">Price →</text>
+   <line x1="90" y1="205" x2="520" y2="45" stroke="#2457c5" stroke-width="4"/>
+   <circle cx="130" cy="188" r="7" fill="#0e9384"/>
+   <circle cx="210" cy="165" r="7" fill="#0e9384"/>
+   <circle cx="285" cy="145" r="7" fill="#0e9384"/>
+   <circle cx="365" cy="100" r="7" fill="#0e9384"/>
+   <circle cx="455" cy="75" r="7" fill="#0e9384"/>
+   <text x="380" y="40" fill="#2457c5">Best-fit line</text>
+  </svg>
+  <p class="py6-mini py6-muted">Illustrative drawing only. Real data may not follow a straight line.</p>
+ </div>
+
+ <h3>The equation</h3>
+ <div class="py6-card">
+  <p><strong>y = mx + b</strong></p>
+  <ul>
+   <li><strong>x:</strong> input, such as house size.</li>
+   <li><strong>y:</strong> predicted price.</li>
+   <li><strong>m:</strong> slope, how much y changes when x changes.</li>
+   <li><strong>b:</strong> intercept, the predicted value when x is zero.</li>
+  </ul>
+ </div>
+
+ <h3>Python example: Linear Regression</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.linear_model import LinearRegression
+
+# House sizes
+X = [[800], [1000], [1200], [1500], [1800]]
+
+# Example selling prices
+y = [400000, 520000, 650000, 850000, 980000]
+
+model = LinearRegression()
+model.fit(X, y)
+
+new_house = [[1300]]
+predicted_price = model.predict(new_house)
+
+print("Predicted price:", round(predicted_price[0], 2))
+print("Slope:", model.coef_[0])
+print("Intercept:", model.intercept_)</code></pre>
+ </div>
+ <p><strong>What happened?</strong></p>
+ <ol>
+  <li>We supplied house sizes as X.</li>
+  <li>We supplied historical prices as y.</li>
+  <li><code>fit()</code> learned the relationship.</li>
+  <li><code>predict()</code> estimated a price for a new house.</li>
+ </ol>
+
+ <h3>Polynomial Regression</h3>
+ <p>
+  Sometimes the relationship is curved rather than straight. Polynomial
+  features allow a linear model to represent curved relationships.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+
+X = [[1], [2], [3], [4], [5]]
+y = [2, 5, 10, 17, 26]
+
+model = make_pipeline(
+    PolynomialFeatures(degree=2),
+    LinearRegression()
+)
+
+model.fit(X, y)
+
+print(model.predict([[6]]))</code></pre>
+ </div>
+ <div class="py6-callout py6-warning">
+  A higher polynomial degree is not automatically better. Very complex models
+  can memorise training examples and perform poorly on new data.
+ </div>
+</section>
+
+<section class="py6-section" id="py6-classification">
+ <h2>8. Classification: predicting a category</h2>
+
+ <p>
+  Classification is a supervised learning task where the answer is a category
+  or class, rather than a continuous number.
+ </p>
+
+ <h3>Everyday examples</h3>
+ <table class="py6-table">
+  <thead><tr><th>Problem</th><th>Possible categories</th></tr></thead>
+  <tbody>
+   <tr><td>Email filtering</td><td>Spam / Not spam</td></tr>
+   <tr><td>Customer churn</td><td>Will leave / Will stay</td></tr>
+   <tr><td>Payment monitoring</td><td>Suspicious / Normal</td></tr>
+   <tr><td>Image recognition</td><td>Cat / Dog / Bird</td></tr>
+   <tr><td>Sentiment analysis</td><td>Positive / Negative / Neutral</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Logistic Regression</h3>
+ <p>
+  Despite its name, Logistic Regression is commonly used for classification.
+  It estimates a probability for a class and then applies a decision threshold.
+ </p>
+
+ <div class="py6-card">
+  <p>Example: a model estimates the probability that a transaction is fraudulent.</p>
+  <ul>
+   <li>Probability = 0.92 → likely fraud if threshold is 0.50.</li>
+   <li>Probability = 0.15 → likely normal if threshold is 0.50.</li>
+  </ul>
+  <p class="py6-mini py6-muted">
+   These are illustrative probabilities, not a real fraud detector.
+  </p>
+ </div>
+
+ <h3>Python example: Logistic Regression</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.linear_model import LogisticRegression
+
+# [study hours, attendance percentage]
+X = [
+    [1, 50],
+    [2, 55],
+    [3, 65],
+    [4, 75],
+    [5, 85],
+    [6, 95]
+]
+
+# 0 = fail, 1 = pass
+y = [0, 0, 0, 1, 1, 1]
+
+model = LogisticRegression()
+model.fit(X, y)
+
+student = [[4, 80]]
+
+prediction = model.predict(student)
+probability = model.predict_proba(student)
+
+print("Predicted class:", prediction[0])
+print("Class probabilities:", probability[0])</code></pre>
+ </div>
+
+ <h3>Decision Tree</h3>
+ <p>
+  A Decision Tree learns a sequence of questions. It is similar to a flowchart.
+  Each answer leads to another question or a final prediction.
+ </p>
+ <div class="py6-diagram">
+  <div class="py6-flow">
+   <div class="py6-node py6-blue">Study hours ≥ 3?</div>
+   <div class="py6-grid">
+    <div class="py6-card">
+     <strong>Yes</strong>
+     <div class="py6-arrow">↓</div>
+     <div class="py6-node py6-green">Predict: Pass</div>
+    </div>
+    <div class="py6-card">
+     <strong>No</strong>
+     <div class="py6-arrow">↓</div>
+     <div class="py6-node py6-orange">Predict: Fail</div>
+    </div>
+   </div>
+  </div>
+  <p class="py6-mini py6-muted">A simplified human-readable illustration, not a trained tree.</p>
+ </div>
+
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.tree import DecisionTreeClassifier
+
+X = [[1], [2], [3], [4], [5], [6]]
+y = [0, 0, 0, 1, 1, 1]
+
+model = DecisionTreeClassifier(max_depth=3, random_state=42)
+model.fit(X, y)
+
+print(model.predict([[4]]))</code></pre>
+ </div>
+
+ <h3>Random Forest</h3>
+ <p>
+  A Random Forest combines predictions from many decision trees.
+  The trees are trained with variation in their training samples and
+  feature selection. Combining them often produces more stable predictions
+  than relying on a single tree.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.ensemble import RandomForestClassifier
+
+X = [[1, 50], [2, 55], [3, 65], [4, 75], [5, 85], [6, 95]]
+y = [0, 0, 0, 1, 1, 1]
+
+model = RandomForestClassifier(
+    n_estimators=100,
+    random_state=42
+)
+
+model.fit(X, y)
+
+print(model.predict([[4, 80]]))</code></pre>
+ </div>
+</section>
+
+<section class="py6-section" id="py6-unsupervised">
+ <h2>9. Unsupervised Learning algorithms</h2>
+
+ <h3>9.1 K-Means Clustering</h3>
+ <p>
+  K-Means groups similar data points into K clusters. You choose the number
+  of groups, and the algorithm repeatedly assigns points to the nearest
+  cluster centre and updates those centres.
+ </p>
+
+ <p><strong>Business example:</strong> a shopping company wants to group customers using annual spending and number of visits.</p>
+
+ <div class="py6-diagram">
+  <div class="py6-grid py6-three">
+   <div class="py6-card">
+    <h3>Group A</h3>
+    <p>Frequent visitors with high spending.</p>
+   </div>
+   <div class="py6-card">
+    <h3>Group B</h3>
+    <p>Occasional visitors with medium spending.</p>
+   </div>
+   <div class="py6-card">
+    <h3>Group C</h3>
+    <p>Rare visitors with low spending.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.cluster import KMeans
+
+# [annual spending, number of visits]
+X = [
+    [100, 2], [120, 3], [150, 2],
+    [900, 15], [950, 18], [1000, 20],
+    [400, 8], [450, 9], [500, 7]
+]
+
+model = KMeans(n_clusters=3, random_state=42, n_init=10)
+model.fit(X)
+
+print("Customer groups:", model.labels_)
+print("Cluster centres:", model.cluster_centers_)</code></pre>
+ </div>
+
+ <p>
+  The cluster numbers are arbitrary labels. Cluster 0 is not automatically
+  better than cluster 1. You must examine the data to understand each group.
+ </p>
+
+ <h3>9.2 Hierarchical Clustering</h3>
+ <p>
+  Hierarchical clustering builds a hierarchy of groups. It can be useful
+  when you want to inspect how individual points or clusters combine.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.cluster import AgglomerativeClustering
+
+X = [[1, 2], [1, 3], [2, 2], [8, 8], [9, 8], [8, 9]]
+
+model = AgglomerativeClustering(n_clusters=2)
+labels = model.fit_predict(X)
+
+print(labels)</code></pre>
+ </div>
+
+ <h3>9.3 DBSCAN</h3>
+ <p>
+  DBSCAN groups points based on density. It can discover irregularly shaped
+  clusters and identify some points as noise or outliers. Unlike K-Means,
+  you do not need to provide the number of clusters in advance.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.cluster import DBSCAN
+
+X = [[1, 2], [1, 3], [2, 2], [8, 8], [8, 9], [30, 30]]
+
+model = DBSCAN(eps=2, min_samples=2)
+labels = model.fit_predict(X)
+
+print(labels)
+# DBSCAN uses -1 to mark noise points.</code></pre>
+ </div>
+
+ <h3>9.4 Principal Component Analysis (PCA)</h3>
+ <p>
+  PCA is a dimensionality reduction technique. It transforms many potentially
+  correlated features into a smaller set of new features called principal
+  components, while retaining as much variation as possible.
+ </p>
+ <p>
+  Imagine a spreadsheet with 100 columns. PCA may help represent much of
+  its variation using fewer dimensions. The new components may be harder
+  to interpret than the original columns.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+X = [
+    [10, 100, 1],
+    [20, 200, 2],
+    [30, 300, 3],
+    [40, 400, 4]
+]
+
+scaled = StandardScaler().fit_transform(X)
+
+pca = PCA(n_components=2)
+reduced = pca.fit_transform(scaled)
+
+print(reduced)
+print("Explained variance:", pca.explained_variance_ratio_)</code></pre>
+ </div>
+
+ <h3>9.5 Anomaly Detection</h3>
+ <p>
+  Anomaly detection looks for unusual observations. Examples include
+  unexpected network activity, unusual manufacturing measurements or
+  suspicious transaction patterns.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.ensemble import IsolationForest
+
+X = [[10], [11], [12], [10], [13], [11], [100]]
+
+model = IsolationForest(contamination=0.15, random_state=42)
+model.fit(X)
+
+print(model.predict([[12], [100]]))
+# 1 = inlier, -1 = anomaly</code></pre>
+ </div>
+</section>
+
+<section class="py6-section" id="py6-reinforcement">
+ <h2>10. Reinforcement Learning</h2>
+
+ <p>
+  Reinforcement Learning is different from ordinary supervised learning.
+  The agent learns by interacting with an environment and receiving rewards.
+ </p>
+
+ <h3>Important terms</h3>
+ <table class="py6-table">
+  <thead><tr><th>Term</th><th>Meaning</th><th>Game example</th></tr></thead>
+  <tbody>
+   <tr><td>Agent</td><td>The learner or decision maker.</td><td>Robot or game player</td></tr>
+   <tr><td>Environment</td><td>The world where it acts.</td><td>Game board</td></tr>
+   <tr><td>State</td><td>The current situation.</td><td>Player position</td></tr>
+   <tr><td>Action</td><td>A choice the agent can make.</td><td>Move left or right</td></tr>
+   <tr><td>Reward</td><td>Feedback for an action.</td><td>Points earned</td></tr>
+   <tr><td>Policy</td><td>The strategy for choosing actions.</td><td>Which move to make</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Q-Learning: a simple idea</h3>
+ <p>
+  Q-Learning learns how useful an action is in a particular state. It updates
+  an estimate using the reward received and the estimated future reward.
+ </p>
+
+ <p><strong>Simplified update equation:</strong></p>
+ <div class="py6-card">
+  <p><code>New Q = Old Q + Learning Rate × (Target - Old Q)</code></p>
+  <p class="py6-mini">
+   The target includes the immediate reward and the discounted estimate
+   of the best future action.
+  </p>
+ </div>
+
+ <h3>Python: a tiny reward-learning example</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>import random
+
+# Two possible actions: 0 and 1
+q_values = [0.0, 0.0]
+
+learning_rate = 0.1
+rewards = [0, 1]
+
+for episode in range(100):
+    action = random.randint(0, 1)
+    reward = rewards[action]
+
+    old_value = q_values[action]
+    q_values[action] = old_value + learning_rate * (reward - old_value)
+
+print("Learned action values:", q_values)
+print("Preferred action:", q_values.index(max(q_values)))</code></pre>
+ </div>
+
+ <p>
+  This tiny example demonstrates reward-based value updates. It is not a
+  complete Q-Learning implementation because it has no changing states
+  or transitions.
+ </p>
+
+ <div class="py6-callout py6-warning">
+  Reinforcement Learning can require many interactions and careful reward
+  design. A badly designed reward can teach an agent unwanted behaviour.
+ </div>
+</section>
+
+<section class="py6-section" id="py6-algorithms">
+ <h2>11. Important Machine Learning algorithms</h2>
+
+ <p>
+  You do not need to memorise every algorithm immediately. First learn what
+  problem each algorithm is designed to solve.
+ </p>
+
+ <table class="py6-table">
+  <thead><tr><th>Algorithm</th><th>Typical task</th><th>Simple explanation</th></tr></thead>
+  <tbody>
+   <tr><td>Linear Regression</td><td>Regression</td><td>Fits a linear relationship to predict a number.</td></tr>
+   <tr><td>Polynomial Regression</td><td>Regression</td><td>Models curved relationships using polynomial features.</td></tr>
+   <tr><td>Logistic Regression</td><td>Classification</td><td>Estimates class probabilities.</td></tr>
+   <tr><td>K-Nearest Neighbours</td><td>Classification / Regression</td><td>Looks at nearby examples.</td></tr>
+   <tr><td>Decision Tree</td><td>Both</td><td>Learns a sequence of decision rules.</td></tr>
+   <tr><td>Random Forest</td><td>Both</td><td>Combines many decision trees.</td></tr>
+   <tr><td>Support Vector Machine</td><td>Classification / Regression</td><td>Finds a boundary or margin between groups.</td></tr>
+   <tr><td>Naive Bayes</td><td>Classification</td><td>Uses probability and a conditional-independence assumption.</td></tr>
+   <tr><td>Gradient Boosting</td><td>Both</td><td>Combines sequentially improved weak learners.</td></tr>
+   <tr><td>XGBoost / LightGBM / CatBoost</td><td>Both</td><td>Popular gradient-boosted tree implementations.</td></tr>
+   <tr><td>K-Means</td><td>Clustering</td><td>Groups points around cluster centres.</td></tr>
+   <tr><td>DBSCAN</td><td>Clustering</td><td>Finds dense regions and noise.</td></tr>
+   <tr><td>PCA</td><td>Dimensionality reduction</td><td>Creates fewer dimensions from many features.</td></tr>
+   <tr><td>Isolation Forest</td><td>Anomaly detection</td><td>Identifies observations that are easier to isolate.</td></tr>
+   <tr><td>Neural Networks</td><td>Many tasks</td><td>Learn complex patterns through layers of connected units.</td></tr>
+  </tbody>
+ </table>
+
+ <h3>K-Nearest Neighbours (KNN)</h3>
+ <p>
+  Imagine a new customer whose spending and visit pattern are unknown.
+  KNN looks at the K most similar customers and uses their labels to
+  make a prediction.
+ </p>
+
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.neighbors import KNeighborsClassifier
+
+# [study hours, attendance]
+X = [[1, 50], [2, 55], [3, 65], [4, 75], [5, 85], [6, 95]]
+y = [0, 0, 0, 1, 1, 1]
+
+model = KNeighborsClassifier(n_neighbors=3)
+model.fit(X, y)
+
+print(model.predict([[4, 80]]))</code></pre>
+ </div>
+
+ <h3>Support Vector Machine (SVM)</h3>
+ <p>
+  SVM tries to find a decision boundary that separates classes with a
+  large margin. Different kernels allow it to model different boundaries.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.svm import SVC
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+X = [[1, 50], [2, 55], [3, 65], [4, 75], [5, 85], [6, 95]]
+y = [0, 0, 0, 1, 1, 1]
+
+model = make_pipeline(
+    StandardScaler(),
+    SVC(kernel="rbf")
+)
+
+model.fit(X, y)
+print(model.predict([[4, 80]]))</code></pre>
+ </div>
+
+ <h3>Naive Bayes</h3>
+ <p>
+  Naive Bayes applies Bayes' theorem and makes a simplifying assumption
+  about conditional independence between features. It is often useful
+  as a fast baseline for text classification.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.pipeline import make_pipeline
+
+texts = [
+    "win money now",
+    "claim your prize",
+    "meeting at 10",
+    "project discussion tomorrow"
+]
+
+labels = ["spam", "spam", "normal", "normal"]
+
+model = make_pipeline(CountVectorizer(), MultinomialNB())
+model.fit(texts, labels)
+
+print(model.predict(["win a prize now"]))</code></pre>
+ </div>
+
+ <h3>Gradient Boosting</h3>
+ <p>
+  Boosting builds a sequence of models. Each new model focuses on errors
+  or residual patterns from the existing ensemble.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.ensemble import GradientBoostingRegressor
+
+X = [[800], [1000], [1200], [1500], [1800]]
+y = [400000, 520000, 650000, 850000, 980000]
+
+model = GradientBoostingRegressor(random_state=42)
+model.fit(X, y)
+
+print(model.predict([[1300]]))</code></pre>
+ </div>
+
+ <div class="py6-callout">
+  <strong>Practical guidance:</strong> begin with simple baseline models.
+  Compare them using validation data. A more complicated algorithm is not
+  automatically a better solution.
+ </div>
+</section>
+
+<section class="py6-section" id="py6-preprocessing">
+ <h2>12. Data preprocessing: preparing data before training</h2>
+
+ <p>
+  Real-world data is rarely perfect. It may contain missing values, duplicate
+  records, inconsistent categories, different measurement scales and errors.
+  Preprocessing prepares it for the algorithm.
+ </p>
+
+ <h3>12.1 Missing values</h3>
+ <p>Example: some customers do not have an age recorded.</p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>import pandas as pd
+
+df = pd.DataFrame({
+    "name": ["Asha", "Ravi", "Mina"],
+    "age": [20, None, 25]
+})
+
+# Fill missing age with the median
+df["age"] = df["age"].fillna(df["age"].median())
+
+print(df)</code></pre>
+ </div>
+
+ <h3>12.2 Encoding categorical data</h3>
+ <p>
+  Many algorithms expect numeric input. A category such as city or colour
+  may need to be converted into numbers.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>import pandas as pd
+
+df = pd.DataFrame({
+    "city": ["Dubai", "Sharjah", "Dubai", "Ajman"]
+})
+
+encoded = pd.get_dummies(df, columns=["city"], dtype=int)
+
+print(encoded)</code></pre>
+ </div>
+
+ <h3>12.3 Feature scaling</h3>
+ <p>
+  Some algorithms are sensitive to the scale of numeric features.
+  For example, annual salary may be measured in tens of thousands,
+  while age may be measured in tens.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.preprocessing import StandardScaler
+
+X = [
+    [25, 30000],
+    [30, 50000],
+    [40, 80000]
+]
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+print(X_scaled)</code></pre>
+ </div>
+
+ <h3>12.4 Normalisation</h3>
+ <p>
+  Min-Max scaling transforms values into a chosen range, often 0 to 1.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.preprocessing import MinMaxScaler
+
+X = [[10], [20], [30], [40]]
+
+scaler = MinMaxScaler()
+print(scaler.fit_transform(X))</code></pre>
+ </div>
+
+ <h3>12.5 Split the dataset</h3>
+ <p>
+  We need examples for training and separate examples for evaluation.
+  Otherwise, we may accidentally measure how well the model memorised
+  data rather than how well it handles new examples.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.model_selection import train_test_split
+
+X = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]]
+y = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+
+print("Training examples:", len(X_train))
+print("Testing examples:", len(X_test))</code></pre>
+ </div>
+
+ <div class="py6-callout py6-warning">
+  <strong>Important:</strong> fit preprocessing steps only on training data.
+  Use a Pipeline or ColumnTransformer to prevent information from the test
+  set leaking into training.
+ </div>
+</section>
+
+<section class="py6-section" id="py6-evaluation">
+ <h2>13. How do we know whether a model is good?</h2>
+
+ <p>
+  A model can produce predictions and still be wrong. Evaluation metrics
+  help us measure performance on data that was not used to train it.
+ </p>
+
+ <h3>Regression metrics</h3>
+ <table class="py6-table">
+  <thead><tr><th>Metric</th><th>Meaning</th><th>How to think about it</th></tr></thead>
+  <tbody>
+   <tr><td>MAE</td><td>Mean Absolute Error</td><td>Average absolute prediction error.</td></tr>
+   <tr><td>MSE</td><td>Mean Squared Error</td><td>Squares errors, giving larger errors more weight.</td></tr>
+   <tr><td>RMSE</td><td>Root Mean Squared Error</td><td>Square root of MSE, in target units.</td></tr>
+   <tr><td>R²</td><td>Coefficient of determination</td><td>Measures fit relative to a mean baseline.</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Regression evaluation in Python</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score
+)
+from math import sqrt
+
+actual = [400, 500, 600, 700]
+predicted = [420, 480, 610, 680]
+
+mae = mean_absolute_error(actual, predicted)
+mse = mean_squared_error(actual, predicted)
+rmse = sqrt(mse)
+r2 = r2_score(actual, predicted)
+
+print("MAE:", mae)
+print("MSE:", mse)
+print("RMSE:", rmse)
+print("R2:", r2)</code></pre>
+ </div>
+
+ <h3>Classification metrics</h3>
+ <table class="py6-table">
+  <thead><tr><th>Metric</th><th>Meaning</th><th>Simple question</th></tr></thead>
+  <tbody>
+   <tr><td>Accuracy</td><td>Correct predictions / all predictions</td><td>How many predictions were correct?</td></tr>
+   <tr><td>Precision</td><td>Correct positive predictions / predicted positives</td><td>When the model says positive, how often is it right?</td></tr>
+   <tr><td>Recall</td><td>Correct positive predictions / actual positives</td><td>How many actual positives did it find?</td></tr>
+   <tr><td>F1-score</td><td>Harmonic mean of precision and recall</td><td>How balanced are precision and recall?</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Confusion matrix</h3>
+ <p>
+  A confusion matrix compares actual classes with predicted classes.
+  For a binary classifier:
+ </p>
+ <table class="py6-table">
+  <thead>
+   <tr><th></th><th>Predicted positive</th><th>Predicted negative</th></tr>
+  </thead>
+  <tbody>
+   <tr><th>Actually positive</th><td>True Positive (TP)</td><td>False Negative (FN)</td></tr>
+   <tr><th>Actually negative</th><td>False Positive (FP)</td><td>True Negative (TN)</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Classification evaluation in Python</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    confusion_matrix,
+    classification_report
+)
+
+actual = [1, 0, 1, 1, 0, 0, 1, 0]
+predicted = [1, 0, 0, 1, 0, 1, 1, 0]
+
+print("Accuracy:", accuracy_score(actual, predicted))
+print("Precision:", precision_score(actual, predicted))
+print("Recall:", recall_score(actual, predicted))
+print("F1:", f1_score(actual, predicted))
+
+print(confusion_matrix(actual, predicted))
+print(classification_report(actual, predicted))</code></pre>
+ </div>
+
+ <div class="py6-callout py6-warning">
+  Accuracy can be misleading when one class is much more common than another.
+  For example, a fraud model that predicts every transaction as normal may
+  have high accuracy if fraud is rare, while detecting no fraud at all.
+ </div>
+</section>
+
+<section class="py6-section" id="py6-overfitting">
+ <h2>14. Underfitting, overfitting and generalisation</h2>
+
+ <h3>Underfitting</h3>
+ <p>
+  The model is too simple to learn the important patterns. It performs poorly
+  on both training data and new data.
+ </p>
+
+ <h3>Overfitting</h3>
+ <p>
+  The model learns the training examples too closely, including noise or
+  accidental details. It performs very well on training data but poorly
+  on unseen data.
+ </p>
+
+ <h3>Good generalisation</h3>
+ <p>
+  The model learns patterns that also work on new examples. This is the
+  goal of Machine Learning.
+ </p>
+
+ <table class="py6-table">
+  <thead><tr><th>Situation</th><th>Training performance</th><th>Test performance</th></tr></thead>
+  <tbody>
+   <tr><td>Underfitting</td><td>Poor</td><td>Poor</td></tr>
+   <tr><td>Overfitting</td><td>Very good</td><td>Poor</td></tr>
+   <tr><td>Good generalisation</td><td>Good</td><td>Good</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Ways to reduce overfitting</h3>
+ <ul>
+  <li>Use more representative training data.</li>
+  <li>Reduce unnecessary model complexity.</li>
+  <li>Use cross-validation.</li>
+  <li>Apply regularisation.</li>
+  <li>Use early stopping where appropriate.</li>
+  <li>Use data augmentation for suitable image or audio tasks.</li>
+  <li>Keep a separate test set for final evaluation.</li>
+ </ul>
+
+ <h3>Cross-validation</h3>
+ <p>
+  In K-Fold Cross-Validation, the training data is divided into K parts.
+  The model trains on K-1 parts and validates on the remaining part.
+  This process repeats so each part gets used for validation.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.model_selection import cross_val_score
+from sklearn.ensemble import RandomForestClassifier
+
+X = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]]
+y = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+
+model = RandomForestClassifier(random_state=42)
+
+scores = cross_val_score(
+    model,
+    X,
+    y,
+    cv=5,
+    scoring="accuracy"
+)
+
+print("Fold scores:", scores)
+print("Average:", scores.mean())</code></pre>
+ </div>
+</section>
+
+<section class="py6-section" id="py6-feature">
+ <h2>15. Feature Engineering and model improvement</h2>
+
+ <p>
+  Feature Engineering means creating, transforming or selecting input
+  variables that help a model learn the problem better.
+ </p>
+
+ <h3>Example: date of birth to age</h3>
+ <p>
+  A raw date of birth may be less useful than a calculated age for a
+  particular business problem.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>import pandas as pd
+
+df = pd.DataFrame({
+    "date_of_birth": ["2000-01-10", "1995-05-20", "1988-09-15"]
+})
+
+df["date_of_birth"] = pd.to_datetime(df["date_of_birth"])
+
+today = pd.Timestamp.today()
+df["age"] = (
+    today.year - df["date_of_birth"].dt.year
+)
+
+print(df)</code></pre>
+ </div>
+
+ <h3>Other feature engineering examples</h3>
+ <ul>
+  <li>Transaction timestamp → hour of day, weekday and month.</li>
+  <li>Purchase amount and frequency → average customer spending.</li>
+  <li>House size and bedrooms → square feet per bedroom.</li>
+  <li>Text → word counts, TF-IDF or embeddings.</li>
+  <li>Images → pixel values or learned image representations.</li>
+ </ul>
+
+ <h3>Feature selection</h3>
+ <p>
+  Feature selection means choosing useful input variables and removing
+  irrelevant or redundant ones. This can improve speed, simplify models
+  and sometimes improve generalisation.
+ </p>
+
+ <h3>Regularisation</h3>
+ <p>
+  Regularisation adds a penalty to model complexity or large coefficients.
+  L1 and L2 are common forms. It can help reduce overfitting.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.linear_model import Ridge, Lasso
+
+X = [[1], [2], [3], [4], [5], [6]]
+y = [2, 4, 5, 8, 10, 12]
+
+ridge_model = Ridge(alpha=1.0)
+ridge_model.fit(X, y)
+
+lasso_model = Lasso(alpha=0.1)
+lasso_model.fit(X, y)
+
+print("Ridge:", ridge_model.predict([[7]]))
+print("Lasso:", lasso_model.predict([[7]]))</code></pre>
+ </div>
+</section>
+
+<section class="py6-section" id="py6-deep">
+ <h2>16. Deep Learning and Neural Networks</h2>
+
+ <p>
+  Deep Learning uses neural networks made of layers. Each layer transforms
+  information and passes it to the next layer. During training, the network
+  adjusts its parameters to reduce prediction errors.
+ </p>
+
+ <h3>What is a neuron?</h3>
+ <p>
+  A simplified artificial neuron takes inputs, multiplies them by weights,
+  adds a bias and applies an activation function.
+ </p>
+ <div class="py6-card">
+  <p><strong>Output = Activation(Weighted Inputs + Bias)</strong></p>
+  <p>
+   Weights control the contribution of inputs. Bias shifts the result.
+   Activation functions help neural networks learn non-linear patterns.
+  </p>
+ </div>
+
+ <h3>Neural network architecture</h3>
+ <div class="py6-diagram">
+  <div class="py6-flow">
+   <div class="py6-node py6-blue">Input Layer<br><small>Features</small></div>
+   <div class="py6-arrow">↓</div>
+   <div class="py6-node">Hidden Layer 1<br><small>Learn patterns</small></div>
+   <div class="py6-arrow">↓</div>
+   <div class="py6-node">Hidden Layer 2<br><small>Learn complex patterns</small></div>
+   <div class="py6-arrow">↓</div>
+   <div class="py6-node py6-green">Output Layer<br><small>Prediction</small></div>
+  </div>
+ </div>
+
+ <h3>Important neural network concepts</h3>
+ <table class="py6-table">
+  <thead><tr><th>Concept</th><th>Simple explanation</th></tr></thead>
+  <tbody>
+   <tr><td>Neuron</td><td>A mathematical unit that transforms inputs.</td></tr>
+   <tr><td>Weight</td><td>A learned parameter controlling input influence.</td></tr>
+   <tr><td>Bias</td><td>An additional learned parameter.</td></tr>
+   <tr><td>Activation function</td><td>Adds non-linearity, such as ReLU or sigmoid.</td></tr>
+   <tr><td>Loss function</td><td>Measures prediction error.</td></tr>
+   <tr><td>Epoch</td><td>One complete pass through the training dataset.</td></tr>
+   <tr><td>Batch</td><td>A subset of training examples processed together.</td></tr>
+   <tr><td>Learning rate</td><td>Controls the size of parameter updates.</td></tr>
+   <tr><td>Backpropagation</td><td>Computes gradients used to update network parameters.</td></tr>
+   <tr><td>Optimizer</td><td>Updates parameters using gradients.</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Popular activation functions</h3>
+ <ul>
+  <li><strong>ReLU:</strong> commonly used in hidden layers.</li>
+  <li><strong>Sigmoid:</strong> maps values to the range 0 to 1.</li>
+  <li><strong>Tanh:</strong> maps values to the range -1 to 1.</li>
+  <li><strong>Softmax:</strong> commonly used to produce class probabilities across multiple classes.</li>
+ </ul>
+
+ <h3>Python example: a neural network using scikit-learn</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.neural_network import MLPClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X = [
+    [1, 50], [2, 55], [3, 65],
+    [4, 75], [5, 85], [6, 95]
+]
+y = [0, 0, 0, 1, 1, 1]
+
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(
+        hidden_layer_sizes=(10, 5),
+        max_iter=2000,
+        random_state=42
+    )
+)
+
+model.fit(X, y)
+
+print(model.predict([[4, 80]]))</code></pre>
+ </div>
+
+ <h3>Convolutional Neural Networks (CNN)</h3>
+ <p>
+  CNNs are widely used in image tasks. Convolutional layers learn visual
+  patterns such as edges, textures and more complex shapes.
+ </p>
+
+ <h3>Recurrent Neural Networks (RNN) and LSTM</h3>
+ <p>
+  RNNs process sequences. LSTMs are a type of recurrent network designed
+  to help preserve useful information across longer sequences.
+ </p>
+
+ <h3>Transformers</h3>
+ <p>
+  Transformers use attention mechanisms to process relationships between
+  parts of a sequence. They are widely used in modern language models and
+  are also used in image, audio and multimodal systems.
+ </p>
+</section>
+
+<section class="py6-section" id="py6-special">
+ <h2>17. Specialised Machine Learning fields</h2>
+
+ <h3>17.1 Natural Language Processing (NLP)</h3>
+ <p>
+  NLP helps computers process and work with human language. Applications
+  include sentiment analysis, translation, document classification,
+  summarisation and question answering.
+ </p>
+ <p><strong>Example:</strong> decide whether a customer review is positive or negative.</p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+
+reviews = [
+    "The service was excellent",
+    "I really enjoyed this product",
+    "Very bad experience",
+    "The product was disappointing"
+]
+
+labels = ["positive", "positive", "negative", "negative"]
+
+model = make_pipeline(
+    TfidfVectorizer(),
+    LogisticRegression()
+)
+
+model.fit(reviews, labels)
+
+print(model.predict(["Excellent product and service"]))</code></pre>
+ </div>
+
+ <h3>17.2 Computer Vision</h3>
+ <p>
+  Computer Vision helps computers understand images and video. Typical tasks
+  include image classification, object detection, image segmentation and
+  face detection.
+ </p>
+ <table class="py6-table">
+  <thead><tr><th>Task</th><th>Question answered</th></tr></thead>
+  <tbody>
+   <tr><td>Image classification</td><td>What is in this image?</td></tr>
+   <tr><td>Object detection</td><td>What objects are present and where?</td></tr>
+   <tr><td>Segmentation</td><td>Which pixels belong to each object?</td></tr>
+   <tr><td>OCR</td><td>What text appears in the image?</td></tr>
+  </tbody>
+ </table>
+
+ <h3>17.3 Time-Series Forecasting</h3>
+ <p>
+  Time-series data is collected over time. Examples include daily sales,
+  electricity demand, website visits and sensor measurements.
+ </p>
+ <p>
+  Important concepts include trend, seasonality, cycles, lag features and
+  forecasting horizon.
+ </p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>import pandas as pd
+
+sales = pd.Series(
+    [100, 110, 120, 130, 125, 140, 150, 160]
+)
+
+# Simple moving average
+forecast = sales.rolling(window=3).mean()
+
+print(forecast)</code></pre>
+ </div>
+ <p>
+  This is a simple moving average demonstration, not a complete forecasting
+  model. Time-series evaluation should respect chronological order.
+ </p>
+
+ <h3>17.4 Recommendation Systems</h3>
+ <p>
+  Recommendation systems suggest products, movies or content. They may use
+  user behaviour, item properties or both.
+ </p>
+ <ul>
+  <li><strong>Collaborative filtering:</strong> uses patterns in user-item interactions.</li>
+  <li><strong>Content-based filtering:</strong> recommends items similar to those a user liked.</li>
+  <li><strong>Hybrid:</strong> combines multiple approaches.</li>
+ </ul>
+
+ <h3>17.5 Generative AI</h3>
+ <p>
+  Generative AI models create new content such as text, images, audio,
+  video or code. Large language models are one important family of
+  generative models. They are related to Deep Learning, but not every
+  Machine Learning model is generative.
+ </p>
+
+ <h3>17.6 Graph Machine Learning</h3>
+ <p>
+  Graph ML works with entities and their relationships. Examples include
+  fraud networks, social networks, knowledge graphs and recommendation links.
+ </p>
+
+ <h3>17.7 AutoML</h3>
+ <p>
+  Automated Machine Learning tools help automate parts of model selection,
+  preprocessing and hyperparameter tuning. Human problem definition,
+  data validation and deployment responsibility remain important.
+ </p>
+</section>
+
+<section class="py6-section" id="py6-python">
+ <h2>18. Prepare your Python Machine Learning environment</h2>
+
+ <p>
+  For hands-on learning, install Python and create a virtual environment.
+  The commands below are suitable for a Windows terminal using the Python
+  launcher. Adjust them if you use a different operating system.
+ </p>
+
+ <h3>Step 1: create a project</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>mkdir ml-learning
+cd ml-learning
+
+py -m venv .venv
+.venv\Scripts\activate</code></pre>
+ </div>
+
+ <h3>Step 2: install the packages</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>py -m pip install --upgrade pip
+
+py -m pip install numpy pandas matplotlib scikit-learn jupyter joblib</code></pre>
+ </div>
+
+ <h3>Step 3: verify installation</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>import numpy
+import pandas
+import sklearn
+
+print("NumPy:", numpy.__version__)
+print("Pandas:", pandas.__version__)
+print("Scikit-learn:", sklearn.__version__)</code></pre>
+ </div>
+
+ <h3>What are these libraries?</h3>
+ <table class="py6-table">
+  <thead><tr><th>Library</th><th>Purpose</th></tr></thead>
+  <tbody>
+   <tr><td>NumPy</td><td>Numerical arrays and mathematical operations.</td></tr>
+   <tr><td>Pandas</td><td>Tabular data analysis and cleaning.</td></tr>
+   <tr><td>Matplotlib</td><td>Charts and data visualisation.</td></tr>
+   <tr><td>scikit-learn</td><td>Traditional ML algorithms and preprocessing.</td></tr>
+   <tr><td>Jupyter</td><td>Interactive notebooks for learning and experiments.</td></tr>
+   <tr><td>Joblib</td><td>Saving and loading Python objects such as models.</td></tr>
+   <tr><td>PyTorch</td><td>Deep Learning framework.</td></tr>
+   <tr><td>TensorFlow / Keras</td><td>Deep Learning framework and high-level APIs.</td></tr>
+   <tr><td>Transformers</td><td>Pretrained transformer models and pipelines.</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Understand the basic scikit-learn pattern</h3>
+ <div class="py6-card">
+  <div class="py6-tree">1. Import an algorithm
+       ↓
+2. Create the model
+       ↓
+3. Prepare X and y
+       ↓
+4. model.fit(X, y)
+       ↓
+5. model.predict(new_data)
+       ↓
+6. Evaluate the result</div>
+ </div>
+
+ <p>
+  This pattern appears repeatedly in scikit-learn. The exact algorithm,
+  input format and evaluation method depend on the problem.
+ </p>
+</section>
+
+<section class="py6-section" id="py6-linear-lab">
+ <h2>19. Interactive lab: understand Linear Regression</h2>
+
+ <p>
+  Let's act as a Machine Learning model. Imagine that the selling price
+  increases by a fixed amount for each additional square foot.
+  Change the house size and see how the simple model makes a prediction.
+ </p>
+
+ <div class="py6-card">
+  <h3>House price prediction simulator</h3>
+  <p>Teaching formula: Price = 300 × Size + 100,000 AED</p>
+
+  <label for="py6-house-size"><strong>House size:</strong> <span id="py6-size-label">1,200</span> sq ft</label>
+  <input class="py6-input" id="py6-house-size" type="range" min="400" max="2500" step="50" value="1200" style="width:100%">
+
+  <div class="py6-result" id="py6-house-result">
+   Predicted teaching price: AED 460,000
+  </div>
+
+  <p class="py6-mini py6-muted">
+   This is a fixed teaching formula, not a trained model or live property
+   valuation. Real prices depend on many factors.
+  </p>
+ </div>
+
+ <h3>What did we learn?</h3>
+ <ol>
+  <li>Input feature: house size.</li>
+  <li>Prediction target: house price.</li>
+  <li>Relationship: price increases as size increases.</li>
+  <li>Prediction: the model calculates a numeric output.</li>
+ </ol>
+
+ <h3>Now compare with Python</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>def predict_house_price(size):
+    return 300 * size + 100000
+
+size = 1200
+price = predict_house_price(size)
+
+print("Size:", size)
+print("Predicted price:", price)</code></pre>
+ </div>
+ <p>
+  This Python function is a manually defined formula. In a real
+  Linear Regression exercise, the algorithm learns the slope and intercept
+  from training data instead of us choosing them manually.
+ </p>
+</section>
+
+<section class="py6-section" id="py6-knn-lab">
+ <h2>20. Interactive lab: understand classification</h2>
+
+ <p>
+  Imagine that students with more study hours tend to pass. This small
+  teaching simulator uses a simple rule to demonstrate classification.
+  It is not a trained model.
+ </p>
+
+ <div class="py6-card">
+  <h3>Student result predictor</h3>
+
+  <label for="py6-study-hours"><strong>Study hours per day:</strong> <span id="py6-study-label">4</span></label>
+  <input class="py6-input" id="py6-study-hours" type="range" min="0" max="10" step="1" value="4" style="width:100%">
+
+  <label for="py6-attendance"><strong>Attendance:</strong> <span id="py6-attendance-label">75</span>%</label>
+  <input class="py6-input" id="py6-attendance" type="range" min="0" max="100" step="5" value="75" style="width:100%">
+
+  <div class="py6-result" id="py6-student-result">
+   Teaching prediction: Likely to pass
+  </div>
+
+  <p class="py6-mini py6-muted">
+   The demonstration uses a simple illustrative rule. Real student outcomes
+   cannot be reliably determined from only these two inputs.
+  </p>
+ </div>
+
+ <h3>Python classification example</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sklearn.neighbors import KNeighborsClassifier
+
+# [study hours, attendance percentage]
+X = [
+    [1, 40], [2, 50], [2, 60],
+    [4, 70], [5, 80], [6, 90],
+    [7, 95], [8, 95]
+]
+
+# 0 = fail, 1 = pass
+y = [0, 0, 0, 1, 1, 1, 1, 1]
+
+model = KNeighborsClassifier(n_neighbors=3)
+model.fit(X, y)
+
+new_student = [[4, 75]]
+
+print("Prediction:", model.predict(new_student))
+print("Probabilities:", model.predict_proba(new_student))</code></pre>
+ </div>
+</section>
+
+<section class="py6-section" id="py6-project">
+ <h2>21. Complete practical project: predict student results</h2>
+
+ <p>
+  Now combine the concepts. We will create a small dataset, split it into
+  training and testing data, train a model and evaluate its predictions.
+ </p>
+
+ <h3>Project objective</h3>
+ <p>
+  Predict whether a student passes based on study hours, attendance and
+  previous marks. This is a small educational dataset created for practice.
+ </p>
+
+ <h3>Complete Python program</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>import pandas as pd
+
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    confusion_matrix
+)
+
+# 1. Create sample data
+data = {
+    "study_hours": [
+        1, 2, 2, 3, 4, 5, 6, 7,
+        1, 2, 3, 4, 5, 6, 7, 8
+    ],
+    "attendance": [
+        40, 50, 55, 60, 70, 80, 85, 95,
+        45, 55, 65, 70, 75, 90, 95, 98
+    ],
+    "previous_marks": [
+        30, 35, 40, 45, 55, 65, 75, 85,
+        25, 40, 45, 50, 60, 75, 80, 90
+    ],
+    "passed": [
+        0, 0, 0, 0, 1, 1, 1, 1,
+        0, 0, 0, 1, 1, 1, 1, 1
+    ]
+}
+
+df = pd.DataFrame(data)
+
+# 2. Separate features and target
+X = df[[
+    "study_hours",
+    "attendance",
+    "previous_marks"
+]]
+
+y = df["passed"]
+
+# 3. Split into training and testing data
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.25,
+    random_state=42,
+    stratify=y
+)
+
+# 4. Create a pipeline
+model = make_pipeline(
+    StandardScaler(),
+    LogisticRegression()
+)
+
+# 5. Train
+model.fit(X_train, y_train)
+
+# 6. Evaluate
+predictions = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, predictions))
+print("Confusion matrix:")
+print(confusion_matrix(y_test, predictions))
+
+print("Classification report:")
+print(classification_report(y_test, predictions))
+
+# 7. Predict for a new student
+new_student = pd.DataFrame([{
+    "study_hours": 5,
+    "attendance": 80,
+    "previous_marks": 65
+}])
+
+result = model.predict(new_student)
+
+print("New student prediction:", result[0])
+
+if result[0] == 1:
+    print("Model prediction: Pass")
+else:
+    print("Model prediction: Fail")</code></pre>
+ </div>
+
+ <div class="py6-callout py6-warning">
+  <strong>Teaching dataset warning:</strong> this dataset is intentionally
+  tiny and artificial. Its accuracy does not demonstrate real-world
+  educational prediction quality. A real project needs representative
+  data, careful validation, fairness checks and appropriate privacy controls.
+ </div>
+
+ <h3>Save the trained model</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>import joblib
+
+joblib.dump(model, "student_result_model.joblib")
+
+print("Model saved successfully")</code></pre>
+ </div>
+
+ <h3>Load the saved model later</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>import joblib
+import pandas as pd
+
+model = joblib.load("student_result_model.joblib")
+
+new_student = pd.DataFrame([{
+    "study_hours": 5,
+    "attendance": 80,
+    "previous_marks": 65
+}])
+
+print(model.predict(new_student))</code></pre>
+ </div>
+</section>
+
+<section class="py6-section" id="py6-models">
+ <h2>22. Download existing pretrained Machine Learning models</h2>
+
+ <p class="py6-lead">
+  You do not always need to train a model from zero. Many organisations
+  publish pretrained models. You can download them, load them and practise
+  inference using your own text, images or audio.
+ </p>
+
+ <div class="py6-callout">
+  <strong>Important difference:</strong> training means learning model
+  parameters from data. Inference means using an already trained model
+  to produce a result. A pretrained model can save substantial training time,
+  but you must still check its licence, intended use, size and hardware needs.
+ </div>
+
+ <h3>Model repositories and download sources</h3>
+ <table class="py6-table">
+  <thead><tr><th>Source</th><th>What you can find</th><th>Good practice task</th></tr></thead>
+  <tbody>
+   <tr>
+    <td><a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Hugging Face Models</a></td>
+    <td>Text, image, audio, multimodal and many other model families.</td>
+    <td>Sentiment analysis, text generation, embeddings.</td>
+   </tr>
+   <tr>
+    <td><a href="https://pytorch.org/vision/stable/models.html" target="_blank" rel="noopener noreferrer">TorchVision Models</a></td>
+    <td>Pretrained computer vision architectures and weights.</td>
+    <td>Image classification and transfer learning.</td>
+   </tr>
+   <tr>
+    <td><a href="https://www.tensorflow.org/hub" target="_blank" rel="noopener noreferrer">TensorFlow Hub</a></td>
+    <td>Reusable pretrained TensorFlow models.</td>
+    <td>Image and text feature extraction.</td>
+   </tr>
+   <tr>
+    <td><a href="https://github.com/onnx/models" target="_blank" rel="noopener noreferrer">ONNX Model Zoo</a></td>
+    <td>Models in the ONNX exchange format.</td>
+    <td>Portable inference experiments.</td>
+   </tr>
+   <tr>
+    <td><a href="https://spacy.io/models" target="_blank" rel="noopener noreferrer">spaCy Models</a></td>
+    <td>Language pipelines and NLP models.</td>
+    <td>Named entity recognition and text processing.</td>
+   </tr>
+   <tr>
+    <td><a href="https://www.sbert.net/" target="_blank" rel="noopener noreferrer">Sentence Transformers</a></td>
+    <td>Models that create sentence and text embeddings.</td>
+    <td>Semantic search and document similarity.</td>
+   </tr>
+  </tbody>
+ </table>
+
+ <h3>Popular models to explore</h3>
+ <table class="py6-table">
+  <thead><tr><th>Model / family</th><th>Task</th><th>Practice idea</th></tr></thead>
+  <tbody>
+   <tr>
+    <td><a href="https://huggingface.co/bert-base-uncased" target="_blank" rel="noopener noreferrer">BERT</a></td>
+    <td>Language understanding</td>
+    <td>Classify text or extract representations.</td>
+   </tr>
+   <tr>
+    <td><a href="https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english" target="_blank" rel="noopener noreferrer">DistilBERT sentiment model</a></td>
+    <td>Sentiment classification</td>
+    <td>Classify positive and negative sentences.</td>
+   </tr>
+   <tr>
+    <td><a href="https://huggingface.co/openai/whisper-tiny" target="_blank" rel="noopener noreferrer">Whisper Tiny</a></td>
+    <td>Speech recognition</td>
+    <td>Convert a short audio recording into text.</td>
+   </tr>
+   <tr>
+    <td><a href="https://huggingface.co/google/vit-base-patch16-224" target="_blank" rel="noopener noreferrer">Vision Transformer</a></td>
+    <td>Image classification</td>
+    <td>Classify an image.</td>
+   </tr>
+   <tr>
+    <td><a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2" target="_blank" rel="noopener noreferrer">all-MiniLM-L6-v2</a></td>
+    <td>Text embeddings</td>
+    <td>Find similar sentences or documents.</td>
+   </tr>
+   <tr>
+    <td><a href="https://pytorch.org/vision/stable/models/generated/torchvision.models.resnet50.html" target="_blank" rel="noopener noreferrer">ResNet-50</a></td>
+    <td>Image classification</td>
+    <td>Recognise objects in images.</td>
+   </tr>
+  </tbody>
+ </table>
+
+ <div class="py6-callout py6-warning">
+  Model names are examples to explore, not a guarantee that every model is
+  suitable for commercial use. Read each model card, licence, intended-use
+  notes and safety limitations before downloading or deploying it.
+ </div>
+
+ <h3>Practice 1: download and run a sentiment model</h3>
+ <p>Install the Transformers library:</p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>py -m pip install transformers torch</code></pre>
+ </div>
+
+ <p>Run sentiment analysis with a pretrained model:</p>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from transformers import pipeline
+
+classifier = pipeline(
+    "sentiment-analysis",
+    model="distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+)
+
+sentences = [
+    "I really enjoyed learning Machine Learning.",
+    "This lesson was confusing and difficult."
+]
+
+results = classifier(sentences)
+
+for sentence, result in zip(sentences, results):
+    print(sentence)
+    print(result)</code></pre>
+ </div>
+
+ <p>
+  The first run may download model files into the local cache. Internet access
+  is normally required for the initial download. Later runs may use cached
+  files if they are still available.
+ </p>
+
+ <h3>Practice 2: sentence similarity</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>py -m pip install sentence-transformers</code></pre>
+ </div>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from sentence_transformers import SentenceTransformer
+from sentence_transformers.util import cos_sim
+
+model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+
+sentences = [
+    "Machine Learning teaches computers from data.",
+    "ML systems learn patterns from examples.",
+    "I like eating mangoes."
+]
+
+embeddings = model.encode(sentences)
+
+print("Similarity 1 and 2:")
+print(cos_sim(embeddings[0], embeddings[1]))
+
+print("Similarity 1 and 3:")
+print(cos_sim(embeddings[0], embeddings[2]))</code></pre>
+ </div>
+
+ <h3>Practice 3: image classification with PyTorch</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>py -m pip install torch torchvision pillow</code></pre>
+ </div>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>import torch
+from PIL import Image
+from torchvision.models import resnet50, ResNet50_Weights
+
+# Load pretrained weights.
+weights = ResNet50_Weights.DEFAULT
+model = resnet50(weights=weights)
+model.eval()
+
+# Replace this with the path to your own image.
+image = Image.open("my_image.jpg").convert("RGB")
+
+preprocess = weights.transforms()
+batch = preprocess(image).unsqueeze(0)
+
+with torch.no_grad():
+    output = model(batch)
+
+probabilities = torch.nn.functional.softmax(output[0], dim=0)
+class_id = int(probabilities.argmax())
+
+print("Prediction:", weights.meta["categories"][class_id])
+print("Confidence:", float(probabilities[class_id]))</code></pre>
+ </div>
+
+ <p class="py6-mini py6-muted">
+  The first model load may download weights. This example uses a pretrained
+  image classification model and its matching preprocessing transforms.
+ </p>
+</section>
+
+<section class="py6-section" id="py6-deployment">
+ <h2>23. Deploy a Machine Learning model as a real-time API</h2>
+
+ <p>
+  In a real application, the model is usually loaded by a backend service.
+  A client sends input data to the API, the service validates it, calls the
+  model and returns a prediction.
+ </p>
+
+ <div class="py6-diagram">
+  <div class="py6-flow">
+   <div class="py6-node">Web / Mobile Application</div>
+   <div class="py6-arrow">↓ HTTP request</div>
+   <div class="py6-node py6-blue">FastAPI</div>
+   <div class="py6-arrow">↓ validate input</div>
+   <div class="py6-node">Prediction Service</div>
+   <div class="py6-arrow">↓</div>
+   <div class="py6-node py6-green">Loaded ML Model</div>
+   <div class="py6-arrow">↓ prediction</div>
+   <div class="py6-node">JSON Response</div>
+  </div>
+ </div>
+
+ <h3>Step 1: save the model</h3>
+ <p>
+  Use the <code>joblib.dump()</code> example from the student project to save
+  your trained scikit-learn pipeline as <code>student_result_model.joblib</code>.
+ </p>
+
+ <h3>Step 2: install FastAPI</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>py -m pip install fastapi uvicorn joblib pandas scikit-learn</code></pre>
+ </div>
+
+ <h3>Step 3: create api.py</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>from fastapi import FastAPI
+from pydantic import BaseModel, Field
+import pandas as pd
+import joblib
+
+app = FastAPI(title="Student ML Prediction API")
+
+# Load the trained model once when the application starts.
+model = joblib.load("student_result_model.joblib")
+
+
+class StudentInput(BaseModel):
+    study_hours: float = Field(ge=0, le=24)
+    attendance: float = Field(ge=0, le=100)
+    previous_marks: float = Field(ge=0, le=100)
+
+
+@app.get("/")
+def home():
+    return {"message": "Student ML API is running"}
+
+
+@app.post("/predict")
+def predict(data: StudentInput):
+
+    input_data = pd.DataFrame([{
+        "study_hours": data.study_hours,
+        "attendance": data.attendance,
+        "previous_marks": data.previous_marks
+    }])
+
+    prediction = model.predict(input_data)[0]
+
+    return {
+        "prediction": int(prediction),
+        "result": "Pass" if prediction == 1 else "Fail"
+    }</code></pre>
+ </div>
+
+ <h3>Step 4: start the service</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>py -m uvicorn api:app --reload</code></pre>
+ </div>
+
+ <p>Open the local API documentation at:</p>
+ <p><code>http://127.0.0.1:8000/docs</code></p>
+
+ <h3>Step 5: send a prediction request</h3>
+ <div class="py6-codewrap">
+  <button class="py6-copy" type="button">Copy code</button>
+  <pre class="py6-code"><code>import requests
+
+url = "http://127.0.0.1:8000/predict"
+
+payload = {
+    "study_hours": 5,
+    "attendance": 80,
+    "previous_marks": 65
+}
+
+response = requests.post(url, json=payload)
+
+print(response.status_code)
+print(response.json())</code></pre>
+ </div>
+
+ <div class="py6-callout py6-warning">
+  This is a local learning example. Before production deployment, add
+  authentication where needed, input validation, logging, model versioning,
+  monitoring, dependency controls and secure infrastructure. Only load
+  trusted model files: deserialising untrusted joblib or pickle files can
+  execute malicious code.
+ </div>
+</section>
+
+<section class="py6-section" id="py6-roadmap">
+ <h2>24. How to become a Machine Learning Engineer</h2>
+
+ <p>
+  Do not try to learn every algorithm in one day. Build a strong foundation
+  and gradually move toward practical projects.
+ </p>
+
+ <table class="py6-table">
+  <thead><tr><th>Stage</th><th>Topics</th><th>Practical outcome</th></tr></thead>
+  <tbody>
+   <tr><td>Stage 1</td><td>Python, NumPy, Pandas</td><td>Load and explore datasets.</td></tr>
+   <tr><td>Stage 2</td><td>Statistics and visualisation</td><td>Understand distributions and relationships.</td></tr>
+   <tr><td>Stage 3</td><td>Regression and classification</td><td>Train your first ML models.</td></tr>
+   <tr><td>Stage 4</td><td>Clustering and dimensionality reduction</td><td>Discover patterns in unlabeled data.</td></tr>
+   <tr><td>Stage 5</td><td>Model evaluation and tuning</td><td>Compare models correctly.</td></tr>
+   <tr><td>Stage 6</td><td>Deep Learning and Transformers</td><td>Experiment with neural networks and pretrained models.</td></tr>
+   <tr><td>Stage 7</td><td>FastAPI, Docker and cloud</td><td>Deploy a model as a service.</td></tr>
+   <tr><td>Stage 8</td><td>MLOps and monitoring</td><td>Manage model versions and production quality.</td></tr>
+  </tbody>
+ </table>
+
+ <h3>Suggested portfolio projects</h3>
+ <div class="py6-grid py6-three">
+  <div class="py6-card">
+   <h3>Beginner</h3>
+   <ul>
+    <li>House price prediction</li>
+    <li>Student result prediction</li>
+    <li>Customer segmentation</li>
+   </ul>
+  </div>
+  <div class="py6-card">
+   <h3>Intermediate</h3>
+   <ul>
+    <li>Customer churn prediction</li>
+    <li>Fraud detection experiment</li>
+    <li>Sales forecasting</li>
+   </ul>
+  </div>
+  <div class="py6-card">
+   <h3>Advanced</h3>
+   <ul>
+    <li>Semantic document search</li>
+    <li>Image classification API</li>
+    <li>RAG-based knowledge assistant</li>
+   </ul>
+  </div>
+ </div>
+
+ <h3>Important mathematics to learn gradually</h3>
+ <ul>
+  <li><strong>Statistics:</strong> mean, median, variance, standard deviation and distributions.</li>
+  <li><strong>Probability:</strong> conditional probability, Bayes' theorem and expected value.</li>
+  <li><strong>Linear algebra:</strong> vectors, matrices, dot products and matrix multiplication.</li>
+  <li><strong>Calculus:</strong> derivatives, gradients and the chain rule.</li>
+  <li><strong>Optimisation:</strong> gradient descent and loss minimisation.</li>
+ </ul>
+
+ <div class="py6-callout">
+  You do not need to master advanced mathematics before writing your first
+  ML program. Learn the mathematical ideas alongside the algorithms so
+  you understand what the code is doing.
+ </div>
+</section>
+
+<section class="py6-section" id="py6-exercises">
+ <h2>25. Practical exercises</h2>
+
+ <div class="py6-grid">
+  <div class="py6-card">
+   <h3>Beginner exercises</h3>
+   <ol>
+    <li>Explain AI, ML and Deep Learning in your own words.</li>
+    <li>Identify features and labels in a student dataset.</li>
+    <li>Train a Linear Regression model.</li>
+    <li>Predict a numeric value for new input.</li>
+    <li>Train a Logistic Regression model.</li>
+   </ol>
+  </div>
+
+  <div class="py6-card">
+   <h3>Intermediate exercises</h3>
+   <ol>
+    <li>Compare Decision Tree and Random Forest.</li>
+    <li>Try KNN with different K values.</li>
+    <li>Group customers using K-Means.</li>
+    <li>Scale the features and compare results.</li>
+    <li>Calculate precision, recall and F1-score.</li>
+   </ol>
+  </div>
+
+  <div class="py6-card">
+   <h3>Advanced exercises</h3>
+   <ol>
+    <li>Use cross-validation to compare models.</li>
+    <li>Build a text sentiment classifier.</li>
+    <li>Download and run a pretrained image model.</li>
+    <li>Create a FastAPI prediction endpoint.</li>
+    <li>Track model versions and prediction quality.</li>
+   </ol>
+  </div>
+
+  <div class="py6-card">
+   <h3>Think like an ML engineer</h3>
+   <ol>
+    <li>What happens when training data is biased?</li>
+    <li>How do you detect data leakage?</li>
+    <li>What happens if input features change after deployment?</li>
+    <li>How do you know a model has become less accurate?</li>
+    <li>How would you protect a prediction API?</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="py6-section" id="py6-quiz">
+ <h2>26. Machine Learning knowledge quiz</h2>
+ <p>Choose one answer for each question and click Check answers.</p>
+
+ <form id="py6-quiz-form">
+
+  <div class="py6-quiz-q" data-answer="b">
+   <strong>1. What is Machine Learning?</strong>
+   <label><input type="radio" name="py6-q1" value="a"> Writing every possible rule manually.</label>
+   <label><input type="radio" name="py6-q1" value="b"> Learning patterns from data.</label>
+   <label><input type="radio" name="py6-q1" value="c"> Only storing information in a database.</label>
+   <div class="py6-feedback"></div>
+  </div>
+
+  <div class="py6-quiz-q" data-answer="a">
+   <strong>2. Which task predicts a house price?</strong>
+   <label><input type="radio" name="py6-q2" value="a"> Regression</label>
+   <label><input type="radio" name="py6-q2" value="b"> Classification</label>
+   <label><input type="radio" name="py6-q2" value="c"> Clustering</label>
+   <div class="py6-feedback"></div>
+  </div>
+
+  <div class="py6-quiz-q" data-answer="c">
+   <strong>3. What is the target variable?</strong>
+   <label><input type="radio" name="py6-q3" value="a"> The Python file name.</label>
+   <label><input type="radio" name="py6-q3" value="b"> The database password.</label>
+   <label><input type="radio" name="py6-q3" value="c"> The value the model is trying to predict.</label>
+   <div class="py6-feedback"></div>
+  </div>
+
+  <div class="py6-quiz-q" data-answer="b">
+   <strong>4. Which algorithm is commonly used for clustering?</strong>
+   <label><input type="radio" name="py6-q4" value="a"> Linear Regression</label>
+   <label><input type="radio" name="py6-q4" value="b"> K-Means</label>
+   <label><input type="radio" name="py6-q4" value="c"> Logistic Regression</label>
+   <div class="py6-feedback"></div>
+  </div>
+
+  <div class="py6-quiz-q" data-answer="a">
+   <strong>5. What does model.fit() normally do in scikit-learn?</strong>
+   <label><input type="radio" name="py6-q5" value="a"> Trains or fits the model using supplied data.</label>
+   <label><input type="radio" name="py6-q5" value="b"> Deletes the dataset.</label>
+   <label><input type="radio" name="py6-q5" value="c"> Starts a web server.</label>
+   <div class="py6-feedback"></div>
+  </div>
+
+  <div class="py6-quiz-q" data-answer="c">
+   <strong>6. Why do we keep test data separate?</strong>
+   <label><input type="radio" name="py6-q6" value="a"> To make the dataset bigger.</label>
+   <label><input type="radio" name="py6-q6" value="b"> To train the model twice.</label>
+   <label><input type="radio" name="py6-q6" value="c"> To evaluate performance on unseen examples.</label>
+   <div class="py6-feedback"></div>
+  </div>
+
+  <div class="py6-quiz-q" data-answer="b">
+   <strong>7. What is overfitting?</strong>
+   <label><input type="radio" name="py6-q7" value="a"> The model cannot learn anything.</label>
+   <label><input type="radio" name="py6-q7" value="b"> The model memorises training patterns and performs poorly on new data.</label>
+   <label><input type="radio" name="py6-q7" value="c"> The model has no features.</label>
+   <div class="py6-feedback"></div>
+  </div>
+
+  <div class="py6-quiz-q" data-answer="a">
+   <strong>8. What is a pretrained model?</strong>
+   <label><input type="radio" name="py6-q8" value="a"> A model whose parameters have already been trained.</label>
+   <label><input type="radio" name="py6-q8" value="b"> A model that cannot make predictions.</label>
+   <label><input type="radio" name="py6-q8" value="c"> A model that contains only raw data.</label>
+   <div class="py6-feedback"></div>
+  </div>
+
+  <div class="py6-quiz-q" data-answer="c">
+   <strong>9. Which technique is commonly used to reduce dimensionality?</strong>
+   <label><input type="radio" name="py6-q9" value="a"> DELETE</label>
+   <label><input type="radio" name="py6-q9" value="b"> HTTP POST</label>
+   <label><input type="radio" name="py6-q9" value="c"> PCA</label>
+   <div class="py6-feedback"></div>
+  </div>
+
+  <div class="py6-quiz-q" data-answer="b">
+   <strong>10. What is inference?</strong>
+   <label><input type="radio" name="py6-q10" value="a"> Installing Python.</label>
+   <label><input type="radio" name="py6-q10" value="b"> Using a trained model to produce a prediction.</label>
+   <label><input type="radio" name="py6-q10" value="c"> Removing all training data.</label>
+   <div class="py6-feedback"></div>
+  </div>
+
+  <div class="py6-controls">
+   <button class="py6-btn" type="submit">Check answers</button>
+   <button class="py6-btn py6-light" type="reset">Reset quiz</button>
+   <strong id="py6-quiz-score" aria-live="polite"></strong>
+  </div>
+ </form>
+</section>
+
+<section class="py6-section" id="py6-summary">
+ <h2>27. Course completion checklist</h2>
+
+ <p>
+  Tick each item as you learn it. Your progress is saved locally in this
+  browser only when you choose to save it.
+ </p>
+
+ <div class="py6-checklist" id="py6-checklist">
+  <label class="py6-check"><input type="checkbox"> I can explain AI, Machine Learning and Deep Learning.</label>
+  <label class="py6-check"><input type="checkbox"> I understand features, labels, targets and datasets.</label>
+  <label class="py6-check"><input type="checkbox"> I can explain supervised, unsupervised and reinforcement learning.</label>
+  <label class="py6-check"><input type="checkbox"> I understand regression and classification.</label>
+  <label class="py6-check"><input type="checkbox"> I can explain Linear Regression and Logistic Regression.</label>
+  <label class="py6-check"><input type="checkbox"> I have practised Decision Trees and Random Forests.</label>
+  <label class="py6-check"><input type="checkbox"> I have practised KNN and K-Means.</label>
+  <label class="py6-check"><input type="checkbox"> I understand preprocessing and feature scaling.</label>
+  <label class="py6-check"><input type="checkbox"> I can split training and test data correctly.</label>
+  <label class="py6-check"><input type="checkbox"> I understand accuracy, precision, recall and F1-score.</label>
+  <label class="py6-check"><input type="checkbox"> I understand underfitting and overfitting.</label>
+  <label class="py6-check"><input type="checkbox"> I have trained at least one Python ML model.</label>
+  <label class="py6-check"><input type="checkbox"> I have saved and loaded a trained model.</label>
+  <label class="py6-check"><input type="checkbox"> I have explored at least one pretrained model.</label>
+  <label class="py6-check"><input type="checkbox"> I understand how to expose predictions through FastAPI.</label>
+  <label class="py6-check"><input type="checkbox"> I have completed the quiz and one practical project.</label>
+ </div>
+
+ <div class="py6-controls">
+  <button class="py6-btn" id="py6-save-progress" type="button">Save checklist on this device</button>
+  <button class="py6-btn py6-light" id="py6-clear-progress" type="button">Clear checklist</button>
+  <span id="py6-checklist-status" class="py6-muted" aria-live="polite"></span>
+ </div>
+
+ <div class="py6-callout py6-success">
+  <strong>Congratulations!</strong> You have completed the introductory
+  Machine Learning learning path. The next step is to build projects using
+  real datasets, evaluate them carefully and deploy one model as an API.
+ </div>
+
+ <div class="py6-controls" style="justify-content:space-between">
+  <a class="py6-btn py6-light" href="python_learning_page5_mysql_crud.html">← Previous: Python + MySQL</a>
+  <a class="py6-btn" href="#py6-intro">Back to top ↑</a>
+ </div>
+</section>
+
+<section class="py6-section" id="py6-references">
+ <h2>28. Official documentation and learning resources</h2>
+ <p>Use official documentation to check installation instructions, model details and current API usage.</p>
+
+ <h3>Python and traditional Machine Learning</h3>
+ <ul>
+  <li><a href="https://www.python.org/" target="_blank" rel="noopener noreferrer">Python</a> — Python language and downloads.</li>
+  <li><a href="https://numpy.org/doc/" target="_blank" rel="noopener noreferrer">NumPy documentation</a> — numerical computing.</li>
+  <li><a href="https://pandas.pydata.org/docs/" target="_blank" rel="noopener noreferrer">Pandas documentation</a> — data manipulation.</li>
+  <li><a href="https://scikit-learn.org/stable/getting_started.html" target="_blank" rel="noopener noreferrer">Scikit-learn getting started</a> — first ML models.</li>
+  <li><a href="https://scikit-learn.org/stable/user_guide.html" target="_blank" rel="noopener noreferrer">Scikit-learn user guide</a> — algorithms and techniques.</li>
+ </ul>
+
+ <h3>Deep Learning</h3>
+ <ul>
+  <li><a href="https://pytorch.org/tutorials/" target="_blank" rel="noopener noreferrer">PyTorch tutorials</a> — neural networks and training.</li>
+  <li><a href="https://www.tensorflow.org/tutorials" target="_blank" rel="noopener noreferrer">TensorFlow tutorials</a> — deep learning examples.</li>
+  <li><a href="https://keras.io/" target="_blank" rel="noopener noreferrer">Keras</a> — high-level deep learning API.</li>
+ </ul>
+
+ <h3>Pretrained models</h3>
+ <ul>
+  <li><a href="https://huggingface.co/models" target="_blank" rel="noopener noreferrer">Hugging Face model hub</a> — browse models by task.</li>
+  <li><a href="https://huggingface.co/docs/transformers/" target="_blank" rel="noopener noreferrer">Transformers documentation</a> — load and use transformer models.</li>
+  <li><a href="https://pytorch.org/vision/stable/models.html" target="_blank" rel="noopener noreferrer">TorchVision pretrained models</a> — image models.</li>
+  <li><a href="https://www.tensorflow.org/hub" target="_blank" rel="noopener noreferrer">TensorFlow Hub</a> — reusable models.</li>
+  <li><a href="https://github.com/onnx/models" target="_blank" rel="noopener noreferrer">ONNX Model Zoo</a> — models in ONNX format.</li>
+ </ul>
+
+ <h3>Deployment and engineering</h3>
+ <ul>
+  <li><a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer">FastAPI documentation</a> — build prediction APIs.</li>
+  <li><a href="https://mlflow.org/docs/latest/" target="_blank" rel="noopener noreferrer">MLflow documentation</a> — experiment tracking and model lifecycle.</li>
+  <li><a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer">Docker</a> — containerise ML applications.</li>
+ </ul>
+
+ <div class="py6-callout py6-warning">
+  <strong>Final reminder:</strong> check the licence and model card before
+  downloading or using any pretrained model. Some models have restrictions
+  on commercial use, redistribution or particular applications.
+ </div>
+</section>
+
+<footer class="py6-footer">
+ RBUtech · Python + Artificial Intelligence Learning Path · Page 6
+ <br>
+ <span class="py6-mini">
+  Educational content. Python examples run locally; browser demonstrations
+  use illustrative formulas and do not train or download ML models.
+ </span>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+const $ = (selector, root=document) => root.querySelector(selector);
+const $$ = (selector, root=document) => Array.from(root.querySelectorAll(selector));
+
+/* Copy code buttons */
+$$(".py6-copy").forEach(button=>{
+ button.addEventListener("click",async()=>{
+  const code=$("code",button.parentElement);
+  if(!code)return;
+
+  const text=code.innerText;
+
+  try{
+   if(navigator.clipboard && window.isSecureContext){
+    await navigator.clipboard.writeText(text);
+   }else{
+    const area=document.createElement("textarea");
+    area.value=text;
+    area.setAttribute("readonly","");
+    area.style.position="fixed";
+    area.style.opacity="0";
+    document.body.appendChild(area);
+    area.select();
+
+    const ok=document.execCommand("copy");
+    area.remove();
+
+    if(!ok)throw new Error("Copy unavailable");
+   }
+
+   button.textContent="Copied!";
+  }catch(error){
+   button.textContent="Select code";
+   const range=document.createRange();
+   range.selectNodeContents(code);
+   const selection=window.getSelection();
+   selection.removeAllRanges();
+   selection.addRange(range);
+  }
+
+  setTimeout(()=>button.textContent="Copy code",1400);
+ });
+});
+
+/* House price teaching simulator */
+const houseSize=$("#py6-house-size");
+const houseLabel=$("#py6-size-label");
+const houseResult=$("#py6-house-result");
+
+function updateHouse(){
+ const size=Number(houseSize.value);
+ const price=300*size+100000;
+
+ houseLabel.textContent=size.toLocaleString("en-US");
+ houseResult.textContent=
+  "Predicted teaching price: AED "+
+  price.toLocaleString("en-US");
+}
+
+houseSize.addEventListener("input",updateHouse);
+updateHouse();
+
+/* Student classification teaching simulator */
+const study=$("#py6-study-hours");
+const attendance=$("#py6-attendance");
+
+function updateStudent(){
+ const hours=Number(study.value);
+ const present=Number(attendance.value);
+
+ $("#py6-study-label").textContent=hours;
+ $("#py6-attendance-label").textContent=present;
+
+ // An illustrative rule, not a trained model.
+ const score=(hours*10)+(present*0.35);
+ const pass=score>=55;
+
+ $("#py6-student-result").textContent=
+  "Teaching prediction: "+
+  (pass?"Likely to pass":"At risk of failing");
+}
+
+study.addEventListener("input",updateStudent);
+attendance.addEventListener("input",updateStudent);
+updateStudent();
+
+/* Quiz */
+$("#py6-quiz-form").addEventListener("submit",event=>{
+ event.preventDefault();
+
+ let score=0;
+ const questions=$$(".py6-quiz-q");
+
+ questions.forEach(question=>{
+  const selected=$('input[type="radio"]:checked',question);
+  const feedback=$(".py6-feedback",question);
+
+  if(selected && selected.value===question.dataset.answer){
+   score++;
+   feedback.textContent="Correct!";
+   feedback.className="py6-feedback py6-good-text";
+  }else{
+   feedback.textContent="Not quite. Review the relevant lesson and try again.";
+   feedback.className="py6-feedback py6-bad-text";
+  }
+ });
+
+ $("#py6-quiz-score").textContent=
+  "Score: "+score+"/"+questions.length;
+});
+
+$("#py6-quiz-form").addEventListener("reset",()=>{
+ setTimeout(()=>{
+  $$(".py6-feedback").forEach(feedback=>{
+   feedback.textContent="";
+   feedback.className="py6-feedback";
+  });
+
+  $("#py6-quiz-score").textContent="";
+ },0);
+});
+
+/* Completion checklist */
+const checklist=()=>$('#py6-checklist input[type="checkbox"]');
+
+function updateChecklistStatus(){
+ const items=checklist();
+ const done=items.filter(item=>item.checked).length;
+
+ $("#py6-checklist-status").textContent=
+  done+" of "+items.length+" completed.";
+}
+
+$("#py6-save-progress").addEventListener("click",()=>{
+ try{
+  localStorage.setItem(
+   "py6-ml-checklist",
+   JSON.stringify(checklist().map(item=>item.checked))
+  );
+
+  $("#py6-checklist-status").textContent=
+   "Checklist saved on this device.";
+ }catch(error){
+  $("#py6-checklist-status").textContent=
+   "Local storage unavailable. Checklist remains available until you leave.";
+ }
+});
+
+$("#py6-clear-progress").addEventListener("click",()=>{
+ checklist().forEach(item=>item.checked=false);
+
+ try{
+  localStorage.removeItem("py6-ml-checklist");
+ }catch(error){}
+
+ updateChecklistStatus();
+});
+
+try{
+ const saved=JSON.parse(
+  localStorage.getItem("py6-ml-checklist")||"null"
+ );
+
+ if(Array.isArray(saved)){
+  checklist().forEach((item,index)=>{
+   item.checked=Boolean(saved[index]);
+  });
+ }
+}catch(error){}
+
+checklist().forEach(item=>{
+ item.addEventListener("change",updateChecklistStatus);
+});
+
+updateChecklistStatus();
+
+/* Reading progress */
+function updateProgress(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ const percent=max>0
+  ?Math.round(window.scrollY/max*100)
+  :100;
+
+ $("#py6-progress-bar").style.width=percent+"%";
+ $("#py6-progress-text").textContent=percent+"%";
+ $("#py6-progress").setAttribute("aria-valuenow",String(percent));
+}
+
+window.addEventListener("scroll",updateProgress,{passive:true});
+window.addEventListener("resize",updateProgress);
+updateProgress();
+
+/* Active section navigation */
+const navLinks=$$("#py6-nav a");
+
+if("IntersectionObserver" in window){
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    navLinks.forEach(link=>{
+     link.classList.toggle(
+      "py6-active",
+      link.hash==="#"+entry.target.id
+     );
+    });
+   }
+  });
+ },{rootMargin:"-15% 0px -70% 0px"});
+
+ $$("main section[id],main header[id]").forEach(section=>{
+  observer.observe(section);
+ });
+}
+
+})();
+</script>
+</body>
+</html></main></div>
+<footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">same as all ways</div><div class="footer-copy">© <span id="currentYear"></span> All rights reserved.</div></div><nav class="footer-links" aria-label="Footer navigation"><a href="./python.html">Python</a><a href="./java-tech-stack.html">Java Tech Stack</a><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./converter-tools.html">converter-tools</a><a href="./ollama.html">ollama</a></nav></div></footer>
+</div><script>(function(){const toggle=document.getElementById('menuToggle');const nav=document.getElementById('mainNav');const icon=document.getElementById('menuIcon');function setOpen(open){nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');icon.textContent=open?'×':'☰'}toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));nav.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){setOpen(false)}});window.addEventListener('resize',()=>{if(window.innerWidth>720)setOpen(false)});const path=location.pathname.replace(/\/+$/,'');nav.querySelectorAll('a').forEach(a=>{try{if(new URL(a.href,location.href).pathname.replace(/\/+$/,'')===path)a.setAttribute('aria-current','page')}catch(e){}});document.getElementById('currentYear').textContent=new Date().getFullYear()})();</script>
+</body></html>
