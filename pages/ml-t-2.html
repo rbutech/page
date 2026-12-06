@@ -10,443 +10,1301 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style></head><body><div class="site">
 <header class="site-header"><div class="header-inner"><a class="brand" href="../index.html" aria-label="Home"><span class="brand-mark" aria-hidden="true">S</span><span><span class="site-title">same as all ways</span><span class="brand-caption">Ideas. Solutions. Growth.</span></span></a><div class="header-actions"><nav class="main-nav" id="mainNav" aria-label="Main navigation"><a href="./python.html">Python</a><a href="./java-tech-stack.html">Java Tech Stack</a><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./converter-tools.html">converter-tools</a><a href="./ollama.html">ollama</a></nav><a class="contact-button" href="./contact.html">Let's Talk ↗</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="mainNav" aria-expanded="false"><span id="menuIcon" aria-hidden="true">☰</span></button></div></div></header>
-<div class="body no-sidebar"><aside class="sidebar" aria-label="Child pages"></aside><main class="content"><h1>ML-telugu</h1># మెషిన్ లెర్నింగ్ (Machine Learning) అల్గారిథమ్‌లు – పూర్తి వివరణ తెలుగులో
-
-మెషిన్ లెర్నింగ్‌లో ఉపయోగించే ముఖ్యమైన అల్గారిథమ్‌లను ఒక్కొక్కటిగా, వాటి పని విధానం, ఎందుకు ఉపయోగిస్తారు, వాస్తవ జీవితంలో ఎక్కడ ఉపయోగిస్తారు, Python ఉదాహరణలతో తెలుసుకుందాం.
-
-ఈ వివరణను విద్యార్థులకు బోధించే విధంగా, ప్రాథమిక స్థాయి నుంచి అధునాతన స్థాయి వరకు రూపొందించాను.
-
-# 1. Machine Learning అంటే ఏమిటి?
-
-సాధారణంగా మనుషులు గత అనుభవాల నుంచి నేర్చుకొని భవిష్యత్తులో నిర్ణయాలు తీసుకుంటారు.
-
-అదేవిధంగా కంప్యూటర్‌కు గత సమాచారాన్ని (Data) అందించి, అందులోని నమూనాలను (Patterns) గుర్తించి, కొత్త సమాచారంపై అంచనాలు వేయడం నేర్పించడమే Machine Learning.
-
-**ఉదాహరణ:**
-
-ఒక ఇంటి విస్తీర్ణం, బెడ్‌రూమ్‌ల సంఖ్య, ప్రాంతం ఆధారంగా దాని ధరను అంచనా వేయడం.
-
-| విస్తీర్ణం (Sqft) | బెడ్‌రూమ్‌లు | ధర (AED) |
-| ----------------- | ------------ | -------- |
-| 800               | 1            | 400,000  |
-| 1,000             | 2            | 520,000  |
-| 1,200             | 2            | 650,000  |
-| 1,500             | 3            | 850,000  |
-
-ఈ సమాచారాన్ని కంప్యూటర్‌కు అందిస్తే, కొత్తగా 1,300 Sqft ఇల్లు ఇచ్చినప్పుడు దాని ధరను అంచనా వేయగలదు.
-
-# 2. Machine Learning ప్రధాన విభాగాలు
-
-## Machine Learning
-
-**1. Supervised Learning**
-
-సమాధానాలు తెలిసిన డేటా ద్వారా నేర్చుకోవడం
-
-**Regression**
-
-సంఖ్యాత్మక విలువను అంచనా వేయడం
-
-**Classification**
-
-ఒక వర్గాన్ని గుర్తించడం
-
-**2. Unsupervised Learning**
-
-సమాధానాలు లేని డేటాలో నమూనాలను గుర్తించడం
-
-**Clustering**
-
-సమూహాలుగా విభజించడం
-
-**Dimensionality Reduction**
-
-డేటా పరిమాణాన్ని తగ్గించడం
-
-**3. Reinforcement Learning**
-
-బహుమతులు, శిక్షల ద్వారా నేర్చుకోవడం
-
-**4. Deep Learning**
-
-న్యూరల్ నెట్‌వర్క్‌ల ద్వారా క్లిష్టమైన నమూనాలను నేర్చుకోవడం
-
----
-
-# 3. Supervised Learning Algorithms
-
-Supervised Learning అంటే Input Data తో పాటు సరైన Output కూడా కంప్యూటర్‌కు అందించడం.
-
-ఉదాహరణకు:
-
-- Input: ఇంటి విస్తీర్ణం 1,000 Sqft.
-- Output: ఇంటి ధర AED 520,000.
-
-కంప్యూటర్ ఇలాంటి వేల ఉదాహరణలను పరిశీలించి కొత్త ఇంటి ధరను అంచనా వేయడం నేర్చుకుంటుంది.
-
-## 3.1 Linear Regression
-
-(Regression)
-
-**అర్థం:** రెండు లేదా అంతకంటే ఎక్కువ అంశాల మధ్య సరళ సంబంధాన్ని గుర్తించి సంఖ్యాత్మక విలువను అంచనా వేయడం.
-
-ఉదాహరణకు ఇంటి విస్తీర్ణం పెరిగే కొద్దీ ధర కూడా పెరుగుతుందని అనుకుందాం.
-
-**వాస్తవ జీవిత ఉదాహరణలు:**
-
-- ఇంటి ధర అంచనా.
-- ఉద్యోగి జీతం అంచనా.
-- నెలవారీ విద్యుత్ వినియోగం అంచనా.
-- అమ్మకాల అంచనా.
-
-**Python ఉదాహరణ:**
-
-```
-from sklearn.linear_model import LinearRegressionX = [[800], [1000], [1200], [1500]]y = [400000, 520000, 650000, 850000]model = LinearRegression()model.fit(X, y)prediction = model.predict([[1300]])print(prediction)
-```
-
-**విద్యార్థులు గుర్తుంచుకోవాల్సిన విషయం:** ఒక అంశం మారినప్పుడు మరొక సంఖ్యాత్మక అంశం ఎలా మారుతుందో అంచనా వేయడానికి ఉపయోగిస్తారు.
-
-## 3.2 Multiple Linear Regression
-
-**అర్థం:** ఒక Output ను అంచనా వేయడానికి అనేక Input Features ఉపయోగించడం.
-
-ఉదాహరణకు ఇంటి ధరను అంచనా వేయడానికి:
-
-- విస్తీర్ణం
-- బెడ్‌రూమ్‌ల సంఖ్య
-- బాత్‌రూమ్‌ల సంఖ్య
-- ప్రాంతం
-- పార్కింగ్ సౌకర్యం
-
-**ఉదాహరణ:**
-
-```
-from sklearn.linear_model import LinearRegressionX = [    [800, 1, 1],    [1000, 2, 1],    [1200, 2, 2],    [1500, 3, 2]]y = [400000, 520000, 650000, 850000]model = LinearRegression()model.fit(X, y)print(model.predict([[1300, 2, 2]]))
-```
-
-**ఎక్కడ ఉపయోగిస్తారు?** రియల్ ఎస్టేట్, వ్యాపార ఆదాయం, జీతాల అంచనాలు.
-
-## 3.3 Polynomial Regression
-
-(Regression)
-
-**అర్థం:** డేటాలో సరళ రేఖకు బదులుగా వక్రరేఖ (Curve) రూపంలో ఉండే సంబంధాన్ని గుర్తించడం.
-
-ఉదాహరణకు ఒక కంపెనీలో ఉద్యోగి అనుభవం పెరిగే కొద్దీ జీతం పెరుగుతుంది. కానీ ప్రతి సంవత్సరం ఒకే రేటులో పెరగకపోవచ్చు.
-
-**Python ఉదాహరణ:**
-
-```
-from sklearn.preprocessing import PolynomialFeaturesfrom sklearn.linear_model import LinearRegressionfrom sklearn.pipeline import Pipelinemodel = Pipeline(steps=[    ("feature",     PolynomialFeatures(degree=2)),    ("regression",     LinearRegression())])X = [[1], [2], [3], [4], [5]]y = [10, 18, 35, 60, 95]model.fit(X, y)print(model.predict([[6]]))
-```
-
-**ఎక్కడ ఉపయోగిస్తారు?**
-
-- వృద్ధి అంచనాలు.
-- ఉత్పత్తి సామర్థ్యం.
-- ఉష్ణోగ్రత మరియు విద్యుత్ వినియోగం మధ్య సంబంధం.
-
-## 3.4 Logistic Regression
-
-(Classification)
-
-**అర్థం:** ఒక సంఘటన జరిగే అవకాశాన్ని (Probability) లెక్కించి ఒక వర్గాన్ని నిర్ణయించడం.
-
-ఉదాహరణకు బ్యాంక్ కస్టమర్ రుణాన్ని తిరిగి చెల్లిస్తారా లేదా?
-
-- 0 = Default కాదు.
-- 1 = Default అవుతుంది.
-
-**Python ఉదాహరణ:**
-
-```
-from sklearn.linear_model import LogisticRegressionX = [    [20], [25], [30],    [40], [50], [60]]y = [0, 0, 0, 1, 1, 1]model = LogisticRegression()model.fit(X, y)print(model.predict([[45]]))
-```
-
-**ఎక్కడ ఉపయోగిస్తారు?**
-
-- Spam లేదా Not Spam.
-- Loan Approval.
-- Customer Churn.
-- Fraud Detection.
-
-## 3.5 Decision Tree
-
-**అర్థం:** ప్రశ్నలు అడుగుతూ, సమాధానాల ఆధారంగా నిర్ణయానికి వచ్చే విధానం.
-
-మనిషి కూడా ఇలాగే ఆలోచిస్తాడు.
-
-ఉదాహరణకు ఒక కస్టమర్‌కు రుణం ఇవ్వాలా?
-
-1. అతని జీతం ఎంత?
-2. క్రెడిట్ స్కోర్ ఎంత?
-3. గతంలో రుణం చెల్లించారా?
-4. ఈ వివరాల ఆధారంగా రుణం ఇవ్వాలా వద్దా?
-
-**Python ఉదాహరణ:**
-
-```
-from sklearn.tree import DecisionTreeClassifierX = [    [2000, 600],    [3000, 700],    [1500, 400],    [5000, 800]]y = [0, 1, 0, 1]model = DecisionTreeClassifier(    random_state=42)model.fit(X, y)print(model.predict([[3500, 750]]))
-```
-
-**ఎక్కడ ఉపయోగిస్తారు?**
-
-- రుణ ఆమోదం.
-- వైద్య నిర్ణయ సహాయం.
-- కస్టమర్ అర్హత.
-- వ్యాపార నిర్ణయాలు.
-
-## 3.6 Random Forest
-
-**అర్థం:** అనేక Decision Trees నిర్మించి వాటి ఫలితాలను కలిపి తుది నిర్ణయం తీసుకోవడం.
-
-ఉదాహరణకు 100 మంది నిపుణులను ఒక సమస్యపై అభిప్రాయం అడిగితే, మెజారిటీ అభిప్రాయాన్ని తీసుకున్నట్లుగా ఉంటుంది.
-
-**Python ఉదాహరణ:**
-
-```
-from sklearn.ensemble import RandomForestClassifiermodel = RandomForestClassifier(    n_estimators=100,    random_state=42)model.fit(X, y)print(model.predict([[3500, 750]]))
-```
-
-**ఎక్కడ ఉపయోగిస్తారు?**
-
-- Fraud Detection.
-- Customer Churn.
-- Medical Prediction.
-- Risk Analysis.
-
-## 3.7 Support Vector Machine (SVM)
-
-**అర్థం:** రెండు లేదా అంతకంటే ఎక్కువ వర్గాలను వేరు చేయడానికి వాటి మధ్య గరిష్ఠ దూరం కలిగిన సరిహద్దును గుర్తించడం.
-
-ఉదాహరణకు:
-
-- ఎరుపు రంగు బంతులు ఒకవైపు.
-- నీలం రంగు బంతులు మరోవైపు.
-
-ఈ రెండు సమూహాలను వేరు చేసే ఉత్తమ సరిహద్దును SVM గుర్తిస్తుంది.
-
-**Python ఉదాహరణ:**
-
-```
-from sklearn.svm import SVCmodel = SVC(kernel="linear")model.fit(X, y)print(model.predict([[3500, 750]]))
-```
-
-**ఎక్కడ ఉపయోగిస్తారు?**
-
-- ముఖ గుర్తింపు.
-- టెక్స్ట్ వర్గీకరణ.
-- స్పామ్ గుర్తింపు.
-- బయోమెట్రిక్ గుర్తింపు.
-
-## 3.8 K-Nearest Neighbors (KNN)
-
-**అర్థం:** కొత్త డేటాకు దగ్గరగా ఉన్న పాత డేటా పాయింట్లను పరిశీలించి వర్గాన్ని నిర్ణయించడం.
-
-ఉదాహరణకు ఒక కొత్త కస్టమర్‌ను ఏ గ్రూపులో చేర్చాలో నిర్ణయించాలి.
-
-అతనికి దగ్గరగా ఉన్న ఐదుగురు కస్టమర్లలో నలుగురు Premium కస్టమర్లు అయితే, కొత్త కస్టమర్‌ను కూడా Premium గ్రూపులో చేర్చవచ్చు.
-
-**Python ఉదాహరణ:**
-
-```
-from sklearn.neighbors import KNeighborsClassifiermodel = KNeighborsClassifier(n_neighbors=5)model.fit(X, y)print(model.predict([[3500, 750]]))
-```
-
-**ఎక్కడ ఉపయోగిస్తారు?**
-
-- సిఫార్సు వ్యవస్థలు.
-- కస్టమర్ వర్గీకరణ.
-- ఇమేజ్ గుర్తింపు.
-- సమీప లక్షణాల ఆధారంగా అంచనాలు.
-
-## 3.9 Naive Bayes
-
-**అర్థం:** Bayes సిద్ధాంతాన్ని ఉపయోగించి ఒక సంఘటన ఏ వర్గానికి చెందుతుందో సంభావ్యత ఆధారంగా గుర్తించడం.
-
-ఉదాహరణకు ఒక ఇమెయిల్‌లో:
-
-- Free
-- Prize
-- Winner
-- Offer
-
-వంటి పదాలు ఎక్కువగా ఉంటే అది Spam అయ్యే అవకాశం ఎంత ఉందో అంచనా వేస్తుంది.
-
-**Python ఉదాహరణ:**
-
-```
-from sklearn.naive_bayes import GaussianNB
-
-model = GaussianNB()
+<div class="body no-sidebar"><aside class="sidebar" aria-label="Child pages"></aside><main class="content"><h1>ML-telugu</h1>
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machine Learning Complete Telugu Guide | RBUtech</title>
+
+<style>
+/* RBUtech Machine Learning Telugu Page */
+.ml-te * {
+  box-sizing: border-box;
+}
+
+.ml-te {
+  font-family: "Noto Sans Telugu", "Gautami",
+               "Nirmala UI", sans-serif;
+  color: #243047;
+  line-height: 1.9;
+  font-size: 16px;
+  background: #f5f7fc;
+}
+
+.ml-te .ml-container {
+  display: flex;
+  gap: 22px;
+  max-width: 1500px;
+  margin: auto;
+  padding: 18px;
+  align-items: flex-start;
+}
+
+.ml-te .ml-sidebar {
+  width: 245px;
+  min-width: 245px;
+  position: sticky;
+  top: 12px;
+  max-height: 94vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #e1e7f0;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.ml-te .ml-sidebar h3 {
+  color: #4338ca;
+  margin-top: 0;
+  font-size: 19px;
+}
+
+.ml-te .ml-sidebar a {
+  display: block;
+  text-decoration: none;
+  color: #475569;
+  font-size: 13px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border-left: 3px solid transparent;
+}
+
+.ml-te .ml-sidebar a:hover {
+  background: #eef2ff;
+  color: #4338ca;
+  border-left-color: #6366f1;
+}
+
+.ml-te .ml-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ml-te .ml-hero {
+  padding: 32px 25px;
+  border-radius: 18px;
+  color: white;
+  background: linear-gradient(125deg,#172554,#4338ca,#0e7490);
+  margin-bottom: 22px;
+}
+
+.ml-te .ml-hero h1 {
+  font-size: clamp(25px,4vw,38px);
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.ml-te .ml-hero p {
+  color: #e0e7ff;
+}
+
+.ml-te .ml-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(15,23,42,.035);
+  scroll-margin-top: 20px;
+}
+
+.ml-te h2 {
+  color: #312e81;
+  font-size: 25px;
+  border-bottom: 2px solid #e0e7ff;
+  padding-bottom: 10px;
+  margin-top: 0;
+}
+
+.ml-te h3 {
+  color: #075985;
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.ml-te h4 {
+  color: #4338ca;
+  margin-bottom: 5px;
+}
+
+.ml-te p {
+  margin: 8px 0;
+}
+
+.ml-te .ml-algo {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  margin: 18px 0;
+  overflow: hidden;
+  scroll-margin-top: 20px;
+}
+
+.ml-te .ml-algo-head {
+  background: #eef2ff;
+  padding: 12px 17px;
+  border-bottom: 1px solid #dbe4f0;
+}
+
+.ml-te .ml-algo-head h3 {
+  margin: 0;
+  color: #3730a3;
+}
+
+.ml-te .ml-algo-body {
+  padding: 16px;
+}
+
+.ml-te .ml-example {
+  background: #ecfdf5;
+  border-left: 4px solid #059669;
+  padding: 12px 15px;
+  margin: 12px 0;
+  border-radius: 7px;
+}
+
+.ml-te .ml-warning {
+  background: #fff7ed;
+  border-left: 4px solid #ea580c;
+  padding: 12px 15px;
+  margin: 12px 0;
+  border-radius: 7px;
+}
+
+.ml-te .ml-note {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  padding: 12px 15px;
+  margin: 12px 0;
+  border-radius: 7px;
+}
+
+.ml-te .ml-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 13px;
+  margin: 15px 0;
+}
+
+.ml-te .ml-box {
+  border: 1px solid #dbe4f0;
+  background: #f8fafc;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+.ml-te .ml-box strong {
+  color: #4338ca;
+  display: block;
+}
+
+.ml-te table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 14px;
+}
+
+.ml-te th {
+  background: #312e81;
+  color: white;
+  text-align: left;
+  padding: 11px;
+}
+
+.ml-te td {
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.ml-te tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.ml-te pre {
+  background: #111827;
+  color: #d1fae5;
+  padding: 17px;
+  border-radius: 9px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.7;
+  direction: ltr;
+  text-align: left;
+}
+
+.ml-te code {
+  font-family: Consolas, monospace;
+}
+
+.ml-te .ml-tag {
+  display: inline-block;
+  background: #e0e7ff;
+  color: #3730a3;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.ml-te .ml-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.ml-te .ml-flow span {
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+  border-radius: 9px;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.ml-te .ml-arrow {
+  color: #64748b;
+  font-size: 21px;
+}
+
+.ml-te .ml-question {
+  border: 1px solid #e2e8f0;
+  padding: 13px;
+  border-radius: 9px;
+  margin: 12px 0;
+  background: #fff;
+}
+
+.ml-te .ml-question button {
+  background: #4338ca;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.ml-te .ml-answer {
+  display: none;
+  background: #ecfdf5;
+  padding: 10px;
+  border-radius: 7px;
+  margin-top: 8px;
+}
+
+.ml-te .ml-search {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin: 10px 0 17px;
+  font-size: 15px;
+}
+
+.ml-te .ml-footer {
+  background: #172554;
+  color: white;
+  border-radius: 12px;
+  padding: 22px;
+  text-align: center;
+}
+
+.ml-te .ml-progress {
+  background: #e2e8f0;
+  height: 9px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.ml-te .ml-progress div {
+  width: 0;
+  background: #4f46e5;
+  height: 100%;
+  transition: .3s;
+}
+
+@media(max-width:850px) {
+  .ml-te .ml-container {
+    display: block;
+    padding: 10px;
+  }
+  .ml-te .ml-sidebar {
+    width: 100%;
+    min-width: 0;
+    position: relative;
+    max-height: 240px;
+    margin-bottom: 15px;
+  }
+  .ml-te .ml-hero {
+    padding: 22px 17px;
+  }
+  .ml-te .ml-card {
+    padding: 14px;
+  }
+  .ml-te table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ml-te">
+<div class="ml-container">
+
+<!-- LEFT CONTENT MENU -->
+<aside class="ml-sidebar">
+<h3>📚 పాఠ్య సూచిక</h3>
+<input class="ml-search" id="mlSearch"
+placeholder="పాఠం వెతకండి..." oninput="mlSearchTopics()">
+
+<a href="#ml-intro">1. ML పరిచయం</a>
+<a href="#ml-human">2. మనిషి నేర్చుకోవడం</a>
+<a href="#ml-types">3. ML రకాలు</a>
+<a href="#ml-data">4. Data Basics</a>
+<a href="#ml-regression">5. Regression</a>
+<a href="#ml-linear">6. Linear Regression</a>
+<a href="#ml-multiple">7. Multiple Regression</a>
+<a href="#ml-polynomial">8. Polynomial Regression</a>
+<a href="#ml-logistic">9. Logistic Regression</a>
+<a href="#ml-tree">10. Decision Tree</a>
+<a href="#ml-forest">11. Random Forest</a>
+<a href="#ml-svm">12. SVM</a>
+<a href="#ml-knn">13. KNN</a>
+<a href="#ml-bayes">14. Naive Bayes</a>
+<a href="#ml-boost">15. Boosting</a>
+<a href="#ml-unsupervised">16. Unsupervised Learning</a>
+<a href="#ml-kmeans">17. K-Means</a>
+<a href="#ml-hierarchical">18. Hierarchical</a>
+<a href="#ml-dbscan">19. DBSCAN</a>
+<a href="#ml-pca">20. PCA</a>
+<a href="#ml-anomaly">21. Anomaly Detection</a>
+<a href="#ml-reinforcement">22. Reinforcement Learning</a>
+<a href="#ml-qlearning">23. Q-Learning</a>
+<a href="#ml-deep">24. Deep Learning</a>
+<a href="#ml-ann">25. ANN</a>
+<a href="#ml-cnn">26. CNN</a>
+<a href="#ml-rnn">27. RNN</a>
+<a href="#ml-lstm">28. LSTM & GRU</a>
+<a href="#ml-autoencoder">29. Autoencoder</a>
+<a href="#ml-gan">30. GAN</a>
+<a href="#ml-transformer">31. Transformer</a>
+<a href="#ml-timeseries">32. Time Series</a>
+<a href="#ml-workflow">33. ML Workflow</a>
+<a href="#ml-metrics">34. Model Evaluation</a>
+<a href="#ml-errors">35. Model Errors</a>
+<a href="#ml-telecom">36. Telecom Project</a>
+<a href="#ml-projects">37. Real Projects</a>
+<a href="#ml-quiz">38. పరీక్ష</a>
+</aside>
+
+<main class="ml-content">
+
+<!-- HERO -->
+<header class="ml-hero">
+<div style="font-size:14px;color:#bfdbfe">
+RBUtech | AI & MACHINE LEARNING ACADEMY
+</div>
+<h1>Machine Learning – పూర్తి తెలుగు పాఠ్యాంశం</h1>
+<p>
+రోజువారీ జీవితంలోని ఉదాహరణలతో Machine Learning
+అల్గారిథమ్‌లను సులభంగా అర్థం చేసుకుందాం.
+ప్రతి అల్గారిథమ్ వెనుక ఉన్న ఆలోచన, అది చేసే పని,
+Python కోడ్, నిజ జీవిత ఉపయోగాలు నేర్చుకుందాం.
+</p>
+<div class="ml-grid">
+<div class="ml-box">
+<strong>🎯 లక్ష్యం</strong>
+Machine Learning అల్గారిథమ్‌లను అర్థం చేసుకోవడం.
+</div>
+<div class="ml-box">
+<strong>👨‍💻 అభ్యాసం</strong>
+Python మరియు వాస్తవ జీవిత డేటా.
+</div>
+<div class="ml-box">
+<strong>🏢 ప్రాజెక్టులు</strong>
+Telecom, Banking, Business, Healthcare.
+</div>
+</div>
+</header>
+
+<!-- INTRO -->
+<section class="ml-card" id="ml-intro">
+<h2>1. Machine Learning అంటే ఏమిటి?</h2>
+
+<p>
+మనం చిన్నప్పటి నుంచి ఎన్నో విషయాలు చూస్తూ, వింటూ,
+చేస్తూ నేర్చుకుంటాం. ఉదాహరణకు మొదటిసారి వేడి పాత్రను
+ముట్టుకున్నప్పుడు వేడి తెలుస్తుంది. తరువాత దానిని
+జాగ్రత్తగా ముట్టుకుంటాం.
+</p>
+
+<p>
+అంటే మనం గతంలో ఎదుర్కొన్న అనుభవం ఆధారంగా
+తరువాత ఏం చేయాలో నిర్ణయించుకుంటాం.
+</p>
+
+<p>
+కంప్యూటర్ కూడా ఇలాగే నేర్చుకునేలా చేయడమే
+<strong>Machine Learning.</strong>
+</p>
+
+<div class="ml-example">
+<strong>రోజువారీ ఉదాహరణ – YouTube:</strong>
+<br>
+మీరు ఎక్కువగా Java వీడియోలు చూస్తున్నారని అనుకుందాం.
+YouTube మీకు Java, Spring Boot, Microservices
+వీడియోలను ఎక్కువగా చూపిస్తుంది.
+<br><br>
+ఎందుకంటే మీరు గతంలో ఏ వీడియోలు చూశారు,
+ఎంతసేపు చూశారు, దేనికి Like ఇచ్చారు అనే వివరాలను
+పరిశీలించి మీకు ఏవి నచ్చుతాయో అంచనా వేస్తుంది.
+</div>
+
+<h3>సాధారణ Programming మరియు Machine Learning మధ్య తేడా</h3>
+
+<div class="ml-flow">
+<span>Data</span>
+<span class="ml-arrow">+</span>
+<span>Rules</span>
+<span class="ml-arrow">→</span>
+<span>Output</span>
+</div>
+<p><strong>సాధారణ Programming:</strong> మనమే నియమాలు రాస్తాం. కంప్యూటర్ వాటిని అనుసరిస్తుంది.</p>
+
+<div class="ml-flow">
+<span>Data</span>
+<span class="ml-arrow">+</span>
+<span>Correct Answers</span>
+<span class="ml-arrow">→</span>
+<span>ML Model</span>
+</div>
+<p><strong>Machine Learning:</strong> డేటాలోని సంబంధాలను కంప్యూటర్ నేర్చుకొని నియమాలను తయారు చేసుకుంటుంది.</p>
+</section>
+
+<!-- HUMAN LEARNING -->
+<section class="ml-card" id="ml-human">
+<h2>2. మనిషి నేర్చుకునే విధానం – కంప్యూటర్ నేర్చుకునే విధానం</h2>
+
+<table>
+<tr><th>మనిషి చేసే పని</th><th>Machine Learningలో</th></tr>
+<tr><td>పాత అనుభవం గుర్తుంచుకోవడం</td><td>Training Data</td></tr>
+<tr><td>ఉదాహరణలు చూసి నేర్చుకోవడం</td><td>Training</td></tr>
+<tr><td>పరీక్ష రాయడం</td><td>Testing</td></tr>
+<tr><td>తప్పులు తెలుసుకోవడం</td><td>Error Calculation</td></tr>
+<tr><td>తప్పులు సరిచేసుకోవడం</td><td>Model Optimization</td></tr>
+<tr><td>కొత్త పరిస్థితిలో నిర్ణయం తీసుకోవడం</td><td>Prediction</td></tr>
+</table>
+
+<div class="ml-example">
+<strong>ఉదాహరణ:</strong>
+ఒక పిల్లవాడికి కుక్క, పిల్లి ఫోటోలు చూపించి వాటి
+పేర్లు నేర్పిస్తే, తరువాత కొత్త ఫోటో చూపించినప్పుడు
+అది కుక్కో పిల్లినో గుర్తించగలడు.
+అలాగే కంప్యూటర్‌కు వేల ఫోటోలు చూపించి నేర్పించవచ్చు.
+</div>
+</section>
+
+<!-- TYPES -->
+<section class="ml-card" id="ml-types">
+<h2>3. Machine Learningలో ప్రధాన రకాలు</h2>
+
+<div class="ml-grid">
+<div class="ml-box" style="border-top:5px solid #2563eb">
+<strong>1. Supervised Learning</strong>
+సరైన సమాధానాలు ముందుగానే ఇచ్చి నేర్పించడం.
+<br><br>
+ఉదా: ఇంటి వివరాలు ఇచ్చి ధర నేర్పించడం.
+</div>
+
+<div class="ml-box" style="border-top:5px solid #16a34a">
+<strong>2. Unsupervised Learning</strong>
+సమాధానాలు ఇవ్వకుండా డేటాలోని సమూహాలను గుర్తించడం.
+<br><br>
+ఉదా: కస్టమర్లను వారి కొనుగోలు అలవాట్ల ప్రకారం విభజించడం.
+</div>
+
+<div class="ml-box" style="border-top:5px solid #ea580c">
+<strong>3. Reinforcement Learning</strong>
+మంచి పని చేస్తే Reward, తప్పు చేస్తే Penalty ఇచ్చి నేర్పించడం.
+<br><br>
+ఉదా: రోబోట్‌కు నడవడం నేర్పించడం.
+</div>
+
+<div class="ml-box" style="border-top:5px solid #9333ea">
+<strong>4. Deep Learning</strong>
+అనేక Neural Network పొరలతో క్లిష్టమైన విషయాలను నేర్చుకోవడం.
+<br><br>
+ఉదా: ముఖ గుర్తింపు, మాటలను అర్థం చేసుకోవడం.
+</div>
+</div>
+
+<h3>Supervised Learningలో మరో రెండు ముఖ్యమైన పనులు</h3>
+
+<div class="ml-grid">
+<div class="ml-box">
+<strong>Regression</strong>
+ఎంత? అనే ప్రశ్నకు సంఖ్య రూపంలో సమాధానం.
+<br>ఉదా: ఇంటి ధర AED 500,000.
+</div>
+<div class="ml-box">
+<strong>Classification</strong>
+ఏ రకం? అనే ప్రశ్నకు ఒక వర్గం రూపంలో సమాధానం.
+<br>ఉదా: Spam లేదా Not Spam.
+</div>
+</div>
+</section>
+
+<!-- DATA -->
+<section class="ml-card" id="ml-data">
+<h2>4. Machine Learningలో Data అంటే ఏమిటి?</h2>
+
+<p>
+Machine Learningలో Data అంటే కంప్యూటర్ నేర్చుకోవడానికి
+ఉపయోగించే వివరాలు. మంచి డేటా లేకపోతే మంచి ఫలితాలు
+రావడం కష్టం.
+</p>
+
+<h3>ఉదాహరణ – ఇంటి ధరల సమాచారం</h3>
+<table>
+<tr><th>Area</th><th>Bedrooms</th><th>Location Score</th><th>Price AED</th></tr>
+<tr><td>800</td><td>1</td><td>5</td><td>400000</td></tr>
+<tr><td>1000</td><td>2</td><td>7</td><td>520000</td></tr>
+<tr><td>1200</td><td>2</td><td>8</td><td>650000</td></tr>
+<tr><td>1500</td><td>3</td><td>9</td><td>850000</td></tr>
+</table>
+
+<h3>ముఖ్యమైన పదాలు</h3>
+<div class="ml-grid">
+<div class="ml-box">
+<strong>Dataset</strong>
+మొత్తం సమాచారాన్ని ఒకచోట ఉంచిన సమాహారం.
+</div>
+<div class="ml-box">
+<strong>Features</strong>
+అంచనా వేయడానికి ఉపయోగించే వివరాలు. ఉదా: Area, Bedrooms.
+</div>
+<div class="ml-box">
+<strong>Label / Target</strong>
+మనకు తెలుసుకోవాల్సిన సమాధానం. ఉదా: House Price.
+</div>
+<div class="ml-box">
+<strong>Record</strong>
+ఒక వ్యక్తి లేదా ఒక ఇంటికి సంబంధించిన పూర్తి వివరాలు.
+</div>
+</div>
+
+<div class="ml-note">
+గుర్తుంచుకోండి: Features అంటే మనం ఇచ్చే వివరాలు.
+Target అంటే వాటి ఆధారంగా కంప్యూటర్ అంచనా వేయాల్సిన విషయం.
+</div>
+</section>
+
+<!-- REGRESSION -->
+<section class="ml-card" id="ml-regression">
+<h2>5. Regression Algorithms అంటే ఏమిటి?</h2>
+<p>
+ఏదైనా విషయం విలువ ఎంత ఉంటుందో సంఖ్య రూపంలో
+అంచనా వేయడానికి Regression ఉపయోగిస్తారు.
+</p>
+<div class="ml-example">
+ఉదాహరణలు:
+<ul>
+<li>ఈ ఇంటి ధర ఎంత?</li>
+<li>వచ్చే నెల కంపెనీ అమ్మకాలు ఎంత?</li>
+<li>ఒక కస్టమర్ ఎంత డేటా ఉపయోగిస్తారు?</li>
+<li>రేపు విద్యుత్ వినియోగం ఎంత ఉండవచ్చు?</li>
+</ul>
+</div>
+</section>
+
+<!-- LINEAR -->
+<section class="ml-algo" id="ml-linear">
+<div class="ml-algo-head"><h3>6. Linear Regression</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Supervised | Regression</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+ఒక విషయం పెరిగినప్పుడు మరొక విషయం ఎంత పెరుగుతుందో
+లేదా తగ్గుతుందో ఒక సరళమైన సంబంధాన్ని గుర్తిస్తుంది.
+</p>
+
+<div class="ml-example">
+<strong>ఉదాహరణ – ఇంటి ధర:</strong>
+<br>
+800 Sqft ఇంటి ధర AED 400,000.
+<br>
+1000 Sqft ఇంటి ధర AED 500,000.
+<br>
+అంటే విస్తీర్ణం పెరిగితే ధర కూడా పెరిగే అవకాశం ఉంది.
+ఈ సంబంధాన్ని నేర్చుకొని కొత్త ఇంటి ధరను అంచనా వేస్తుంది.
+</div>
+
+<h4>లోపల ఎలా పనిచేస్తుంది?</h4>
+<p>
+డేటాలోని పాయింట్లన్నింటికీ దగ్గరగా ఉండే ఒక సరళ రేఖను
+గుర్తిస్తుంది. ఆ రేఖ ఆధారంగా కొత్త విలువను లెక్కిస్తుంది.
+</p>
+
+<p>సాధారణ సూత్రం:</p>
+<p><strong>Y = mX + C</strong></p>
+<ul>
+<li>X = మనం ఇచ్చే Input.</li>
+<li>Y = అంచనా వేయాల్సిన Output.</li>
+<li>m = X మారినప్పుడు Y ఎంత మారుతుందో తెలిపే విలువ.</li>
+<li>C = ప్రారంభ విలువ.</li>
+</ul>
+
+<h4>Python Code</h4>
+<pre><code>from sklearn.linear_model import LinearRegression
+
+X = [[800], [1000], [1200], [1500]]
+y = [400000, 520000, 650000, 850000]
+
+model = LinearRegression()
+model.fit(X, y)
+
+result = model.predict([[1300]])
+
+print("Estimated Price:", result)</code></pre>
+
+<h4>ఎక్కడ ఉపయోగిస్తారు?</h4>
+<ul>
+<li>ఇంటి ధర అంచనా.</li>
+<li>జీతం అంచనా.</li>
+<li>నెలవారీ ఆదాయం అంచనా.</li>
+<li>విద్యుత్ వినియోగం.</li>
+</ul>
+
+<div class="ml-warning">
+జాగ్రత్త: అన్ని సమస్యలలో సరళ సంబంధం ఉండదు.
+డేటాలో సంబంధం వక్రంగా ఉంటే Linear Regression
+సరైన ఫలితం ఇవ్వకపోవచ్చు.
+</div>
+</div>
+</section>
+
+<!-- MULTIPLE -->
+<section class="ml-algo" id="ml-multiple">
+<div class="ml-algo-head"><h3>7. Multiple Linear Regression</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Supervised | Regression</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+ఒక ఫలితాన్ని అంచనా వేయడానికి ఒకటి కంటే ఎక్కువ
+వివరాలను కలిపి ఉపయోగిస్తుంది.
+</p>
+<div class="ml-example">
+ఉదాహరణకు ఇంటి ధర కేవలం విస్తీర్ణంపై మాత్రమే
+ఆధారపడదు. ఆ ఇంటిలో ఎన్ని బెడ్‌రూమ్‌లు ఉన్నాయి,
+ఏ ప్రాంతంలో ఉంది, పార్కింగ్ ఉందా అనే వివరాలు కూడా
+ధరను ప్రభావితం చేస్తాయి.
+</div>
+<h4>Python Code</h4>
+<pre><code>from sklearn.linear_model import LinearRegression
+
+X = [
+    [800, 1, 1],
+    [1000, 2, 1],
+    [1200, 2, 2],
+    [1500, 3, 2]
+]
+
+y = [400000, 520000, 650000, 850000]
+
+model = LinearRegression()
+model.fit(X, y)
+
+print(model.predict([[1300, 2, 2]]))</code></pre>
+<p><strong>ఎక్కడ ఉపయోగిస్తారు?</strong></p>
+<p>ఇంటి ధర, ఉద్యోగి జీతం, వ్యాపార ఆదాయం,
+కస్టమర్ ఖర్చుల అంచనాలు.</p>
+</div>
+</section>
+
+<!-- POLYNOMIAL -->
+<section class="ml-algo" id="ml-polynomial">
+<div class="ml-algo-head"><h3>8. Polynomial Regression</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Supervised | Regression</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+డేటా సరళ రేఖలా కాకుండా వంపు తిరిగినట్లు ఉన్నప్పుడు
+ఆ సంబంధాన్ని నేర్చుకోవడానికి ఉపయోగిస్తారు.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – ఉద్యోగ అనుభవం మరియు జీతం:</strong>
+<br>
+మొదటి 2 సంవత్సరాల్లో జీతం నెమ్మదిగా పెరగవచ్చు.
+తరువాత నైపుణ్యాలు పెరిగి వేగంగా పెరగవచ్చు.
+మళ్ళీ కొంతకాలానికి పెరుగుదల నెమ్మదించవచ్చు.
+ఈ విధమైన వక్ర సంబంధాన్ని Polynomial Regression
+నేర్చుకోగలదు.
+</div>
+<h4>Python Code</h4>
+<pre><code>from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+
+model = make_pipeline(
+    PolynomialFeatures(degree=2),
+    LinearRegression()
+)
+
+X = [[1], [2], [3], [4], [5]]
+y = [10, 18, 35, 60, 95]
 
 model.fit(X, y)
 
-print(model.predict([[3500, 750]]))
-```
+print(model.predict([[6]]))</code></pre>
+<p>Degree ఎక్కువగా పెడితే డేటాను అతిగా నేర్చుకునే
+ప్రమాదం ఉంటుంది.</p>
+</div>
+</section>
 
-**ఎక్కడ ఉపయోగిస్తారు?**
+<!-- LOGISTIC -->
+<section class="ml-algo" id="ml-logistic">
+<div class="ml-algo-head"><h3>9. Logistic Regression</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Supervised | Classification</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+ఏదైనా విషయం జరుగుతుందా లేదా అనే ప్రశ్నకు
+సంభావ్యత ఆధారంగా సమాధానం ఇస్తుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – కస్టమర్ సేవను వదిలివేస్తారా?</strong>
+<br>
+ఒక కస్టమర్ తరచుగా ఫిర్యాదులు చేస్తున్నాడు.
+నెట్‌వర్క్ సమస్యలు ఎదుర్కొంటున్నాడు.
+రిచార్జ్ తగ్గించాడు.
+ఈ వివరాల ఆధారంగా అతను కంపెనీని వదిలివేసే అవకాశం
+ఎంత ఉందో అంచనా వేయవచ్చు.
+</div>
+<h4>లోపల ఎలా పనిచేస్తుంది?</h4>
+<p>
+మొదట ఒక Probability లెక్కిస్తుంది.
+ఉదాహరణకు 0.85 అంటే 85% అవకాశం.
+తరువాత నిర్ణయించిన Threshold ఆధారంగా వర్గాన్ని
+నిర్ణయిస్తుంది.
+</p>
+<h4>Python Code</h4>
+<pre><code>from sklearn.linear_model import LogisticRegression
 
-- Email Spam Detection.
-- Sentiment Analysis.
-- Document Classification.
-- News Categorization.
+X = [[20], [25], [30], [40], [50], [60]]
+y = [0, 0, 0, 1, 1, 1]
 
-## 3.10 Gradient Boosting
+model = LogisticRegression()
+model.fit(X, y)
 
-**అర్థం:** ఒక మోడల్ చేసిన తప్పులను తదుపరి మోడల్ తగ్గిస్తూ వరుసగా మెరుగైన మోడల్‌ను నిర్మించడం.
+print(model.predict([[45]]))
+print(model.predict_proba([[45]]))</code></pre>
+<p>ఇక్కడ 0, 1 అనేవి ఉదాహరణకు ఇచ్చిన వర్గాలే.
+వాస్తవ ఫలితాలను అర్థం చేసుకోవాలంటే మంచి Training
+Data అవసరం.</p>
+<p><strong>ఉపయోగాలు:</strong> Spam Detection, Loan Default,
+Customer Churn, Fraud Detection.</p>
+</div>
+</section>
 
-ఉదాహరణకు:
+<!-- TREE -->
+<section class="ml-algo" id="ml-tree">
+<div class="ml-algo-head"><h3>10. Decision Tree</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Supervised | Classification / Regression</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+ఒక్కొక్క ప్రశ్న అడుగుతూ, సమాధానాల ఆధారంగా
+చివరి నిర్ణయానికి వస్తుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – రుణం ఇవ్వాలా?</strong>
+<br>
+ప్రశ్న 1: కస్టమర్ జీతం సరిపోతుందా?
+<br>
+ప్రశ్న 2: క్రెడిట్ స్కోర్ బాగుందా?
+<br>
+ప్రశ్న 3: గతంలో రుణాలు సరిగా చెల్లించారా?
+<br>
+ఈ సమాధానాల ఆధారంగా రుణం ఇవ్వాలా వద్దా
+అని నిర్ణయిస్తుంది.
+</div>
+<h4>ఎలా పనిచేస్తుంది?</h4>
+<p>
+మొత్తం డేటాను పరిశీలించి దానిని చిన్న చిన్న
+భాగాలుగా విడగొడుతుంది. ప్రతి విడగొట్టే దశలో
+వర్గాలను వీలైనంత స్పష్టంగా వేరు చేయడానికి ప్రయత్నిస్తుంది.
+</p>
+<h4>Python Code</h4>
+<pre><code>from sklearn.tree import DecisionTreeClassifier
 
-1. మొదటి మోడల్ ఇంటి ధరను అంచనా వేస్తుంది.
-2. రెండవ మోడల్ మొదటి మోడల్ చేసిన తప్పులను పరిశీలిస్తుంది.
-3. మూడవ మోడల్ మిగిలిన తప్పులను తగ్గిస్తుంది.
-4. చివరికి అన్ని మోడళ్ల ఫలితాలను కలిపి మెరుగైన అంచనా ఇస్తుంది.
+X = [
+    [2000, 600],
+    [3000, 700],
+    [1500, 400],
+    [5000, 800]
+]
 
-**ప్రధాన రకాలు:**
+y = [0, 1, 0, 1]
 
-- Gradient Boosting
-- XGBoost
-- LightGBM
-- CatBoost
-- AdaBoost
+model = DecisionTreeClassifier(random_state=42)
+model.fit(X, y)
 
-**Python ఉదాహరణ:**
+print(model.predict([[3500, 750]]))</code></pre>
+<p><strong>ఉపయోగాలు:</strong> రుణ నిర్ణయాలు, కస్టమర్
+వర్గీకరణ, వైద్య నిర్ణయ సహాయం.</p>
+<div class="ml-warning">
+Decision Tree చాలా లోతుగా పెరిగితే Training Data
+లోని చిన్న చిన్న వివరాలను కూడా గుర్తుపెట్టుకొని
+కొత్త డేటాలో తప్పులు చేయవచ్చు.
+</div>
+</div>
+</section>
 
-```
-from sklearn.ensemble import GradientBoostingRegressormodel = GradientBoostingRegressor(    n_estimators=100,    learning_rate=0.1,    max_depth=3)model.fit(X, y)
-```
+<!-- FOREST -->
+<section class="ml-algo" id="ml-forest">
+<div class="ml-algo-head"><h3>11. Random Forest</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Supervised | Ensemble Learning</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+ఒక Decision Tree మీద ఆధారపడకుండా అనేక
+Decision Trees తయారు చేసి వాటి ఫలితాలను కలుపుతుంది.
+</p>
+<div class="ml-example">
+<strong>రోజువారీ ఉదాహరణ:</strong>
+<br>
+ఒక ముఖ్యమైన నిర్ణయం తీసుకోవడానికి ఒక వ్యక్తిని
+మాత్రమే అడగకుండా 100 మందిని అడిగారని అనుకుందాం.
+చాలామంది ఒకే సమాధానం చెబితే దానిని పరిగణనలోకి
+తీసుకుంటాం. Random Forest కూడా ఇలాగే అనేక
+Trees అభిప్రాయాలను కలుపుతుంది.
+</div>
+<h4>Python Code</h4>
+<pre><code>from sklearn.ensemble import RandomForestClassifier
 
-**ఎక్కడ ఉపయోగిస్తారు?**
+model = RandomForestClassifier(
+    n_estimators=100,
+    random_state=42
+)
 
-- బ్యాంకింగ్ రిస్క్.
-- మోసాల గుర్తింపు.
-- అమ్మకాల అంచనా.
-- కస్టమర్ ప్రవర్తన విశ్లేషణ.
+model.fit(X, y)
 
----
+print(model.predict([[3500, 750]]))</code></pre>
+<p><strong>ఉపయోగాలు:</strong> Fraud Detection,
+Customer Churn, Risk Prediction.</p>
+</div>
+</section>
 
-# 4. Unsupervised Learning Algorithms
+<!-- SVM -->
+<section class="ml-algo" id="ml-svm">
+<div class="ml-algo-head"><h3>12. Support Vector Machine (SVM)</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Supervised | Classification / Regression</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+రెండు రకాల డేటాను వేరు చేయడానికి వాటి మధ్య
+ఉత్తమమైన సరిహద్దును గుర్తిస్తుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – రెండు రంగుల బంతులు:</strong>
+<br>
+ఎరుపు బంతులు ఒకవైపు, నీలం బంతులు మరోవైపు ఉన్నాయి.
+కొత్త బంతి ఏ గ్రూపుకు చెందుతుందో నిర్ణయించాలి.
+ఈ రెండు గ్రూపులను బాగా వేరు చేసే గీతను SVM
+గుర్తిస్తుంది.
+</div>
+<p>
+ఈ సరిహద్దుకు దగ్గరగా ఉన్న ముఖ్యమైన డేటా పాయింట్లను
+Support Vectors అంటారు.
+</p>
+<h4>Python Code</h4>
+<pre><code>from sklearn.svm import SVC
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
 
-ఇక్కడ కంప్యూటర్‌కు సరైన Output ఇవ్వము. డేటాలో దాగి ఉన్న నమూనాలను కంప్యూటర్ స్వయంగా గుర్తిస్తుంది.
+model = make_pipeline(
+    StandardScaler(),
+    SVC(kernel="rbf")
+)
 
-ఉదాహరణకు 10,000 మంది కస్టమర్ల కొనుగోలు వివరాలను ఇచ్చినప్పుడు, వారిని వారి ప్రవర్తన ఆధారంగా సమూహాలుగా విభజించడం.
+model.fit(X, y)
 
-## 4.1 K-Means Clustering
+print(model.predict([[3500, 750]]))</code></pre>
+<p><strong>ఉపయోగాలు:</strong> ముఖ గుర్తింపు,
+టెక్స్ట్ వర్గీకరణ, స్పామ్ గుర్తింపు.</p>
+</div>
+</section>
 
-**అర్థం:** దగ్గరగా ఉన్న డేటా పాయింట్లను ఒక సమూహంగా విభజించడం.
+<!-- KNN -->
+<section class="ml-algo" id="ml-knn">
+<div class="ml-algo-head"><h3>13. K-Nearest Neighbors (KNN)</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Supervised | Classification / Regression</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+కొత్తగా వచ్చిన సమాచారానికి దగ్గరగా ఉన్న పాత
+సమాచారాన్ని పరిశీలించి నిర్ణయం తీసుకుంటుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – కొత్త కస్టమర్:</strong>
+<br>
+ఒక కొత్త కస్టమర్ ఏ రకమైన కస్టమరో తెలియదు.
+అతనికి దగ్గరగా ఉన్న ఐదుగురు కస్టమర్లను పరిశీలిస్తాం.
+వారిలో నలుగురు Premium కస్టమర్లు అయితే,
+కొత్త వ్యక్తిని కూడా Premium గ్రూపులో చేర్చవచ్చు.
+</div>
+<h4>Python Code</h4>
+<pre><code>from sklearn.neighbors import KNeighborsClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
 
-ఉదాహరణకు టెలికాం కంపెనీలో కస్టమర్లను మూడు గ్రూపులుగా విభజించాలి.
+model = make_pipeline(
+    StandardScaler(),
+    KNeighborsClassifier(n_neighbors=5)
+)
 
-- Group 1: ఎక్కువగా రీఛార్జ్ చేసేవారు.
-- Group 2: మధ్యస్థంగా రీఛార్జ్ చేసేవారు.
-- Group 3: తక్కువగా రీఛార్జ్ చేసేవారు.
+model.fit(X, y)
 
-**Python ఉదాహరణ:**
+print(model.predict([[3500, 750]]))</code></pre>
+<p><strong>ఉపయోగాలు:</strong> సిఫార్సులు, కస్టమర్
+వర్గీకరణ, ఇమేజ్ గుర్తింపు.</p>
+<div class="ml-note">
+K అంటే ఎంతమంది దగ్గరి పొరుగువారిని పరిశీలించాలో
+చెప్పే సంఖ్య. K = 5 అంటే ఐదుగురిని పరిశీలించడం.
+</div>
+</div>
+</section>
 
-```
-from sklearn.cluster import KMeansX = [    [100, 10],    [120, 12],    [150, 15],    [1000, 50],    [1200, 60],    [1500, 70],    [5000, 100],    [5500, 120]]model = KMeans(    n_clusters=3,    random_state=42,    n_init=10)model.fit(X)print(model.labels_)
-```
+<!-- BAYES -->
+<section class="ml-algo" id="ml-bayes">
+<div class="ml-algo-head"><h3>14. Naive Bayes</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Supervised | Classification</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+Probability ఆధారంగా ఒక సమాచారం ఏ వర్గానికి
+చెందుతుందో అంచనా వేస్తుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – Email Spam:</strong>
+<br>
+ఒక Emailలో Free, Prize, Winner, Offer వంటి
+పదాలు ఉన్నాయి.
+ఇలాంటి పదాలు గతంలో Spam Emailలలో ఎక్కువగా
+కనిపించాయా లేదా అనే విషయం ఆధారంగా కొత్త
+Email Spam అయ్యే అవకాశాన్ని లెక్కిస్తుంది.
+</div>
+<h4>Python Code</h4>
+<pre><code>from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
 
-## 4.2 Hierarchical Clustering
+messages = [
+    "win free prize",
+    "free offer now",
+    "meeting tomorrow",
+    "project status update"
+]
 
-**అర్థం:** చిన్న చిన్న సమూహాలను కలుపుతూ లేదా పెద్ద సమూహాలను విడదీస్తూ ఒక చెట్టు ఆకారంలో సమూహ నిర్మాణాన్ని సృష్టించడం.
+labels = [1, 1, 0, 0]
 
-ఉదాహరణకు:
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(messages)
 
-- మొదట ఒకే విధమైన కస్టమర్లను కలపడం.
-- తరువాత దగ్గరగా ఉన్న కస్టమర్ సమూహాలను కలపడం.
-- చివరికి పెద్ద కస్టమర్ విభాగాలను నిర్మించడం.
+model = MultinomialNB()
+model.fit(X, labels)
 
-**Python ఉదాహరణ:**
+new_message = vectorizer.transform(
+    ["free prize offer"]
+)
 
-```
-from sklearn.cluster import AgglomerativeClustering
+print(model.predict(new_message))</code></pre>
+<p><strong>ఉపయోగాలు:</strong> Email Spam,
+News Classification, Sentiment Analysis.</p>
+</div>
+</section>
+
+<!-- BOOST -->
+<section class="ml-algo" id="ml-boost">
+<div class="ml-algo-head"><h3>15. Boosting Algorithms</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Supervised | Ensemble Learning</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+ఒక మోడల్ చేసిన తప్పులను తరువాత వచ్చే మోడల్
+తగ్గించేలా వరుసగా అనేక మోడళ్లను తయారు చేస్తుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – పరీక్షలో తప్పులు సరిచేసుకోవడం:</strong>
+<br>
+మొదటి పరీక్షలో 10 తప్పులు వచ్చాయి.
+రెండవసారి ఆ తప్పులపై ప్రత్యేకంగా దృష్టి పెట్టాం.
+తరువాత 5 తప్పులు మాత్రమే వచ్చాయి.
+మూడవసారి మిగిలిన తప్పులను సరిచేశాం.
+Boosting కూడా ఇలాగే మోడల్‌ను మెరుగుపరుస్తుంది.
+</div>
+<h4>ముఖ్యమైన రకాలు</h4>
+<table>
+<tr><th>Algorithm</th><th>ప్రత్యేకత</th></tr>
+<tr><td>AdaBoost</td><td>తప్పుగా అంచనా వేసిన రికార్డులకు ఎక్కువ ప్రాధాన్యం ఇస్తుంది.</td></tr>
+<tr><td>Gradient Boosting</td><td>మునుపటి మోడల్ చేసిన తప్పులను తగ్గిస్తుంది.</td></tr>
+<tr><td>XGBoost</td><td>వేగంగా, సమర్థంగా పనిచేసే Boosting విధానం.</td></tr>
+<tr><td>LightGBM</td><td>పెద్ద డేటాపై సమర్థంగా పనిచేయడానికి రూపొందించబడింది.</td></tr>
+<tr><td>CatBoost</td><td>వర్గాల రూపంలో ఉన్న Features ను నిర్వహించడంలో ప్రత్యేకత కలిగి ఉంటుంది.</td></tr>
+</table>
+<h4>Python Code – XGBoost</h4>
+<pre><code># pip install xgboost
+
+from xgboost import XGBClassifier
+
+model = XGBClassifier(
+    n_estimators=100,
+    max_depth=3,
+    learning_rate=0.1
+)
+
+model.fit(X, y)
+
+print(model.predict([[3500, 750]]))</code></pre>
+<p><strong>ఉపయోగాలు:</strong> Banking Fraud,
+Credit Risk, Customer Churn, Sales Prediction.</p>
+</div>
+</section>
+
+<!-- UNSUPERVISED -->
+<section class="ml-card" id="ml-unsupervised">
+<h2>16. Unsupervised Learning అంటే ఏమిటి?</h2>
+<p>
+ఇక్కడ కంప్యూటర్‌కు ఏది సరైన సమాధానమో ముందుగానే
+చెప్పము. చాలా సమాచారాన్ని ఇస్తాం. అందులో ఏవి
+ఒకదానితో ఒకటి పోలి ఉన్నాయో కంప్యూటర్ స్వయంగా
+గుర్తిస్తుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – సూపర్ మార్కెట్:</strong>
+<br>
+ఒక షాపులో వేలమంది కస్టమర్లు వస్తున్నారు.
+వారి కొనుగోళ్ల వివరాలు మాత్రమే ఉన్నాయి.
+ఎవరిని ఏ గ్రూపులో పెట్టాలో ముందుగా చెప్పలేదు.
+కంప్యూటర్ వారి కొనుగోలు అలవాట్లను బట్టి
+సమూహాలుగా విభజిస్తుంది.
+</div>
+</section>
+
+<!-- KMEANS -->
+<section class="ml-algo" id="ml-kmeans">
+<div class="ml-algo-head"><h3>17. K-Means Clustering</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Unsupervised | Clustering</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+సమానమైన లక్షణాలు ఉన్న డేటాను ఒకే గ్రూపులో
+చేరుస్తుంది. ఎన్ని గ్రూపులు కావాలో మనం ముందుగానే
+చెప్పాలి.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – టెలికాం కస్టమర్లు:</strong>
+<br>
+100,000 మంది కస్టమర్లను తీసుకుందాం.
+<br>
+Group 1: ఎక్కువగా రీఛార్జ్ చేసేవారు.
+<br>
+Group 2: మధ్యస్థంగా రీఛార్జ్ చేసేవారు.
+<br>
+Group 3: తక్కువగా రీఛార్జ్ చేసేవారు.
+<br>
+ఇలా మూడు సమూహాలుగా విభజించవచ్చు.
+</div>
+<h4>ఎలా పనిచేస్తుంది?</h4>
+<ol>
+<li>ఎన్ని సమూహాలు కావాలో నిర్ణయిస్తాం.</li>
+<li>ప్రారంభ కేంద్రాలను ఎంచుకుంటుంది.</li>
+<li>ప్రతి డేటా ఏ కేంద్రానికి దగ్గరగా ఉందో చూస్తుంది.</li>
+<li>సమూహాల కేంద్రాలను మళ్లీ లెక్కిస్తుంది.</li>
+<li>స్థిరపడే వరకు ఇదే పని చేస్తుంది.</li>
+</ol>
+<h4>Python Code</h4>
+<pre><code>from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+
+X = [
+    [100, 10],
+    [120, 12],
+    [150, 15],
+    [1000, 50],
+    [1200, 60],
+    [1500, 70],
+    [5000, 100],
+    [5500, 120]
+]
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+model = KMeans(
+    n_clusters=3,
+    random_state=42,
+    n_init=10
+)
+
+model.fit(X_scaled)
+
+print(model.labels_)</code></pre>
+<p><strong>ఉపయోగాలు:</strong> Customer Segmentation,
+షాపింగ్ అలవాట్లు, వ్యాపార మార్కెట్ విభజన.</p>
+</div>
+</section>
+
+<!-- HIERARCHICAL -->
+<section class="ml-algo" id="ml-hierarchical">
+<div class="ml-algo-head"><h3>18. Hierarchical Clustering</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Unsupervised | Clustering</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+చిన్న సమూహాలను కలుపుతూ పెద్ద సమూహాలుగా
+తయారు చేస్తుంది. లేదా పెద్ద సమూహాలను చిన్న
+సమూహాలుగా విడగొడుతుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – ఒక స్కూల్:</strong>
+<br>
+మొదట ఒకే తరగతి విద్యార్థులను సమూహంగా తీసుకుంటాం.
+తరువాత దగ్గరి తరగతులను కలుపుతాం.
+చివరికి మొత్తం స్కూల్ విద్యార్థులను పెద్ద విభాగాలుగా
+చూడవచ్చు.
+</div>
+<h4>Python Code</h4>
+<pre><code>from sklearn.cluster import AgglomerativeClustering
+from sklearn.preprocessing import StandardScaler
+
+X_scaled = StandardScaler().fit_transform(X)
 
 model = AgglomerativeClustering(
     n_clusters=3
 )
 
-labels = model.fit_predict(X)
+labels = model.fit_predict(X_scaled)
 
-print(labels)
-```
+print(labels)</code></pre>
+<p><strong>ఉపయోగాలు:</strong> Customer Groups,
+జీవశాస్త్ర పరిశోధన, మార్కెట్ విభజన.</p>
+</div>
+</section>
 
-## 4.3 DBSCAN
+<!-- DBSCAN -->
+<section class="ml-algo" id="ml-dbscan">
+<div class="ml-algo-head"><h3>19. DBSCAN</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Unsupervised | Density Clustering</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+ఒక ప్రాంతంలో దగ్గరగా చాలా డేటా పాయింట్లు ఉంటే
+వాటిని ఒక సమూహంగా గుర్తిస్తుంది.
+చుట్టుపక్కల డేటా లేని పాయింట్లను విడిగా గుర్తించగలదు.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – నగరంలో కస్టమర్ల స్థానాలు:</strong>
+<br>
+ఒక ప్రాంతంలో ఎక్కువ మంది కస్టమర్లు ఉన్నారు.
+మరో ప్రాంతంలో కొద్దిమంది మాత్రమే ఉన్నారు.
+DBSCAN జనసాంద్రత ఆధారంగా సమూహాలను గుర్తించగలదు.
+</div>
+<h4>Python Code</h4>
+<pre><code>from sklearn.cluster import DBSCAN
+from sklearn.preprocessing import StandardScaler
 
-**అర్థం:** డేటాలోని సాంద్రతను (Density) ఆధారంగా సమూహాలను గుర్తించడం. సాధారణ సమూహాలకు చెందని డేటాను Noise లేదా Outlier గా గుర్తించగలదు.
-
-ఉదాహరణకు ఒక టెలికాం నెట్‌వర్క్‌లో సాధారణ వినియోగానికి భిన్నంగా ఉన్న అసాధారణ ట్రాఫిక్ ప్రాంతాలను గుర్తించడం.
-
-**Python ఉదాహరణ:**
-
-```
-from sklearn.cluster import DBSCAN
+X_scaled = StandardScaler().fit_transform(X)
 
 model = DBSCAN(
     eps=0.5,
     min_samples=5
 )
 
-labels = model.fit_predict(X)
+labels = model.fit_predict(X_scaled)
 
-print(labels)
-```
+print(labels)</code></pre>
+<p><strong>ఉపయోగాలు:</strong> Location Analysis,
+అసాధారణ సమూహాల గుర్తింపు, భౌగోళిక డేటా విశ్లేషణ.</p>
+</div>
+</section>
 
-## 4.4 Principal Component Analysis (PCA)
+<!-- PCA -->
+<section class="ml-algo" id="ml-pca">
+<div class="ml-algo-head"><h3>20. Principal Component Analysis (PCA)</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Unsupervised | Dimensionality Reduction</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+చాలా ఎక్కువ వివరాలు ఉన్నప్పుడు వాటిలో ముఖ్యమైన
+సమాచారాన్ని సాధ్యమైనంతవరకు కాపాడుతూ తక్కువ
+సంఖ్యలో కొత్త Features గా మారుస్తుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ:</strong>
+<br>
+ఒక కస్టమర్ గురించి 100 రకాల వివరాలు ఉన్నాయి.
+అన్ని వివరాలను పరిశీలించడం కష్టంగా ఉండవచ్చు.
+PCA వాటిలో ఎక్కువ సమాచారాన్ని కలిగి ఉన్న
+కొన్ని ముఖ్యమైన దిశలను గుర్తిస్తుంది.
+</div>
+<h4>Python Code</h4>
+<pre><code>from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
 
-**అర్థం:** ఎక్కువ సంఖ్యలో ఉన్న Features ను ముఖ్యమైన సమాచారాన్ని సాధ్యమైనంతవరకు కాపాడుతూ తక్కువ సంఖ్యలోకి మార్చడం.
-
-ఉదాహరణకు ఒక టెలికాం కంపెనీ వద్ద 100 Features ఉన్నాయని అనుకుందాం.
-
-- Data Usage
-- Call Duration
-- SMS Count
-- Recharge Amount
-- Location
-- Network Usage
-- Customer Age
-
-వీటిని విశ్లేషించి తక్కువ సంఖ్యలో ముఖ్యమైన Components గా మార్చవచ్చు.
-
-**Python ఉదాహరణ:**
-
-```
-from sklearn.decomposition import PCA
+X_scaled = StandardScaler().fit_transform(X)
 
 model = PCA(n_components=2)
 
-reduced_data = model.fit_transform(X)
+reduced = model.fit_transform(X_scaled)
 
-print(reduced_data)
-```
+print(reduced)</code></pre>
+<p><strong>ఉపయోగాలు:</strong> పెద్ద డేటా విశ్లేషణ,
+చిత్రాల ప్రాసెసింగ్, డేటా విజువలైజేషన్.</p>
+</div>
+</section>
 
-**ఎక్కడ ఉపయోగిస్తారు?**
+<!-- ANOMALY -->
+<section class="ml-algo" id="ml-anomaly">
+<div class="ml-algo-head"><h3>21. Anomaly Detection</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Unsupervised / Semi-supervised</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+మామూలుగా జరిగే పనులకు భిన్నంగా ఉన్న సంఘటనలను
+గుర్తిస్తుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – బ్యాంక్ లావాదేవీలు:</strong>
+<br>
+ఒక కస్టమర్ సాధారణంగా రోజుకు AED 100 ఖర్చు చేస్తాడు.
+కానీ ఒక్కసారిగా AED 10,000 లావాదేవీ జరిగింది.
+ఇది తప్పనిసరిగా మోసం అని కాదు. కానీ పరిశీలించాల్సిన
+అసాధారణ సంఘటన కావచ్చు.
+</div>
+<h4>ముఖ్యమైన Algorithms</h4>
+<ul>
+<li>Isolation Forest</li>
+<li>Local Outlier Factor (LOF)</li>
+<li>One-Class SVM</li>
+</ul>
+<h4>Python Code</h4>
+<pre><code>from sklearn.ensemble import IsolationForest
 
-- పెద్ద డేటా విశ్లేషణ.
-- ఇమేజ్ ప్రాసెసింగ్.
-- డేటా విజువలైజేషన్.
-- Machine Learning వేగం పెంచడం.
-
-## 4.5 Anomaly Detection
-
-**అర్థం:** సాధారణ డేటాతో పోలిస్తే అసాధారణంగా ఉన్న డేటాను గుర్తించడం.
-
-ఉదాహరణకు ఒక కస్టమర్ సాధారణంగా రోజుకు AED 20 ఖర్చు చేస్తాడు. కానీ ఒక్కసారిగా AED 5,000 ఖర్చు చేశాడు.
-
-ఇది అసాధారణ లావాదేవీ కావచ్చు.
-
-ప్రధాన అల్గారిథమ్‌లు:
-
-- Isolation Forest
-- Local Outlier Factor (LOF)
-- One-Class SVM
-
-**Python ఉదాహరణ:**
-
-```
-from sklearn.ensemble import IsolationForest
+X = [
+    [100], [110], [95], [105],
+    [120], [98], [1000]
+]
 
 model = IsolationForest(
     contamination=0.1,
@@ -456,286 +1314,787 @@ model = IsolationForest(
 model.fit(X)
 
 print(model.predict(X))
-```
 
----
-
-# 5. Reinforcement Learning Algorithms
-
-**అర్థం:** ఒక కంప్యూటర్ ఏదైనా పని చేయడానికి ప్రయత్నిస్తుంది. సరైన పని చేస్తే Reward, తప్పు చేస్తే Penalty ఇస్తారు. ఈ విధంగా ఎక్కువ Reward వచ్చే విధానాన్ని నేర్చుకుంటుంది.
-
-ఉదాహరణకు ఒక రోబోట్ గదిలో నడవడం నేర్చుకోవాలి.
-
-- ముందుకు వెళ్లి లక్ష్యాన్ని చేరితే +10 Reward.
-- గోడను ఢీకొంటే -5 Penalty.
-- లక్ష్యాన్ని చేరుకోకపోతే Reward రాదు.
-
-## ముఖ్యమైన అల్గారిథమ్‌లు
-
-| Algorithm            | వివరణ                                      | ఉదాహరణ                 |
-| -------------------- | ------------------------------------------ | ---------------------- |
-| Q-Learning           | ప్రతి చర్యకు విలువ కేటాయించడం              | గేమ్ ఆడటం              |
-| SARSA                | తీసుకున్న చర్యల ఆధారంగా నేర్చుకోవడం        | రోబోట్ నావిగేషన్       |
-| Deep Q-Network (DQN) | Neural Network తో Q-Learning               | ఆటోమేటిక్ గేమ్ ప్లేయర్ |
-| Policy Gradient      | ఏ చర్య తీసుకోవాలో నేరుగా నేర్చుకోవడం       | రోబోట్ నియంత్రణ        |
-| Actor-Critic         | Actor, Critic రెండింటి సహాయంతో నేర్చుకోవడం | స్వయంచాలక నియంత్రణ     |
-| PPO                  | స్థిరంగా Policy మెరుగుపరచడం                | AI Agents              |
-
-**చిన్న Q-Learning ఉదాహరణ:**
-
-```
-import numpy as npq_table = np.zeros((5, 2))learning_rate = 0.1discount = 0.9state = 0action = 1reward = 10next_state = 1q_table[state, action] += learning_rate * (    reward + discount * np.max(q_table[next_state])    - q_table[state, action])print(q_table)
-```
-
----
-
-# 6. Deep Learning Algorithms
-
-Deep Learning అనేది Machine Learning లోని ఒక ముఖ్యమైన విభాగం. ఇది మానవ మెదడులోని న్యూరాన్ల పనితీరును ప్రేరణగా తీసుకొని Neural Networks ద్వారా సమాచారాన్ని నేర్చుకుంటుంది.
-
-## 6.1 Artificial Neural Network (ANN)
-
-**అర్థం:** Input Layer, Hidden Layers, Output Layer కలిగిన నెట్‌వర్క్ ద్వారా సమాచారాన్ని నేర్చుకోవడం.
-
-ఉదాహరణ: ఒక వ్యక్తి జీతం, వయస్సు, ఉద్యోగ అనుభవం ఆధారంగా రుణం తిరిగి చెల్లించే సామర్థ్యాన్ని అంచనా వేయడం.
-
-## 6.2 Convolutional Neural Network (CNN)
-
-**అర్థం:** చిత్రాలలోని ఆకారాలు, అంచులు, రంగులు, వస్తువుల లక్షణాలను గుర్తించడానికి ఉపయోగించే Neural Network.
-
-ఉదాహరణలు:
-
-- ముఖ గుర్తింపు.
-- వస్తువుల గుర్తింపు.
-- వైద్య చిత్రాల విశ్లేషణ.
-- వాహన నంబర్ ప్లేట్ గుర్తింపు.
-
-## 6.3 Recurrent Neural Network (RNN)
-
-**అర్థం:** గత సమాచారాన్ని పరిగణనలోకి తీసుకొని తదుపరి సమాచారాన్ని అంచనా వేయడం.
-
-ఉదాహరణకు:
-
-"నేను ఈరోజు ఆఫీసుకు..."
-
-తరువాత వచ్చే పదం ఏమై ఉండవచ్చో గత పదాలను బట్టి అంచనా వేయడం.
-
-## 6.4 LSTM
-
-**Long Short-Term Memory**
-
-RNN లో ఉండే దీర్ఘకాల సమాచారాన్ని గుర్తుంచుకోవడంలో సమస్యలను తగ్గించడానికి రూపొందించిన నెట్‌వర్క్.
-
-ఉదాహరణలు:
-
-- స్టాక్ ధరల గత కదలికల విశ్లేషణ.
-- వాతావరణ అంచనా.
-- దీర్ఘమైన వాక్యాల విశ్లేషణ.
-- సమయ ఆధారిత డేటా.
-
-## 6.5 GRU
-
-**Gated Recurrent Unit**
-
-LSTM లాంటి విధానమే. కానీ సరళమైన Gate నిర్మాణాన్ని ఉపయోగిస్తుంది.
-
-ఉదాహరణలు:
-
-- స్పీచ్ గుర్తింపు.
-- టెక్స్ట్ విశ్లేషణ.
-- సమయ ఆధారిత అంచనాలు.
-
-## 6.6 Autoencoder
-
-**అర్థం:** డేటాను చిన్న రూపంలోకి మార్చి తిరిగి అసలు రూపానికి దగ్గరగా పునర్నిర్మించే Neural Network.
-
-ఉదాహరణకు పెద్ద ఇమేజ్‌ను చిన్న పరిమాణంలో సమాచారంగా మార్చి తిరిగి పునర్నిర్మించడం.
-
-ఉపయోగాలు:
-
-- డేటా కంప్రెషన్.
-- Anomaly Detection.
-- Noise Removal.
-
-## 6.7 GAN – Generative Adversarial Network
-
-**అర్థం:** రెండు Neural Networks ఒకదానితో ఒకటి పోటీపడుతూ కొత్త డేటాను రూపొందించడం నేర్చుకుంటాయి.
-
-- Generator: కొత్త చిత్రాలను తయారు చేస్తుంది.
-- Discriminator: అవి నిజమైనవా, తయారు చేసినవా గుర్తిస్తుంది.
-
-ఉదాహరణలు:
-
-- కొత్త ముఖ చిత్రాల సృష్టి.
-- చిత్రాల నాణ్యత మెరుగుపరచడం.
-- Synthetic Data సృష్టించడం.
-
-## 6.8 Transformer
-
-**అర్థం:** Self-Attention అనే పద్ధతి ద్వారా సమాచారంలోని ముఖ్యమైన భాగాల మధ్య సంబంధాలను గుర్తించడం.
-
-ఇది ఆధునిక Generative AI వ్యవస్థలకు అత్యంత ముఖ్యమైన నిర్మాణాలలో ఒకటి.
-
-ఉదాహరణలు:
-
-- ChatGPT.
-- భాషా అనువాదం.
-- కోడ్ తయారీ.
-- టెక్స్ట్ సారాంశం.
-
----
-
-# 7. Time Series Machine Learning Algorithms
-
-కాలక్రమంలో సేకరించిన డేటాను విశ్లేషించి భవిష్యత్తును అంచనా వేయడానికి వీటిని ఉపయోగిస్తారు.
-
-ఉదాహరణకు:
-
-- ప్రతిరోజు టెలికాం రీఛార్జ్ ఆదాయం.
-- గంటవారీ నెట్‌వర్క్ ట్రాఫిక్.
-- రోజువారీ స్టాక్ ధరలు.
-- నెలవారీ అమ్మకాలు.
-
-| Algorithm | ఉపయోగం                        |
-| --------- | ----------------------------- |
-| AR        | గత విలువల ఆధారంగా అంచనా       |
-| MA        | గత అంచనా తప్పుల ఆధారంగా అంచనా |
-| ARMA      | AR + MA కలయిక                 |
-| ARIMA     | Trend కలిగిన Time Series      |
-| SARIMA    | Seasonal డేటా అంచనా           |
-| Prophet   | Trend, Seasonality అంచనా      |
-| LSTM      | దీర్ఘకాల క్రమ సమాచార విశ్లేషణ |
-
-# 8. అన్ని ముఖ్యమైన అల్గారిథమ్‌ల పోలిక
-
-| Algorithm             | విభాగం        | ప్రధాన ఉపయోగం                |
-| --------------------- | ------------- | ---------------------------- |
-| Linear Regression     | Supervised    | సంఖ్యాత్మక అంచనా             |
-| Multiple Regression   | Supervised    | అనేక Inputs తో అంచనా         |
-| Polynomial Regression | Supervised    | వక్ర సంబంధాల అంచనా           |
-| Logistic Regression   | Supervised    | వర్గీకరణ                     |
-| Decision Tree         | Supervised    | నిర్ణయాలు                    |
-| Random Forest         | Supervised    | అనేక Trees ద్వారా అంచనా      |
-| SVM                   | Supervised    | వర్గాల విభజన                 |
-| KNN                   | Supervised    | దగ్గరి డేటా ఆధారంగా వర్గీకరణ |
-| Naive Bayes           | Supervised    | Probability ఆధారిత వర్గీకరణ  |
-| Gradient Boosting     | Supervised    | తప్పులను తగ్గిస్తూ అంచనా     |
-| K-Means               | Unsupervised  | సమూహాల నిర్మాణం              |
-| Hierarchical          | Unsupervised  | స్థాయి ఆధారిత సమూహాలు        |
-| DBSCAN                | Unsupervised  | Density ఆధారిత సమూహాలు       |
-| PCA                   | Unsupervised  | Features తగ్గింపు            |
-| Isolation Forest      | Unsupervised  | అసాధారణ డేటా గుర్తింపు       |
-| Q-Learning            | Reinforcement | Reward ఆధారంగా నేర్చుకోవడం   |
-| ANN                   | Deep Learning | క్లిష్టమైన సంబంధాల గుర్తింపు |
-| CNN                   | Deep Learning | చిత్రాల విశ్లేషణ             |
-| RNN                   | Deep Learning | క్రమ సమాచార విశ్లేషణ         |
-| LSTM                  | Deep Learning | దీర్ఘకాల క్రమ సమాచారం        |
-| GRU                   | Deep Learning | క్రమ సమాచార విశ్లేషణ         |
-| Autoencoder           | Deep Learning | డేటా పునర్నిర్మాణం           |
-| GAN                   | Deep Learning | కొత్త డేటా సృష్టి            |
-| Transformer           | Deep Learning | భాష, సందర్భ విశ్లేషణ         |
-
----
-
-# 9. విద్యార్థులు తప్పనిసరిగా అర్థం చేసుకోవాల్సిన అంశాలు
-
-అల్గారిథమ్‌ల పేర్లు తెలుసుకోవడం మాత్రమే Machine Learning నేర్చుకున్నట్లు కాదు. వాటిని ఉపయోగించే ముందు కింది అంశాలు కూడా నేర్చుకోవాలి.
-
-| అంశం                  | వివరణ                                  |
-| --------------------- | -------------------------------------- |
-| Dataset               | సమాచార సమాహారం                         |
-| Features              | అంచనాకు ఉపయోగించే Inputs               |
-| Labels                | మనకు తెలిసిన సరైన Outputs              |
-| Training              | మోడల్‌కు శిక్షణ ఇవ్వడం                 |
-| Testing               | మోడల్ పనితీరును పరీక్షించడం            |
-| Validation            | మోడల్‌ను మెరుగుపరచడం                   |
-| Overfitting           | Training Data ను అతిగా నేర్చుకోవడం     |
-| Underfitting          | సరైన నమూనాను నేర్చుకోలేకపోవడం          |
-| Feature Engineering   | ఉపయోగకరమైన Features తయారు చేయడం        |
-| Feature Scaling       | Features విలువలను ఒకే స్థాయికి మార్చడం |
-| Hyperparameter Tuning | మోడల్ సెట్టింగ్‌లను మెరుగుపరచడం        |
-| Cross Validation      | వివిధ డేటా విభజనలతో మోడల్ పరీక్షించడం  |
-| Model Evaluation      | మోడల్ పనితీరును కొలవడం                 |
-
-**ముఖ్యమైన Evaluation Metrics:**
-
-- Regression: MAE, MSE, RMSE, R².
-- Classification: Accuracy, Precision, Recall, F1-Score, ROC-AUC.
-- Clustering: Silhouette Score, Davies-Bouldin Index.
-
----
-
-# 10. అభ్యాసం కోసం ఒక వాస్తవ జీవిత ప్రాజెక్ట్ – Telecom Customer Churn Prediction
-
-ఒక టెలికాం కంపెనీలో 10 లక్షల మంది కస్టమర్లు ఉన్నారని అనుకుందాం.
-
-వారిలో ఎవరెవరు తమ SIM లేదా కనెక్షన్‌ను రద్దు చేసి మరొక నెట్‌వర్క్‌కు మారే అవకాశం ఉందో ముందుగానే గుర్తించాలి.
-
-**Dataset Features:**
-
-| Feature          | ఉదాహరణ      |
-| ---------------- | ----------- |
-| Customer ID      | C1001       |
-| Monthly Recharge | AED 100     |
-| Call Duration    | 250 Minutes |
-| Data Usage       | 15 GB       |
-| Complaints       | 3           |
-| Network Issues   | 5           |
-| Customer Tenure  | 12 Months   |
-| Churn            | Yes / No    |
-
-ఈ ఒకే సమస్యను వివిధ అల్గారిథమ్‌లతో పరిష్కరించవచ్చు.
-
-| Algorithm           | ఎలా ఉపయోగపడుతుంది?                         |
-| ------------------- | ------------------------------------------ |
-| Logistic Regression | కస్టమర్ వెళ్లే అవకాశం అంచనా                |
-| Decision Tree       | ఎందుకు వెళ్తున్నారో నియమాల ద్వారా విశ్లేషణ |
-| Random Forest       | అనేక అంశాలను కలిపి అంచనా                   |
-| XGBoost             | అధిక పనితీరు గల Churn Prediction           |
-| K-Means             | కస్టమర్లను వివిధ గ్రూపులుగా విభజించడం      |
-| Neural Network      | క్లిష్టమైన కస్టమర్ ప్రవర్తనను నేర్చుకోవడం  |
-| Isolation Forest    | అసాధారణ కస్టమర్ వినియోగాన్ని గుర్తించడం    |
-
-**ఈ ప్రాజెక్ట్ ద్వారా విద్యార్థులకు Supervised Learning, Unsupervised Learning, Classification, Clustering, Feature Engineering, Model Evaluation అన్నీ ఒకే వ్యాపార సమస్యతో బోధించవచ్చు.**
-
----
-
-# 11. మీ బోధనా కార్యక్రమానికి సూచించిన Learning Order
-
-1. **దశ 1 – Machine Learning Fundamentals**
-
-   Python, NumPy, Pandas, Matplotlib, Dataset, Features, Labels.
-2. **దశ 2 – Regression Algorithms**
-
-   Linear, Multiple Linear, Polynomial, Decision Tree Regression, Random Forest Regression.
-3. **దశ 3 – Classification Algorithms**
-
-   Logistic Regression, KNN, SVM, Decision Tree, Random Forest, Naive Bayes, XGBoost.
-4. **దశ 4 – Unsupervised Learning**
-
-   K-Means, Hierarchical Clustering, DBSCAN, PCA, Anomaly Detection.
-5. **దశ 5 – Model Evaluation**
-
-   Train/Test Split, Cross Validation, Overfitting, Underfitting, Metrics.
-6. **దశ 6 – Deep Learning**
-
-   ANN, CNN, RNN, LSTM, GRU, Autoencoder, GAN, Transformer.
-7. **దశ 7 – Advanced AI**
-
-   Reinforcement Learning, NLP, Generative AI, LLMs, RAG, AI Agents.
-8. **దశ 8 – Real-Time Projects**
-
-   Telecom Churn Prediction, House Price Prediction, Fraud Detection, Sales Forecasting, Customer Segmentation.
-
-**నా బోధనా సూచన:** ప్రతి అల్గారిథమ్‌ను బోధించేటప్పుడు ఈ ఐదు ప్రశ్నలకు సమాధానం చెప్పాలి:
-
-1. ఈ అల్గారిథమ్ ఎందుకు వచ్చింది?
-2. ఇది ఏ సమస్యను పరిష్కరిస్తుంది?
-3. ఇది లోపల ఎలా పనిచేస్తుంది?
-4. నిజ జీవితంలో ఎక్కడ ఉపయోగిస్తారు?
-5. Python కోడ్ ద్వారా ఫలితాన్ని ఎలా పొందాలి?
-
-ఈ విధానంలో బోధిస్తే విద్యార్థులు అల్గారిథమ్‌ల పేర్లను కేవలం కంఠస్థం చేయకుండా, వాటి వెనుక ఉన్న ఆలోచనా విధానాన్ని కూడా అర్థం చేసుకోగలరు.</main></div>
+# 1  = సాధారణ డేటా
+# -1 = అసాధారణ డేటా</code></pre>
+</div>
+</section>
+
+<!-- REINFORCEMENT -->
+<section class="ml-card" id="ml-reinforcement">
+<h2>22. Reinforcement Learning</h2>
+<p>
+ఒక కంప్యూటర్ లేదా రోబోట్ ఏదైనా పని చేయడానికి
+ప్రయత్నిస్తుంది. సరైన నిర్ణయం తీసుకుంటే బహుమతి
+ఇస్తాం. తప్పు చేస్తే పాయింట్లు తగ్గిస్తాం.
+ఇలా ప్రయత్నిస్తూ ఉత్తమమైన మార్గాన్ని నేర్చుకుంటుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – గేమ్ ఆడే రోబోట్:</strong>
+<br>
+లక్ష్యానికి చేరుకుంటే +10 పాయింట్లు.
+<br>
+గోడను తాకితే -5 పాయింట్లు.
+<br>
+తప్పు దారిలో వెళ్తే -2 పాయింట్లు.
+<br>
+చివరికి ఎక్కువ పాయింట్లు వచ్చే మార్గాన్ని
+నేర్చుకుంటుంది.
+</div>
+<h3>ఈ విధానంలోని ముఖ్యమైన పదాలు</h3>
+<table>
+<tr><th>పదం</th><th>అర్థం</th></tr>
+<tr><td>Agent</td><td>నిర్ణయం తీసుకునే కంప్యూటర్ లేదా రోబోట్.</td></tr>
+<tr><td>Environment</td><td>Agent పనిచేసే పరిసరాలు.</td></tr>
+<tr><td>State</td><td>ప్రస్తుత పరిస్థితి.</td></tr>
+<tr><td>Action</td><td>Agent తీసుకునే చర్య.</td></tr>
+<tr><td>Reward</td><td>చర్యకు లభించే పాయింట్లు.</td></tr>
+<tr><td>Policy</td><td>ఏ పరిస్థితిలో ఏ పని చేయాలో చెప్పే విధానం.</td></tr>
+</table>
+</section>
+
+<!-- QLEARNING -->
+<section class="ml-algo" id="ml-qlearning">
+<div class="ml-algo-head"><h3>23. Q-Learning</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Reinforcement Learning</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+ఒక పరిస్థితిలో ఏ చర్య తీసుకుంటే ఎక్కువ ప్రయోజనం
+ఉంటుందో దానికి ఒక విలువ కేటాయిస్తుంది.
+ఆ విలువ ఆధారంగా మంచి నిర్ణయాలు తీసుకోవడం నేర్చుకుంటుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – గదిలో దారి కనుక్కోవడం:</strong>
+<br>
+ఒక రోబోట్ గదిలో ఉంది. బయటకు వెళ్లాలి.
+ముందుకు వెళ్లాలా, వెనక్కి వెళ్లాలా, కుడివైపు
+తిరగాలా అని ప్రయత్నిస్తుంది. బయటకు వెళ్లే మార్గానికి
+ఎక్కువ Reward ఇస్తే, ఆ మార్గాన్ని నేర్చుకుంటుంది.
+</div>
+<h4>Python Code – చిన్న Q Table</h4>
+<pre><code>import numpy as np
+
+q_table = np.zeros((5, 2))
+
+learning_rate = 0.1
+discount = 0.9
+
+state = 0
+action = 1
+reward = 10
+next_state = 1
+
+q_table[state, action] += learning_rate * (
+    reward +
+    discount * np.max(q_table[next_state])
+    - q_table[state, action]
+)
+
+print(q_table)</code></pre>
+<h4>ఇతర Reinforcement Algorithms</h4>
+<ul>
+<li>SARSA – తీసుకున్న చర్యల ఆధారంగా విలువలను మెరుగుపరుస్తుంది.</li>
+<li>DQN – Neural Network సహాయంతో Q Values నేర్చుకుంటుంది.</li>
+<li>Policy Gradient – నేరుగా మంచి చర్యల విధానాన్ని నేర్చుకుంటుంది.</li>
+<li>Actor-Critic – Actor చర్య తీసుకుంటుంది, Critic దాని విలువను అంచనా వేస్తుంది.</li>
+<li>PPO – Policy ని నియంత్రితంగా మెరుగుపరుస్తుంది.</li>
+</ul>
+</div>
+</section>
+
+<!-- DEEP -->
+<section class="ml-card" id="ml-deep">
+<h2>24. Deep Learning అంటే ఏమిటి?</h2>
+<p>
+సాధారణ Machine Learningలో కొన్ని వివరాలను మనమే
+ఎంచుకొని మోడల్‌కు ఇస్తాం.
+Deep Learningలో అనేక పొరలతో కూడిన Neural Networks
+డేటా నుంచి ముఖ్యమైన లక్షణాలను స్వయంగా నేర్చుకోగలవు.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – పిల్లి ఫోటో గుర్తించడం:</strong>
+<br>
+మొదటి పొర చిత్రం అంచులను గుర్తించవచ్చు.
+తరువాతి పొర ఆకారాలను గుర్తించవచ్చు.
+మరో పొర కళ్ళు, చెవులు, ముఖ లక్షణాలను గుర్తించవచ్చు.
+చివరికి ఇది పిల్లి అని నిర్ణయించవచ్చు.
+</div>
+</section>
+
+<!-- ANN -->
+<section class="ml-algo" id="ml-ann">
+<div class="ml-algo-head"><h3>25. Artificial Neural Network (ANN)</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Deep Learning</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+మన మెదడులో న్యూరాన్లు ఒకదానితో ఒకటి
+సంబంధం కలిగి పనిచేస్తాయి. అదే ఆలోచనను
+ఆధారంగా చేసుకొని కంప్యూటర్‌లో చిన్న చిన్న
+గణిత యూనిట్లతో నెట్‌వర్క్ నిర్మిస్తారు.
+</p>
+<h4>ముఖ్యమైన భాగాలు</h4>
+<ul>
+<li>Input Layer – మనం ఇచ్చే సమాచారం.</li>
+<li>Hidden Layer – సమాచారాన్ని పరిశీలించే పొరలు.</li>
+<li>Output Layer – చివరి ఫలితం.</li>
+<li>Weights – ప్రతి సమాచారానికి ఇచ్చే ప్రాధాన్యం.</li>
+<li>Activation Function – నెట్‌వర్క్‌లో నిర్ణయం ఎలా మారాలో నియంత్రిస్తుంది.</li>
+</ul>
+<h4>Python Code</h4>
+<pre><code>from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(
+        hidden_layer_sizes=(16, 8),
+        max_iter=1000,
+        random_state=42
+    )
+)
+
+model.fit(X, y)
+
+print(model.predict([[3500, 750]]))</code></pre>
+<p><strong>ఉపయోగాలు:</strong> నమూనాల గుర్తింపు,
+వ్యాపార అంచనాలు, వర్గీకరణ.</p>
+</div>
+</section>
+
+<!-- CNN -->
+<section class="ml-algo" id="ml-cnn">
+<div class="ml-algo-head"><h3>26. Convolutional Neural Network (CNN)</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Deep Learning | Image Processing</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+ఫోటోలు, వీడియోలు వంటి చిత్రాల్లో ఉన్న వస్తువులను
+గుర్తించడానికి ఉపయోగిస్తారు.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – ఫోన్‌లో Face Unlock:</strong>
+<br>
+ఫోన్ కెమెరా మీ ముఖాన్ని చూస్తుంది.
+చిత్రంలోని ముఖ్యమైన లక్షణాలను CNN వంటి
+నెట్‌వర్క్‌లు నేర్చుకొని ముఖాన్ని గుర్తించడంలో
+సహాయపడతాయి.
+</div>
+<h4>ముఖ్యమైన భాగాలు</h4>
+<ul>
+<li>Convolution – చిత్రంలోని ముఖ్యమైన లక్షణాలను గుర్తిస్తుంది.</li>
+<li>Activation – గుర్తించిన లక్షణాలకు అవసరమైన మార్పు చేస్తుంది.</li>
+<li>Pooling – సమాచార పరిమాణాన్ని తగ్గిస్తుంది.</li>
+<li>Fully Connected – చివరి నిర్ణయానికి సహాయపడుతుంది.</li>
+</ul>
+<h4>Python Code – Keras</h4>
+<pre><code>import tensorflow as tf
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(28, 28, 1)),
+
+    tf.keras.layers.Conv2D(
+        32, (3, 3), activation="relu"
+    ),
+
+    tf.keras.layers.MaxPooling2D((2, 2)),
+
+    tf.keras.layers.Flatten(),
+
+    tf.keras.layers.Dense(
+        64, activation="relu"
+    ),
+
+    tf.keras.layers.Dense(
+        10, activation="softmax"
+    )
+])
+
+model.compile(
+    optimizer="adam",
+    loss="sparse_categorical_crossentropy",
+    metrics=["accuracy"]
+)
+
+model.summary()</code></pre>
+<p><strong>ఉపయోగాలు:</strong> ఫోటో గుర్తింపు,
+వాహన నంబర్ ప్లేట్, వైద్య చిత్రాలు.</p>
+</div>
+</section>
+
+<!-- RNN -->
+<section class="ml-algo" id="ml-rnn">
+<div class="ml-algo-head"><h3>27. Recurrent Neural Network (RNN)</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Deep Learning | Sequential Data</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+ఒకదాని తరువాత ఒకటి వచ్చే సమాచారాన్ని
+క్రమంగా పరిశీలిస్తుంది. గతంలో వచ్చిన సమాచారాన్ని
+తదుపరి నిర్ణయం తీసుకోవడానికి ఉపయోగిస్తుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – వాక్యం పూర్తి చేయడం:</strong>
+<br>
+"నేను ప్రతిరోజూ ఉదయం..."
+<br>
+దీనికి తరువాత వచ్చే పదాన్ని అంచనా వేయడానికి
+ముందు వచ్చిన పదాలను పరిశీలిస్తుంది.
+</div>
+<p><strong>ఉపయోగాలు:</strong> టెక్స్ట్, మాటలు,
+సమయ ఆధారిత డేటా.</p>
+</div>
+</section>
+
+<!-- LSTM -->
+<section class="ml-algo" id="ml-lstm">
+<div class="ml-algo-head"><h3>28. LSTM మరియు GRU</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Deep Learning | Sequential Data</span>
+<h4>LSTM అంటే ఏమిటి?</h4>
+<p>
+సాధారణ RNN చాలా కాలం క్రితం వచ్చిన సమాచారాన్ని
+గుర్తుంచుకోవడంలో ఇబ్బంది పడవచ్చు.
+LSTM ప్రత్యేకమైన Gates ఉపయోగించి అవసరమైన
+సమాచారాన్ని ఎక్కువసేపు ఉంచడానికి ప్రయత్నిస్తుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – ఒక పెద్ద కథ:</strong>
+<br>
+ఒక కథ మొదట్లో ఒక వ్యక్తి పేరు పరిచయం చేశారు.
+చాలా పేజీల తరువాత అదే వ్యక్తి గురించి మాట్లాడినప్పుడు
+ఆ పేరు గుర్తుండాలి. LSTM ఇలాంటి దీర్ఘకాల సంబంధాలను
+నేర్చుకోవడానికి ఉపయోగపడుతుంది.
+</div>
+<h4>GRU అంటే ఏమిటి?</h4>
+<p>
+GRU కూడా గత సమాచారాన్ని ఉపయోగిస్తుంది.
+LSTM కంటే సరళమైన Gate నిర్మాణం కలిగి ఉంటుంది.
+ఏది మెరుగైనదో డేటా, సమస్య, శిక్షణ విధానంపై ఆధారపడి ఉంటుంది.
+</p>
+<h4>Python Code – LSTM</h4>
+<pre><code>import tensorflow as tf
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Input(
+        shape=(10, 5)
+    ),
+
+    tf.keras.layers.LSTM(32),
+
+    tf.keras.layers.Dense(1)
+])
+
+model.compile(
+    optimizer="adam",
+    loss="mse"
+)
+
+model.summary()</code></pre>
+<p><strong>ఉపయోగాలు:</strong> Time Series,
+Speech Recognition, Text Processing.</p>
+</div>
+</section>
+
+<!-- AUTOENCODER -->
+<section class="ml-algo" id="ml-autoencoder">
+<div class="ml-algo-head"><h3>29. Autoencoder</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Deep Learning | Data Representation</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+పెద్ద సమాచారాన్ని చిన్న రూపంలోకి మార్చి,
+తరువాత మళ్లీ దానికి దగ్గరగా ఉన్న అసలు రూపాన్ని
+తయారు చేయడం నేర్చుకుంటుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – ఫోటో:</strong>
+<br>
+ఒక పెద్ద ఫోటోలోని ముఖ్యమైన సమాచారాన్ని
+చిన్న రూపంలోకి మార్చుతుంది. తరువాత ఆ చిన్న
+రూపం నుంచి ఫోటోను మళ్లీ తయారు చేయడానికి
+ప్రయత్నిస్తుంది.
+</div>
+<h4>ముఖ్యమైన భాగాలు</h4>
+<ul>
+<li>Encoder – సమాచారాన్ని చిన్న రూపంలోకి మార్చుతుంది.</li>
+<li>Latent Space – చిన్నగా నిల్వ చేసిన ముఖ్యమైన సమాచారం.</li>
+<li>Decoder – ఆ సమాచారంతో మళ్లీ ఫలితాన్ని తయారు చేస్తుంది.</li>
+</ul>
+<p><strong>ఉపయోగాలు:</strong> డేటా కంప్రెషన్,
+Noise Removal, Anomaly Detection.</p>
+</div>
+</section>
+
+<!-- GAN -->
+<section class="ml-algo" id="ml-gan">
+<div class="ml-algo-head"><h3>30. GAN – Generative Adversarial Network</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Deep Learning | Generative Models</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+రెండు నెట్‌వర్క్‌లు ఒకదానితో ఒకటి పోటీపడుతూ
+కొత్త చిత్రాలు లేదా ఇతర డేటాను తయారు చేయడం
+నేర్చుకుంటాయి.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – నకిలీ చిత్రాన్ని తయారు చేయడం:</strong>
+<br>
+ఒక వ్యక్తి కొత్త ఫోటో తయారు చేస్తాడు.
+మరో వ్యక్తి అది నిజమైన ఫోటోనా కాదా అని
+గుర్తించడానికి ప్రయత్నిస్తాడు.
+ఇద్దరూ ప్రయత్నిస్తూ ఉంటే తయారు చేసే ఫోటోలు
+మరింత వాస్తవంగా కనిపించేలా నేర్చుకోవచ్చు.
+</div>
+<h4>రెండు భాగాలు</h4>
+<ul>
+<li>Generator – కొత్త డేటాను తయారు చేస్తుంది.</li>
+<li>Discriminator – ఆ డేటా నిజమైనదా, తయారు చేసినదా అని గుర్తించడానికి ప్రయత్నిస్తుంది.</li>
+</ul>
+<p><strong>ఉపయోగాలు:</strong> చిత్రాల తయారీ,
+Synthetic Data, Image Enhancement.</p>
+</div>
+</section>
+
+<!-- TRANSFORMER -->
+<section class="ml-algo" id="ml-transformer">
+<div class="ml-algo-head"><h3>31. Transformer Architecture</h3></div>
+<div class="ml-algo-body">
+<span class="ml-tag">Deep Learning | NLP | Generative AI</span>
+<h4>ఇది ఏమి చేస్తుంది?</h4>
+<p>
+ఒక వాక్యంలో ఉన్న పదాలన్నింటినీ పరిశీలించి,
+ఒక పదానికి మరొక పదంతో ఉన్న సంబంధాన్ని గుర్తిస్తుంది.
+దీనిలో Self-Attention అనే ముఖ్యమైన పద్ధతి ఉంటుంది.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ:</strong>
+<br>
+"రాము తన పుస్తకాన్ని స్కూల్‌కు తీసుకెళ్లాడు.
+అతను దానిని తరగతిలో పెట్టాడు."
+<br><br>
+ఇక్కడ "అతను" అంటే రాము, "దానిని" అంటే పుస్తకం
+అని వాక్యంలోని సంబంధాన్ని అర్థం చేసుకోవాలి.
+Transformer ఇలాంటి సంబంధాలను నేర్చుకోగలదు.
+</div>
+<h4>ముఖ్యమైన పదాలు</h4>
+<ul>
+<li>Tokenization – వాక్యాన్ని చిన్న చిన్న భాగాలుగా విభజించడం.</li>
+<li>Embedding – పదాలను సంఖ్యల రూపంలో చూపించడం.</li>
+<li>Attention – ముఖ్యమైన పదాల సంబంధాన్ని గుర్తించడం.</li>
+<li>Self-Attention – అదే వాక్యంలోని పదాల మధ్య సంబంధాలను పరిశీలించడం.</li>
+<li>Positional Encoding – పదాల క్రమాన్ని తెలియజేయడం.</li>
+</ul>
+<h4>ఎక్కడ ఉపయోగిస్తారు?</h4>
+<ul>
+<li>ChatGPT వంటి భాషా మోడళ్లు.</li>
+<li>భాషల మధ్య అనువాదం.</li>
+<li>ప్రశ్నలకు సమాధానాలు.</li>
+<li>కోడ్ తయారీ.</li>
+<li>డాక్యుమెంట్ సారాంశం.</li>
+</ul>
+<div class="ml-note">
+గమనిక: Transformer ఒక Architecture.
+ChatGPT వంటి ఆధునిక భాషా వ్యవస్థలు దీనిని
+ఆధారంగా చేసుకొని భారీ డేటాపై శిక్షణ పొందుతాయి.
+</div>
+</div>
+</section>
+
+<!-- TIME SERIES -->
+<section class="ml-card" id="ml-timeseries">
+<h2>32. Time Series Algorithms</h2>
+<p>
+సమయానికి అనుగుణంగా సేకరించిన సమాచారాన్ని
+విశ్లేషించి భవిష్యత్తులో ఏం జరగవచ్చో అంచనా
+వేయడానికి ఉపయోగిస్తారు.
+</p>
+<div class="ml-example">
+<strong>ఉదాహరణ – టెలికాం నెట్‌వర్క్:</strong>
+<br>
+ప్రతి గంటకు ఎంతమంది కస్టమర్లు ఇంటర్నెట్
+ఉపయోగిస్తున్నారు అనే సమాచారం తీసుకుంటాం.
+గత కొన్ని వారాల వివరాలను పరిశీలించి రేపు
+ఏ సమయంలో నెట్‌వర్క్‌పై ఎక్కువ భారం పడుతుందో
+అంచనా వేయవచ్చు.
+</div>
+<table>
+<tr><th>Algorithm</th><th>సులభమైన వివరణ</th></tr>
+<tr><td>AR</td><td>గత విలువల ఆధారంగా తదుపరి విలువను అంచనా వేస్తుంది.</td></tr>
+<tr><td>MA</td><td>గత అంచనాల్లో వచ్చిన తప్పుల ఆధారంగా అంచనా వేస్తుంది.</td></tr>
+<tr><td>ARMA</td><td>AR మరియు MA కలయిక.</td></tr>
+<tr><td>ARIMA</td><td>Trend ఉన్న సమయ సమాచారాన్ని అంచనా వేస్తుంది.</td></tr>
+<tr><td>SARIMA</td><td>కాలానుగుణంగా మళ్లీ మళ్లీ వచ్చే మార్పులను కూడా పరిగణిస్తుంది.</td></tr>
+<tr><td>Prophet</td><td>Trend, Seasonality, Holidays వంటి అంశాలతో అంచనా వేయగలదు.</td></tr>
+<tr><td>LSTM</td><td>దీర్ఘకాల క్రమ సమాచారాన్ని నేర్చుకోగలదు.</td></tr>
+</table>
+</section>
+
+<!-- WORKFLOW -->
+<section class="ml-card" id="ml-workflow">
+<h2>33. Machine Learning Project ఎలా తయారు చేయాలి?</h2>
+<p>
+ఒక Machine Learning Project ప్రారంభం నుంచి
+చివరి వరకు ఎలా చేయాలో తెలుసుకుందాం.
+</p>
+<div class="ml-flow">
+<span>1. Problem</span>
+<span class="ml-arrow">→</span>
+<span>2. Data</span>
+<span class="ml-arrow">→</span>
+<span>3. Cleaning</span>
+</div>
+<div class="ml-flow">
+<span>4. Features</span>
+<span class="ml-arrow">→</span>
+<span>5. Training</span>
+<span class="ml-arrow">→</span>
+<span>6. Testing</span>
+</div>
+<div class="ml-flow">
+<span>7. Evaluation</span>
+<span class="ml-arrow">→</span>
+<span>8. Deployment</span>
+<span class="ml-arrow">→</span>
+<span>9. Monitoring</span>
+</div>
+<h3>ప్రతి దశలో ఏం చేస్తాం?</h3>
+<ol>
+<li><strong>Problem Identification:</strong> ఏ సమస్యను పరిష్కరించాలనుకుంటున్నామో నిర్ణయించాలి.</li>
+<li><strong>Data Collection:</strong> అవసరమైన సమాచారాన్ని సేకరించాలి.</li>
+<li><strong>Data Cleaning:</strong> తప్పులు, ఖాళీలు, డూప్లికేట్ రికార్డులను సరిచేయాలి.</li>
+<li><strong>Feature Engineering:</strong> ఉపయోగపడే వివరాలను తయారు చేయాలి.</li>
+<li><strong>Training:</strong> మోడల్‌కు డేటాతో శిక్షణ ఇవ్వాలి.</li>
+<li><strong>Testing:</strong> ముందుగా చూడని డేటాపై పరీక్షించాలి.</li>
+<li><strong>Evaluation:</strong> ఫలితాలు ఎంతవరకు సరైనవో కొలవాలి.</li>
+<li><strong>Deployment:</strong> నిజమైన అప్లికేషన్‌లో ఉపయోగించాలి.</li>
+<li><strong>Monitoring:</strong> కొత్త డేటాలో కూడా మోడల్ సరిగ్గా పనిచేస్తుందో చూడాలి.</li>
+</ol>
+</section>
+
+<!-- METRICS -->
+<section class="ml-card" id="ml-metrics">
+<h2>34. Model Evaluation – మోడల్ ఎంత బాగా పనిచేస్తోంది?</h2>
+<p>
+ఒక విద్యార్థి పరీక్ష రాసిన తరువాత ఎన్ని మార్కులు
+వచ్చాయో చూస్తాం. అలాగే Machine Learning మోడల్
+ఎంతవరకు సరిగ్గా పనిచేస్తుందో కొలవాలి.
+</p>
+<h3>Regression Metrics</h3>
+<table>
+<tr><th>Metric</th><th>అర్థం</th></tr>
+<tr><td>MAE</td><td>సగటున ఎంత తేడాతో అంచనా వేసిందో చెబుతుంది.</td></tr>
+<tr><td>MSE</td><td>తప్పుల చతురస్రాల సగటు.</td></tr>
+<tr><td>RMSE</td><td>తప్పుల పరిమాణాన్ని అసలు యూనిట్‌లో చూపిస్తుంది.</td></tr>
+<tr><td>R² Score</td><td>మోడల్ డేటాలోని మార్పులను ఎంతవరకు వివరించగలిగిందో సూచిస్తుంది.</td></tr>
+</table>
+<div class="ml-example">
+ఉదాహరణ:
+<br>
+నిజమైన ఇంటి ధర AED 500,000.
+<br>
+మోడల్ అంచనా AED 480,000.
+<br>
+తేడా AED 20,000.
+<br>
+ఇలాంటి తేడాలను అనేక ఇళ్లకు లెక్కించి MAE, RMSE
+వంటి Metrics తయారు చేస్తారు.
+</div>
+<h3>Classification Metrics</h3>
+<table>
+<tr><th>Metric</th><th>సులభమైన అర్థం</th></tr>
+<tr><td>Accuracy</td><td>మొత్తం అంచనాల్లో ఎన్ని సరైనవి?</td></tr>
+<tr><td>Precision</td><td>Positive అని చెప్పిన వాటిలో ఎన్ని నిజంగా Positive?</td></tr>
+<tr><td>Recall</td><td>నిజంగా Positive అయిన వాటిలో ఎన్ని గుర్తించగలిగింది?</td></tr>
+<tr><td>F1 Score</td><td>Precision, Recall రెండింటి మధ్య సమతుల్యత.</td></tr>
+<tr><td>ROC-AUC</td><td>వివిధ Thresholdల వద్ద వర్గాలను వేరు చేసే సామర్థ్యం.</td></tr>
+</table>
+<div class="ml-note">
+ముఖ్యంగా Fraud Detectionలో Accuracy ఒక్కటే చూసి
+మోడల్ బాగుందని నిర్ణయించకూడదు. Recall, Precision
+వంటి ఇతర Metrics కూడా చూడాలి.
+</div>
+</section>
+
+<!-- ERRORS -->
+<section class="ml-card" id="ml-errors">
+<h2>35. Overfitting మరియు Underfitting</h2>
+<h3>Overfitting అంటే ఏమిటి?</h3>
+<p>
+ఒక విద్యార్థి పాత ప్రశ్నాపత్రాల్లోని సమాధానాలన్నీ
+కంఠస్థం చేసుకున్నాడు. కానీ పరీక్షలో కొత్త ప్రశ్న
+వస్తే సమాధానం చెప్పలేకపోయాడు.
+</p>
+<p>
+ఇదే విధంగా ఒక మోడల్ Training Data ను
+అతిగా నేర్చుకొని కొత్త డేటాపై సరిగా పనిచేయకపోవడాన్ని
+Overfitting అంటారు.
+</p>
+<h3>Underfitting అంటే ఏమిటి?</h3>
+<p>
+ఒక విద్యార్థి పాఠాన్ని సరిగ్గా చదవలేదు.
+పరీక్షలో పాత ప్రశ్నలకూ, కొత్త ప్రశ్నలకూ
+సమాధానం చెప్పలేకపోయాడు.
+ఇదే Underfitting.
+</p>
+<h3>Overfitting తగ్గించడానికి</h3>
+<ul>
+<li>మోడల్ అవసరానికి మించి క్లిష్టంగా ఉండకుండా చూడాలి.</li>
+<li>మరింత ఉపయోగకరమైన Training Data ఉపయోగించాలి.</li>
+<li>Regularization ఉపయోగించాలి.</li>
+<li>Cross Validation చేయాలి.</li>
+<li>Decision Tree Pruning ఉపయోగించవచ్చు.</li>
+</ul>
+<h3>ఇతర ముఖ్యమైన పదాలు</h3>
+<table>
+<tr><th>పదం</th><th>సులభమైన అర్థం</th></tr>
+<tr><td>Bias</td><td>మోడల్ చాలా సరళంగా ఉండటం వల్ల వచ్చే పొరపాటు.</td></tr>
+<tr><td>Variance</td><td>Training Data మారితే మోడల్ ఫలితాలు ఎక్కువగా మారడం.</td></tr>
+<tr><td>Regularization</td><td>మోడల్ అతిగా నేర్చుకోకుండా నియంత్రించడం.</td></tr>
+<tr><td>Cross Validation</td><td>వేర్వేరు డేటా భాగాలతో మోడల్‌ను పరీక్షించడం.</td></tr>
+<tr><td>Hyperparameter</td><td>మోడల్ శిక్షణకు ముందు మనం నిర్ణయించే సెట్టింగ్.</td></tr>
+<tr><td>Feature Scaling</td><td>వేర్వేరు స్థాయిల్లో ఉన్న విలువలను ఒకే స్థాయికి తీసుకురావడం.</td></tr>
+</table>
+</section>
+
+<!-- TELECOM PROJECT -->
+<section class="ml-card" id="ml-telecom">
+<h2>36. Real-Time Project – Telecom Customer Churn Prediction</h2>
+<p>
+ఇది టెలికాం రంగంలో Machine Learning ఎలా ఉపయోగపడుతుందో
+తెలుసుకోవడానికి చాలా మంచి ప్రాజెక్ట్.
+</p>
+<div class="ml-example">
+<strong>సమస్య:</strong>
+<br>
+ఒక టెలికాం కంపెనీకి 10 లక్షల మంది కస్టమర్లు ఉన్నారు.
+వారిలో కొంతమంది ఇతర నెట్‌వర్క్‌లకు మారిపోతున్నారు.
+కంపెనీ ముందుగానే అలాంటి కస్టమర్లను గుర్తించి
+వారిని నిలుపుకోవాలనుకుంటోంది.
+</div>
+<h3>Dataset వివరాలు</h3>
+<table>
+<tr><th>Feature</th><th>ఉదాహరణ</th><th>వివరణ</th></tr>
+<tr><td>Customer ID</td><td>C1001</td><td>కస్టమర్ గుర్తింపు</td></tr>
+<tr><td>Monthly Recharge</td><td>100 AED</td><td>నెలవారీ రీఛార్జ్</td></tr>
+<tr><td>Data Usage</td><td>15 GB</td><td>ఇంటర్నెట్ వినియోగం</td></tr>
+<tr><td>Call Duration</td><td>250 Min</td><td>మాట్లాడిన సమయం</td></tr>
+<tr><td>Complaints</td><td>3</td><td>ఫిర్యాదుల సంఖ్య</td></tr>
+<tr><td>Network Issues</td><td>5</td><td>నెట్‌వర్క్ సమస్యలు</td></tr>
+<tr><td>Tenure</td><td>12 Months</td><td>ఎన్ని నెలలుగా కస్టమర్‌గా ఉన్నారు</td></tr>
+<tr><td>Churn</td><td>Yes / No</td><td>కంపెనీని వదిలారా లేదా</td></tr>
+</table>
+<h3>ఏ Algorithm ఎక్కడ ఉపయోగించాలి?</h3>
+<table>
+<tr><th>Algorithm</th><th>పని</th></tr>
+<tr><td>Logistic Regression</td><td>కస్టమర్ వెళ్లే అవకాశం అంచనా.</td></tr>
+<tr><td>Decision Tree</td><td>కస్టమర్ ఎందుకు వెళ్లవచ్చో నియమాల రూపంలో అర్థం చేసుకోవడం.</td></tr>
+<tr><td>Random Forest</td><td>అనేక అంశాల ఆధారంగా అంచనా.</td></tr>
+<tr><td>XGBoost</td><td>Churn Prediction కోసం శక్తివంతమైన ప్రత్యామ్నాయం.</td></tr>
+<tr><td>K-Means</td><td>కస్టమర్లను వినియోగ అలవాట్ల ఆధారంగా విభజించడం.</td></tr>
+<tr><td>Isolation Forest</td><td>అసాధారణ వినియోగాన్ని గుర్తించడం.</td></tr>
+</table>
+<h3>ప్రాజెక్ట్ ఫలితం ఎలా ఉపయోగపడుతుంది?</h3>
+<ul>
+<li>ఎక్కువ ప్రమాదంలో ఉన్న కస్టమర్లను గుర్తించవచ్చు.</li>
+<li>వారికి సరైన Offer ఇవ్వవచ్చు.</li>
+<li>నెట్‌వర్క్ సమస్యలను ముందుగా పరిష్కరించవచ్చు.</li>
+<li>కస్టమర్ సేవను మెరుగుపరచవచ్చు.</li>
+<li>కంపెనీ ఆదాయ నష్టాన్ని తగ్గించడానికి ప్రయత్నించవచ్చు.</li>
+</ul>
+</section>
+
+<!-- PROJECTS -->
+<section class="ml-card" id="ml-projects">
+<h2>37. విద్యార్థుల కోసం 15 నిజ జీవిత ప్రాజెక్టులు</h2>
+<table>
+<tr><th>#</th><th>Project</th><th>Algorithm</th><th>ఏం నేర్చుకుంటారు?</th></tr>
+<tr><td>1</td><td>House Price Prediction</td><td>Linear Regression</td><td>ఇంటి ధర అంచనా.</td></tr>
+<tr><td>2</td><td>Salary Prediction</td><td>Multiple Regression</td><td>జీతం అంచనా.</td></tr>
+<tr><td>3</td><td>Spam Email Detection</td><td>Naive Bayes</td><td>స్పామ్ గుర్తింపు.</td></tr>
+<tr><td>4</td><td>Customer Churn</td><td>Random Forest</td><td>కస్టమర్ వదిలే అవకాశం.</td></tr>
+<tr><td>5</td><td>Fraud Detection</td><td>Isolation Forest</td><td>అసాధారణ లావాదేవీలు.</td></tr>
+<tr><td>6</td><td>Customer Segmentation</td><td>K-Means</td><td>కస్టమర్ గ్రూపులు.</td></tr>
+<tr><td>7</td><td>Loan Prediction</td><td>Logistic Regression</td><td>రుణ చెల్లింపు వర్గీకరణ.</td></tr>
+<tr><td>8</td><td>Image Recognition</td><td>CNN</td><td>ఫోటోల్లో వస్తువులు.</td></tr>
+<tr><td>9</td><td>Stock Forecasting</td><td>ARIMA / LSTM</td><td>సమయ సమాచార అంచనా.</td></tr>
+<tr><td>10</td><td>Product Recommendation</td><td>KNN / Collaborative Filtering</td><td>వినియోగదారులకు సూచనలు.</td></tr>
+<tr><td>11</td><td>Sentiment Analysis</td><td>Naive Bayes / Transformer</td><td>సానుకూల, ప్రతికూల అభిప్రాయాలు.</td></tr>
+<tr><td>12</td><td>Sales Forecasting</td><td>Regression / Prophet</td><td>అమ్మకాల అంచనా.</td></tr>
+<tr><td>13</td><td>Face Recognition</td><td>CNN / Deep Learning</td><td>ముఖ లక్షణాల గుర్తింపు.</td></tr>
+<tr><td>14</td><td>Traffic Prediction</td><td>Time Series / LSTM</td><td>ట్రాఫిక్ అంచనా.</td></tr>
+<tr><td>15</td><td>Robot Navigation</td><td>Q-Learning</td><td>సరైన దారి నేర్చుకోవడం.</td></tr>
+</table>
+</section>
+
+<!-- QUIZ -->
+<section class="ml-card" id="ml-quiz">
+<h2>38. విద్యార్థుల కోసం చిన్న పరీక్ష</h2>
+<p>ప్రతి ప్రశ్నకు సమాధానం ప్రయత్నించిన తరువాత కింద ఉన్న బటన్ నొక్కి సరైన సమాధానాన్ని చూడండి.</p>
+
+<div class="ml-question">
+<strong>1. ఇంటి ధరను అంచనా వేయడానికి సాధారణంగా ఏ Algorithm ఉపయోగించవచ్చు?</strong>
+<br>
+<button onclick="mlAnswer(1)">సమాధానం చూడండి</button>
+<div class="ml-answer" id="ml-answer-1">
+Linear Regression – ఇంటి విస్తీర్ణం వంటి వివరాల ఆధారంగా ధరను అంచనా వేస్తుంది.
+</div>
+</div>
+
+<div class="ml-question">
+<strong>2. Spam Email గుర్తించడానికి ఏ Algorithm ఉపయోగించవచ్చు?</strong>
+<br>
+<button onclick="mlAnswer(2)">సమాధానం చూడండి</button>
+<div class="ml-answer" id="ml-answer-2">
+Naive Bayes – పదాల ఆధారంగా Spam అయ్యే అవకాశాన్ని అంచనా వేయవచ్చు.
+</div>
+</div>
+
+<div class="ml-question">
+<strong>3. కస్టమర్లను మూడు గ్రూపులుగా విభజించడానికి ఏ Algorithm ఉపయోగించవచ్చు?</strong>
+<br>
+<button onclick="mlAnswer(3)">సమాధానం చూడండి</button>
+<div class="ml-answer" id="ml-answer-3">
+K-Means Clustering – మూడు సమూహాలుగా విభజించవచ్చు.
+</div>
+</div>
+
+<div class="ml-question">
+<strong>4. ఫోటోలో పిల్లి ఉందో లేదో గుర్తించడానికి ఏ Algorithm ఉపయోగించవచ్చు?</strong>
+<br>
+<button onclick="mlAnswer(4)">సమాధానం చూడండి</button>
+<div class="ml-answer" id="ml-answer-4">
+CNN – చిత్రాల్లోని లక్షణాలను గుర్తించడానికి ఉపయోగిస్తారు.
+</div>
+</div>
+
+<div class="ml-question">
+<strong>5. ఒక రోబోట్‌కు Reward ఇచ్చి దారి నేర్పించడానికి ఏ Learning ఉపయోగిస్తారు?</strong>
+<br>
+<button onclick="mlAnswer(5)">సమాధానం చూడండి</button>
+<div class="ml-answer" id="ml-answer-5">
+Reinforcement Learning – Reward మరియు Penalty ఆధారంగా నేర్చుకుంటుంది.
+</div>
+</div>
+
+<div class="ml-question">
+<strong>6. మోడల్ Training Dataలో బాగా పనిచేసి కొత్త డేటాలో తప్పులు చేస్తే దానిని ఏమంటారు?</strong>
+<br>
+<button onclick="mlAnswer(6)">సమాధానం చూడండి</button>
+<div class="ml-answer" id="ml-answer-6">
+Overfitting – Training Dataను అతిగా నేర్చుకోవడం.
+</div>
+</div>
+
+<div class="ml-question">
+<strong>7. వాక్యంలో పదాల మధ్య సంబంధాలను గుర్తించడానికి ఏ Architecture ఉపయోగిస్తారు?</strong>
+<br>
+<button onclick="mlAnswer(7)">సమాధానం చూడండి</button>
+<div class="ml-answer" id="ml-answer-7">
+Transformer – Self-Attention ద్వారా పదాల సంబంధాలను గుర్తిస్తుంది.
+</div>
+</div>
+
+<div class="ml-question">
+<strong>8. అనేక Decision Trees కలిపి పనిచేసే Algorithm ఏది?</strong>
+<br>
+<button onclick="mlAnswer(8)">సమాధానం చూడండి</button>
+<div class="ml-answer" id="ml-answer-8">
+Random Forest – అనేక Trees ఫలితాలను కలుపుతుంది.
+</div>
+</div>
+
+<div class="ml-question">
+<strong>9. అసాధారణ బ్యాంక్ లావాదేవీలను గుర్తించడానికి ఏ విధానం ఉపయోగించవచ్చు?</strong>
+<br>
+<button onclick="mlAnswer(9)">సమాధానం చూడండి</button>
+<div class="ml-answer" id="ml-answer-9">
+Anomaly Detection – Isolation Forest వంటి Algorithms ఉపయోగించవచ్చు.
+</div>
+</div>
+
+<div class="ml-question">
+<strong>10. గత సమాచారాన్ని గుర్తుంచుకొని క్రమ సమాచారాన్ని విశ్లేషించడానికి ఏ Network ఉపయోగించవచ్చు?</strong>
+<br>
+<button onclick="mlAnswer(10)">సమాధానం చూడండి</button>
+<div class="ml-answer" id="ml-answer-10">
+LSTM – దీర్ఘకాల క్రమ సంబంధాలను నేర్చుకోవడానికి ఉపయోగిస్తారు.
+</div>
+</div>
+</section>
+
+<!-- SUMMARY -->
+<section class="ml-card">
+<h2>చివరిగా గుర్తుంచుకోవాల్సిన ముఖ్యమైన విషయాలు</h2>
+
+<table>
+<tr><th>మీరు పరిష్కరించాల్సిన సమస్య</th><th>ప్రారంభించడానికి ఉపయోగపడే Algorithm</th></tr>
+<tr><td>ధర ఎంత?</td><td>Linear Regression</td></tr>
+<tr><td>అవునా? కాదా?</td><td>Logistic Regression</td></tr>
+<tr><td>ప్రశ్నల ఆధారంగా నిర్ణయం</td><td>Decision Tree</td></tr>
+<tr><td>అనేక Trees కలిపి నిర్ణయం</td><td>Random Forest</td></tr>
+<tr><td>దగ్గరి వ్యక్తుల ఆధారంగా నిర్ణయం</td><td>KNN</td></tr>
+<tr><td>సమాచారాన్ని వర్గాలుగా విభజించడం</td><td>K-Means</td></tr>
+<tr><td>అసాధారణ సంఘటనలు</td><td>Isolation Forest</td></tr>
+<tr><td>చిత్రాలను గుర్తించడం</td><td>CNN</td></tr>
+<tr><td>క్రమ సమాచారాన్ని అర్థం చేసుకోవడం</td><td>RNN / LSTM</td></tr>
+<tr><td>భాషను అర్థం చేసుకోవడం</td><td>Transformer</td></tr>
+<tr><td>Reward ఆధారంగా నేర్చుకోవడం</td><td>Q-Learning / PPO</td></tr>
+</table>
+
+<div class="ml-note">
+<strong>ఒక ముఖ్యమైన సలహా:</strong>
+అన్ని Algorithms ఒకేసారి నేర్చుకోవాల్సిన అవసరం లేదు.
+మొదట Linear Regression, Logistic Regression,
+Decision Tree, Random Forest, K-Means నేర్చుకోండి.
+తరువాత మిగిలిన వాటిని ప్రాజెక్టుల ద్వారా అభ్యసించండి.
+</div>
+</section>
+
+<footer class="ml-footer">
+<h2 style="color:white;border:0">RBUtech – Learn by Understanding</h2>
+<p>
+Machine Learning అంటే కేవలం కోడ్ రాయడం కాదు.
+సమస్యను అర్థం చేసుకొని, సరైన డేటాను ఎంచుకొని,
+సరైన పద్ధతిలో పరిష్కారం కనుగొనడం.
+</p>
+<p>తెలుసుకుందాం | నేర్చుకుందాం | తయారు చేద్దాం</p>
+</footer>
+
+</main>
+</div>
+</div>
+
+<script>
+function mlAnswer(id) {
+  const answer = document.getElementById("ml-answer-" + id);
+  if (answer) {
+    answer.style.display =
+      answer.style.display === "block" ? "none" : "block";
+  }
+}
+
+function mlSearchTopics() {
+  const search = document.getElementById("mlSearch");
+  const value = search.value.toLowerCase();
+
+  const links = document.querySelectorAll(
+    ".ml-te .ml-sidebar a"
+  );
+
+  links.forEach(function(link) {
+    link.style.display =
+      link.textContent.toLowerCase().includes(value)
+      ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
+</main></div>
 <footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">same as all ways</div><div class="footer-copy">© <span id="currentYear"></span> All rights reserved.</div></div><nav class="footer-links" aria-label="Footer navigation"><a href="./python.html">Python</a><a href="./java-tech-stack.html">Java Tech Stack</a><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./converter-tools.html">converter-tools</a><a href="./ollama.html">ollama</a></nav></div></footer>
 </div><script>(function(){const toggle=document.getElementById('menuToggle');const nav=document.getElementById('mainNav');const icon=document.getElementById('menuIcon');function setOpen(open){nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');icon.textContent=open?'×':'☰'}toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));nav.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){setOpen(false)}});window.addEventListener('resize',()=>{if(window.innerWidth>720)setOpen(false)});const path=location.pathname.replace(/\/+$/,'');nav.querySelectorAll('a').forEach(a=>{try{if(new URL(a.href,location.href).pathname.replace(/\/+$/,'')===path)a.setAttribute('aria-current','page')}catch(e){}});document.getElementById('currentYear').textContent=new Date().getFullYear()})();</script>
 </body></html>
