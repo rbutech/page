@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101828"><title>ml-t</title>
+<style>
+:root{--primary:#5145e5;--primary-dark:#3930b8;--ink:#172033;--muted:#667085;--border:#e6e8ef;--surface:#fff;--background:#f7f8fc;--max:1240px;--radius:18px;--shadow:0 12px 36px rgba(16,24,40,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--background);color:var(--ink);font:16px/1.7 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #a5a0ff;outline-offset:4px}.site{width:100%;min-height:100vh;overflow:clip}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(16px)}.header-inner{max-width:var(--max);min-height:80px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-width:0}.brand-mark{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;border-radius:14px;background:linear-gradient(135deg,#6558f5,#4035bd);color:#fff;font-size:22px;font-weight:800;box-shadow:0 6px 16px rgba(81,69,229,.24)}.site-title{display:block;color:var(--ink);font-size:19px;font-weight:750;line-height:1.3;letter-spacing:-.5px;overflow-wrap:anywhere}.brand-caption{display:block;margin-top:3px;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.7px;text-transform:uppercase}.header-actions{display:flex;align-items:center;gap:14px}.main-nav{display:flex;align-items:center;gap:5px;min-width:0}.main-nav a{display:inline-flex;align-items:center;padding:9px 12px;border-radius:10px;color:#475467;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}.main-nav a:hover,.main-nav a[aria-current=page]{background:#f0efff;color:var(--primary)}.main-nav .sep{display:none}.contact-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:10px 17px;border-radius:11px;background:var(--primary);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}.contact-button:hover{background:var(--primary-dark);transform:translateY(-1px)}.menu-toggle{display:none;width:43px;height:43px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
+.body{display:grid;grid-template-columns:230px minmax(0,1fr);width:100%;max-width:var(--max);margin:0 auto;padding:36px 28px 60px;gap:28px;align-items:start;min-width:0}.body>*{min-width:0}.body.no-sidebar{grid-template-columns:minmax(0,1fr)}.sidebar{position:sticky;top:108px;min-width:0;padding:21px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}.sidebar:empty{display:none}.sidebar:not(:empty)::before{content:"ON THIS PAGE";display:block;margin:0 10px 13px;color:#98a2b3;font-size:10px;font-weight:800;letter-spacing:1.3px}.sidebar a{display:flex;align-items:center;margin:4px 0;padding:10px 11px;border-radius:10px;color:#475467;font-size:13px;font-weight:600;line-height:1.5;text-decoration:none;overflow-wrap:anywhere;transition:background .2s,color .2s}.sidebar a:hover,.sidebar a[aria-current=page]{background:#f0efff;color:var(--primary)}.content{display:block;width:100%;min-width:0;max-width:100%;padding:clamp(32px,5vw,64px);border:1px solid #e8e5ff;border-radius:24px;background:radial-gradient(ellipse at 100% 0%,rgba(170,158,255,.20),transparent 42%),linear-gradient(135deg,#fff 0%,#f7f6ff 100%);box-shadow:var(--shadow);font-size:17px;line-height:1.8;overflow-wrap:break-word;word-break:normal;white-space:normal}.content h1{max-width:100%;margin:0 0 22px;color:#141b34;font-size:clamp(32px,4.5vw,52px);font-weight:780;line-height:1.15;letter-spacing:-1.2px;overflow-wrap:break-word;word-break:normal;white-space:normal}.content h2{max-width:100%;margin:34px 0 14px;color:var(--ink);font-size:clamp(23px,3vw,30px);line-height:1.3;letter-spacing:-.5px;overflow-wrap:break-word;word-break:normal}.content h3{max-width:100%;margin:26px 0 10px;font-size:20px;line-height:1.4;overflow-wrap:break-word;word-break:normal}.content p,.content li{max-width:100%;color:#475467;font-size:17px;line-height:1.85;overflow-wrap:break-word;word-break:normal;white-space:normal}.content a{color:var(--primary);text-underline-offset:3px}.content img{max-width:100%;height:auto;border-radius:12px}.content table{width:100%;max-width:100%;border-collapse:collapse;overflow-wrap:break-word;background:#fff}.content th,.content td{padding:12px;border:1px solid var(--border);text-align:left}.content th{background:#f8f8fc}.content blockquote{margin:20px 0;padding:8px 18px;border-left:4px solid var(--primary);background:#f5f4ff;color:#475467}.content pre{max-width:100%;overflow:auto;padding:16px;border-radius:12px;background:#101828;color:#f8fafc}.content code{overflow-wrap:anywhere;word-break:normal}.site-footer{border-top:1px solid var(--border);background:#fff}.footer-inner{max-width:var(--max);margin:0 auto;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}.footer-brand{color:var(--ink);font-size:13px;font-weight:750}.footer-copy{margin-top:3px;color:var(--muted);font-size:12px}.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-links a{color:#667085;font-size:12px;text-decoration:none}.footer-links a:hover{color:var(--primary)}
+@media(max-width:980px){.header-inner{padding:12px 20px}.header-actions{gap:8px}.main-nav a{padding:8px 9px;font-size:13px}.body{grid-template-columns:190px minmax(0,1fr);gap:18px;padding:22px 20px 40px}.content{padding:32px}}
+@media(max-width:720px){.header-inner{min-height:70px;padding:11px 16px;gap:10px}.brand-mark{width:39px;height:39px;font-size:19px}.site-title{font-size:16px}.brand-caption{font-size:9px}.header-actions{gap:8px}.contact-button{display:none}.menu-toggle{display:grid;place-items:center;flex-shrink:0}.main-nav{display:none;position:absolute;top:100%;left:0;right:0;padding:12px 16px 17px;flex-direction:column;align-items:stretch;gap:4px;border-bottom:1px solid var(--border);background:#fff;box-shadow:0 14px 20px rgba(16,24,40,.06)}.main-nav.is-open{display:flex}.main-nav a{padding:11px 13px;font-size:14px}.body{display:flex;flex-direction:column;gap:16px;padding:16px 14px 30px}.sidebar{position:static;width:100%;padding:12px}.sidebar:not(:empty)::before{margin:0 8px 6px}.sidebar a{display:inline-flex;margin:3px;padding:8px 9px;font-size:12px}.content{width:100%;padding:28px 21px;border-radius:18px}.content h1{font-size:clamp(31px,8vw,42px);letter-spacing:-1.3px}.content p,.content li{font-size:16px}.content table{display:block;overflow-x:auto}.footer-inner{padding:22px 16px;align-items:flex-start;flex-direction:column}.footer-links{gap:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body><div class="site">
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.html" aria-label="Home"><span class="brand-mark" aria-hidden="true">S</span><span><span class="site-title">same as all ways</span><span class="brand-caption">Ideas. Solutions. Growth.</span></span></a><div class="header-actions"><nav class="main-nav" id="mainNav" aria-label="Main navigation"><a href="./python.html">Python</a><a href="./java-tech-stack.html">Java Tech Stack</a><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./converter-tools.html">converter-tools</a><a href="./ollama.html">ollama</a></nav><a class="contact-button" href="./contact.html">Let's Talk ↗</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="mainNav" aria-expanded="false"><span id="menuIcon" aria-hidden="true">☰</span></button></div></div></header>
+<div class="body no-sidebar"><aside class="sidebar" aria-label="Child pages"></aside><main class="content"><h1>ML-telugu</h1># మెషిన్ లెర్నింగ్ (Machine Learning) అల్గారిథమ్‌లు – పూర్తి వివరణ తెలుగులో
+
+మెషిన్ లెర్నింగ్‌లో ఉపయోగించే ముఖ్యమైన అల్గారిథమ్‌లను ఒక్కొక్కటిగా, వాటి పని విధానం, ఎందుకు ఉపయోగిస్తారు, వాస్తవ జీవితంలో ఎక్కడ ఉపయోగిస్తారు, Python ఉదాహరణలతో తెలుసుకుందాం.
+
+ఈ వివరణను విద్యార్థులకు బోధించే విధంగా, ప్రాథమిక స్థాయి నుంచి అధునాతన స్థాయి వరకు రూపొందించాను.
+
+# 1. Machine Learning అంటే ఏమిటి?
+
+సాధారణంగా మనుషులు గత అనుభవాల నుంచి నేర్చుకొని భవిష్యత్తులో నిర్ణయాలు తీసుకుంటారు.
+
+అదేవిధంగా కంప్యూటర్‌కు గత సమాచారాన్ని (Data) అందించి, అందులోని నమూనాలను (Patterns) గుర్తించి, కొత్త సమాచారంపై అంచనాలు వేయడం నేర్పించడమే Machine Learning.
+
+**ఉదాహరణ:**
+
+ఒక ఇంటి విస్తీర్ణం, బెడ్‌రూమ్‌ల సంఖ్య, ప్రాంతం ఆధారంగా దాని ధరను అంచనా వేయడం.
+
+| విస్తీర్ణం (Sqft) | బెడ్‌రూమ్‌లు | ధర (AED) |
+| ----------------- | ------------ | -------- |
+| 800               | 1            | 400,000  |
+| 1,000             | 2            | 520,000  |
+| 1,200             | 2            | 650,000  |
+| 1,500             | 3            | 850,000  |
+
+ఈ సమాచారాన్ని కంప్యూటర్‌కు అందిస్తే, కొత్తగా 1,300 Sqft ఇల్లు ఇచ్చినప్పుడు దాని ధరను అంచనా వేయగలదు.
+
+# 2. Machine Learning ప్రధాన విభాగాలు
+
+## Machine Learning
+
+**1. Supervised Learning**
+
+సమాధానాలు తెలిసిన డేటా ద్వారా నేర్చుకోవడం
+
+**Regression**
+
+సంఖ్యాత్మక విలువను అంచనా వేయడం
+
+**Classification**
+
+ఒక వర్గాన్ని గుర్తించడం
+
+**2. Unsupervised Learning**
+
+సమాధానాలు లేని డేటాలో నమూనాలను గుర్తించడం
+
+**Clustering**
+
+సమూహాలుగా విభజించడం
+
+**Dimensionality Reduction**
+
+డేటా పరిమాణాన్ని తగ్గించడం
+
+**3. Reinforcement Learning**
+
+బహుమతులు, శిక్షల ద్వారా నేర్చుకోవడం
+
+**4. Deep Learning**
+
+న్యూరల్ నెట్‌వర్క్‌ల ద్వారా క్లిష్టమైన నమూనాలను నేర్చుకోవడం
+
+---
+
+# 3. Supervised Learning Algorithms
+
+Supervised Learning అంటే Input Data తో పాటు సరైన Output కూడా కంప్యూటర్‌కు అందించడం.
+
+ఉదాహరణకు:
+
+- Input: ఇంటి విస్తీర్ణం 1,000 Sqft.
+- Output: ఇంటి ధర AED 520,000.
+
+కంప్యూటర్ ఇలాంటి వేల ఉదాహరణలను పరిశీలించి కొత్త ఇంటి ధరను అంచనా వేయడం నేర్చుకుంటుంది.
+
+## 3.1 Linear Regression
+
+(Regression)
+
+**అర్థం:** రెండు లేదా అంతకంటే ఎక్కువ అంశాల మధ్య సరళ సంబంధాన్ని గుర్తించి సంఖ్యాత్మక విలువను అంచనా వేయడం.
+
+ఉదాహరణకు ఇంటి విస్తీర్ణం పెరిగే కొద్దీ ధర కూడా పెరుగుతుందని అనుకుందాం.
+
+**వాస్తవ జీవిత ఉదాహరణలు:**
+
+- ఇంటి ధర అంచనా.
+- ఉద్యోగి జీతం అంచనా.
+- నెలవారీ విద్యుత్ వినియోగం అంచనా.
+- అమ్మకాల అంచనా.
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.linear_model import LinearRegressionX = [[800], [1000], [1200], [1500]]y = [400000, 520000, 650000, 850000]model = LinearRegression()model.fit(X, y)prediction = model.predict([[1300]])print(prediction)
+```
+
+**విద్యార్థులు గుర్తుంచుకోవాల్సిన విషయం:** ఒక అంశం మారినప్పుడు మరొక సంఖ్యాత్మక అంశం ఎలా మారుతుందో అంచనా వేయడానికి ఉపయోగిస్తారు.
+
+## 3.2 Multiple Linear Regression
+
+**అర్థం:** ఒక Output ను అంచనా వేయడానికి అనేక Input Features ఉపయోగించడం.
+
+ఉదాహరణకు ఇంటి ధరను అంచనా వేయడానికి:
+
+- విస్తీర్ణం
+- బెడ్‌రూమ్‌ల సంఖ్య
+- బాత్‌రూమ్‌ల సంఖ్య
+- ప్రాంతం
+- పార్కింగ్ సౌకర్యం
+
+**ఉదాహరణ:**
+
+```
+from sklearn.linear_model import LinearRegressionX = [    [800, 1, 1],    [1000, 2, 1],    [1200, 2, 2],    [1500, 3, 2]]y = [400000, 520000, 650000, 850000]model = LinearRegression()model.fit(X, y)print(model.predict([[1300, 2, 2]]))
+```
+
+**ఎక్కడ ఉపయోగిస్తారు?** రియల్ ఎస్టేట్, వ్యాపార ఆదాయం, జీతాల అంచనాలు.
+
+## 3.3 Polynomial Regression
+
+(Regression)
+
+**అర్థం:** డేటాలో సరళ రేఖకు బదులుగా వక్రరేఖ (Curve) రూపంలో ఉండే సంబంధాన్ని గుర్తించడం.
+
+ఉదాహరణకు ఒక కంపెనీలో ఉద్యోగి అనుభవం పెరిగే కొద్దీ జీతం పెరుగుతుంది. కానీ ప్రతి సంవత్సరం ఒకే రేటులో పెరగకపోవచ్చు.
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.preprocessing import PolynomialFeaturesfrom sklearn.linear_model import LinearRegressionfrom sklearn.pipeline import Pipelinemodel = Pipeline(steps=[    ("feature",     PolynomialFeatures(degree=2)),    ("regression",     LinearRegression())])X = [[1], [2], [3], [4], [5]]y = [10, 18, 35, 60, 95]model.fit(X, y)print(model.predict([[6]]))
+```
+
+**ఎక్కడ ఉపయోగిస్తారు?**
+
+- వృద్ధి అంచనాలు.
+- ఉత్పత్తి సామర్థ్యం.
+- ఉష్ణోగ్రత మరియు విద్యుత్ వినియోగం మధ్య సంబంధం.
+
+## 3.4 Logistic Regression
+
+(Classification)
+
+**అర్థం:** ఒక సంఘటన జరిగే అవకాశాన్ని (Probability) లెక్కించి ఒక వర్గాన్ని నిర్ణయించడం.
+
+ఉదాహరణకు బ్యాంక్ కస్టమర్ రుణాన్ని తిరిగి చెల్లిస్తారా లేదా?
+
+- 0 = Default కాదు.
+- 1 = Default అవుతుంది.
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.linear_model import LogisticRegressionX = [    [20], [25], [30],    [40], [50], [60]]y = [0, 0, 0, 1, 1, 1]model = LogisticRegression()model.fit(X, y)print(model.predict([[45]]))
+```
+
+**ఎక్కడ ఉపయోగిస్తారు?**
+
+- Spam లేదా Not Spam.
+- Loan Approval.
+- Customer Churn.
+- Fraud Detection.
+
+## 3.5 Decision Tree
+
+**అర్థం:** ప్రశ్నలు అడుగుతూ, సమాధానాల ఆధారంగా నిర్ణయానికి వచ్చే విధానం.
+
+మనిషి కూడా ఇలాగే ఆలోచిస్తాడు.
+
+ఉదాహరణకు ఒక కస్టమర్‌కు రుణం ఇవ్వాలా?
+
+1. అతని జీతం ఎంత?
+2. క్రెడిట్ స్కోర్ ఎంత?
+3. గతంలో రుణం చెల్లించారా?
+4. ఈ వివరాల ఆధారంగా రుణం ఇవ్వాలా వద్దా?
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.tree import DecisionTreeClassifierX = [    [2000, 600],    [3000, 700],    [1500, 400],    [5000, 800]]y = [0, 1, 0, 1]model = DecisionTreeClassifier(    random_state=42)model.fit(X, y)print(model.predict([[3500, 750]]))
+```
+
+**ఎక్కడ ఉపయోగిస్తారు?**
+
+- రుణ ఆమోదం.
+- వైద్య నిర్ణయ సహాయం.
+- కస్టమర్ అర్హత.
+- వ్యాపార నిర్ణయాలు.
+
+## 3.6 Random Forest
+
+**అర్థం:** అనేక Decision Trees నిర్మించి వాటి ఫలితాలను కలిపి తుది నిర్ణయం తీసుకోవడం.
+
+ఉదాహరణకు 100 మంది నిపుణులను ఒక సమస్యపై అభిప్రాయం అడిగితే, మెజారిటీ అభిప్రాయాన్ని తీసుకున్నట్లుగా ఉంటుంది.
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.ensemble import RandomForestClassifiermodel = RandomForestClassifier(    n_estimators=100,    random_state=42)model.fit(X, y)print(model.predict([[3500, 750]]))
+```
+
+**ఎక్కడ ఉపయోగిస్తారు?**
+
+- Fraud Detection.
+- Customer Churn.
+- Medical Prediction.
+- Risk Analysis.
+
+## 3.7 Support Vector Machine (SVM)
+
+**అర్థం:** రెండు లేదా అంతకంటే ఎక్కువ వర్గాలను వేరు చేయడానికి వాటి మధ్య గరిష్ఠ దూరం కలిగిన సరిహద్దును గుర్తించడం.
+
+ఉదాహరణకు:
+
+- ఎరుపు రంగు బంతులు ఒకవైపు.
+- నీలం రంగు బంతులు మరోవైపు.
+
+ఈ రెండు సమూహాలను వేరు చేసే ఉత్తమ సరిహద్దును SVM గుర్తిస్తుంది.
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.svm import SVCmodel = SVC(kernel="linear")model.fit(X, y)print(model.predict([[3500, 750]]))
+```
+
+**ఎక్కడ ఉపయోగిస్తారు?**
+
+- ముఖ గుర్తింపు.
+- టెక్స్ట్ వర్గీకరణ.
+- స్పామ్ గుర్తింపు.
+- బయోమెట్రిక్ గుర్తింపు.
+
+## 3.8 K-Nearest Neighbors (KNN)
+
+**అర్థం:** కొత్త డేటాకు దగ్గరగా ఉన్న పాత డేటా పాయింట్లను పరిశీలించి వర్గాన్ని నిర్ణయించడం.
+
+ఉదాహరణకు ఒక కొత్త కస్టమర్‌ను ఏ గ్రూపులో చేర్చాలో నిర్ణయించాలి.
+
+అతనికి దగ్గరగా ఉన్న ఐదుగురు కస్టమర్లలో నలుగురు Premium కస్టమర్లు అయితే, కొత్త కస్టమర్‌ను కూడా Premium గ్రూపులో చేర్చవచ్చు.
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.neighbors import KNeighborsClassifiermodel = KNeighborsClassifier(n_neighbors=5)model.fit(X, y)print(model.predict([[3500, 750]]))
+```
+
+**ఎక్కడ ఉపయోగిస్తారు?**
+
+- సిఫార్సు వ్యవస్థలు.
+- కస్టమర్ వర్గీకరణ.
+- ఇమేజ్ గుర్తింపు.
+- సమీప లక్షణాల ఆధారంగా అంచనాలు.
+
+## 3.9 Naive Bayes
+
+**అర్థం:** Bayes సిద్ధాంతాన్ని ఉపయోగించి ఒక సంఘటన ఏ వర్గానికి చెందుతుందో సంభావ్యత ఆధారంగా గుర్తించడం.
+
+ఉదాహరణకు ఒక ఇమెయిల్‌లో:
+
+- Free
+- Prize
+- Winner
+- Offer
+
+వంటి పదాలు ఎక్కువగా ఉంటే అది Spam అయ్యే అవకాశం ఎంత ఉందో అంచనా వేస్తుంది.
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.naive_bayes import GaussianNB
+
+model = GaussianNB()
+
+model.fit(X, y)
+
+print(model.predict([[3500, 750]]))
+```
+
+**ఎక్కడ ఉపయోగిస్తారు?**
+
+- Email Spam Detection.
+- Sentiment Analysis.
+- Document Classification.
+- News Categorization.
+
+## 3.10 Gradient Boosting
+
+**అర్థం:** ఒక మోడల్ చేసిన తప్పులను తదుపరి మోడల్ తగ్గిస్తూ వరుసగా మెరుగైన మోడల్‌ను నిర్మించడం.
+
+ఉదాహరణకు:
+
+1. మొదటి మోడల్ ఇంటి ధరను అంచనా వేస్తుంది.
+2. రెండవ మోడల్ మొదటి మోడల్ చేసిన తప్పులను పరిశీలిస్తుంది.
+3. మూడవ మోడల్ మిగిలిన తప్పులను తగ్గిస్తుంది.
+4. చివరికి అన్ని మోడళ్ల ఫలితాలను కలిపి మెరుగైన అంచనా ఇస్తుంది.
+
+**ప్రధాన రకాలు:**
+
+- Gradient Boosting
+- XGBoost
+- LightGBM
+- CatBoost
+- AdaBoost
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.ensemble import GradientBoostingRegressormodel = GradientBoostingRegressor(    n_estimators=100,    learning_rate=0.1,    max_depth=3)model.fit(X, y)
+```
+
+**ఎక్కడ ఉపయోగిస్తారు?**
+
+- బ్యాంకింగ్ రిస్క్.
+- మోసాల గుర్తింపు.
+- అమ్మకాల అంచనా.
+- కస్టమర్ ప్రవర్తన విశ్లేషణ.
+
+---
+
+# 4. Unsupervised Learning Algorithms
+
+ఇక్కడ కంప్యూటర్‌కు సరైన Output ఇవ్వము. డేటాలో దాగి ఉన్న నమూనాలను కంప్యూటర్ స్వయంగా గుర్తిస్తుంది.
+
+ఉదాహరణకు 10,000 మంది కస్టమర్ల కొనుగోలు వివరాలను ఇచ్చినప్పుడు, వారిని వారి ప్రవర్తన ఆధారంగా సమూహాలుగా విభజించడం.
+
+## 4.1 K-Means Clustering
+
+**అర్థం:** దగ్గరగా ఉన్న డేటా పాయింట్లను ఒక సమూహంగా విభజించడం.
+
+ఉదాహరణకు టెలికాం కంపెనీలో కస్టమర్లను మూడు గ్రూపులుగా విభజించాలి.
+
+- Group 1: ఎక్కువగా రీఛార్జ్ చేసేవారు.
+- Group 2: మధ్యస్థంగా రీఛార్జ్ చేసేవారు.
+- Group 3: తక్కువగా రీఛార్జ్ చేసేవారు.
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.cluster import KMeansX = [    [100, 10],    [120, 12],    [150, 15],    [1000, 50],    [1200, 60],    [1500, 70],    [5000, 100],    [5500, 120]]model = KMeans(    n_clusters=3,    random_state=42,    n_init=10)model.fit(X)print(model.labels_)
+```
+
+## 4.2 Hierarchical Clustering
+
+**అర్థం:** చిన్న చిన్న సమూహాలను కలుపుతూ లేదా పెద్ద సమూహాలను విడదీస్తూ ఒక చెట్టు ఆకారంలో సమూహ నిర్మాణాన్ని సృష్టించడం.
+
+ఉదాహరణకు:
+
+- మొదట ఒకే విధమైన కస్టమర్లను కలపడం.
+- తరువాత దగ్గరగా ఉన్న కస్టమర్ సమూహాలను కలపడం.
+- చివరికి పెద్ద కస్టమర్ విభాగాలను నిర్మించడం.
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.cluster import AgglomerativeClustering
+
+model = AgglomerativeClustering(
+    n_clusters=3
+)
+
+labels = model.fit_predict(X)
+
+print(labels)
+```
+
+## 4.3 DBSCAN
+
+**అర్థం:** డేటాలోని సాంద్రతను (Density) ఆధారంగా సమూహాలను గుర్తించడం. సాధారణ సమూహాలకు చెందని డేటాను Noise లేదా Outlier గా గుర్తించగలదు.
+
+ఉదాహరణకు ఒక టెలికాం నెట్‌వర్క్‌లో సాధారణ వినియోగానికి భిన్నంగా ఉన్న అసాధారణ ట్రాఫిక్ ప్రాంతాలను గుర్తించడం.
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.cluster import DBSCAN
+
+model = DBSCAN(
+    eps=0.5,
+    min_samples=5
+)
+
+labels = model.fit_predict(X)
+
+print(labels)
+```
+
+## 4.4 Principal Component Analysis (PCA)
+
+**అర్థం:** ఎక్కువ సంఖ్యలో ఉన్న Features ను ముఖ్యమైన సమాచారాన్ని సాధ్యమైనంతవరకు కాపాడుతూ తక్కువ సంఖ్యలోకి మార్చడం.
+
+ఉదాహరణకు ఒక టెలికాం కంపెనీ వద్ద 100 Features ఉన్నాయని అనుకుందాం.
+
+- Data Usage
+- Call Duration
+- SMS Count
+- Recharge Amount
+- Location
+- Network Usage
+- Customer Age
+
+వీటిని విశ్లేషించి తక్కువ సంఖ్యలో ముఖ్యమైన Components గా మార్చవచ్చు.
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.decomposition import PCA
+
+model = PCA(n_components=2)
+
+reduced_data = model.fit_transform(X)
+
+print(reduced_data)
+```
+
+**ఎక్కడ ఉపయోగిస్తారు?**
+
+- పెద్ద డేటా విశ్లేషణ.
+- ఇమేజ్ ప్రాసెసింగ్.
+- డేటా విజువలైజేషన్.
+- Machine Learning వేగం పెంచడం.
+
+## 4.5 Anomaly Detection
+
+**అర్థం:** సాధారణ డేటాతో పోలిస్తే అసాధారణంగా ఉన్న డేటాను గుర్తించడం.
+
+ఉదాహరణకు ఒక కస్టమర్ సాధారణంగా రోజుకు AED 20 ఖర్చు చేస్తాడు. కానీ ఒక్కసారిగా AED 5,000 ఖర్చు చేశాడు.
+
+ఇది అసాధారణ లావాదేవీ కావచ్చు.
+
+ప్రధాన అల్గారిథమ్‌లు:
+
+- Isolation Forest
+- Local Outlier Factor (LOF)
+- One-Class SVM
+
+**Python ఉదాహరణ:**
+
+```
+from sklearn.ensemble import IsolationForest
+
+model = IsolationForest(
+    contamination=0.1,
+    random_state=42
+)
+
+model.fit(X)
+
+print(model.predict(X))
+```
+
+---
+
+# 5. Reinforcement Learning Algorithms
+
+**అర్థం:** ఒక కంప్యూటర్ ఏదైనా పని చేయడానికి ప్రయత్నిస్తుంది. సరైన పని చేస్తే Reward, తప్పు చేస్తే Penalty ఇస్తారు. ఈ విధంగా ఎక్కువ Reward వచ్చే విధానాన్ని నేర్చుకుంటుంది.
+
+ఉదాహరణకు ఒక రోబోట్ గదిలో నడవడం నేర్చుకోవాలి.
+
+- ముందుకు వెళ్లి లక్ష్యాన్ని చేరితే +10 Reward.
+- గోడను ఢీకొంటే -5 Penalty.
+- లక్ష్యాన్ని చేరుకోకపోతే Reward రాదు.
+
+## ముఖ్యమైన అల్గారిథమ్‌లు
+
+| Algorithm            | వివరణ                                      | ఉదాహరణ                 |
+| -------------------- | ------------------------------------------ | ---------------------- |
+| Q-Learning           | ప్రతి చర్యకు విలువ కేటాయించడం              | గేమ్ ఆడటం              |
+| SARSA                | తీసుకున్న చర్యల ఆధారంగా నేర్చుకోవడం        | రోబోట్ నావిగేషన్       |
+| Deep Q-Network (DQN) | Neural Network తో Q-Learning               | ఆటోమేటిక్ గేమ్ ప్లేయర్ |
+| Policy Gradient      | ఏ చర్య తీసుకోవాలో నేరుగా నేర్చుకోవడం       | రోబోట్ నియంత్రణ        |
+| Actor-Critic         | Actor, Critic రెండింటి సహాయంతో నేర్చుకోవడం | స్వయంచాలక నియంత్రణ     |
+| PPO                  | స్థిరంగా Policy మెరుగుపరచడం                | AI Agents              |
+
+**చిన్న Q-Learning ఉదాహరణ:**
+
+```
+import numpy as npq_table = np.zeros((5, 2))learning_rate = 0.1discount = 0.9state = 0action = 1reward = 10next_state = 1q_table[state, action] += learning_rate * (    reward + discount * np.max(q_table[next_state])    - q_table[state, action])print(q_table)
+```
+
+---
+
+# 6. Deep Learning Algorithms
+
+Deep Learning అనేది Machine Learning లోని ఒక ముఖ్యమైన విభాగం. ఇది మానవ మెదడులోని న్యూరాన్ల పనితీరును ప్రేరణగా తీసుకొని Neural Networks ద్వారా సమాచారాన్ని నేర్చుకుంటుంది.
+
+## 6.1 Artificial Neural Network (ANN)
+
+**అర్థం:** Input Layer, Hidden Layers, Output Layer కలిగిన నెట్‌వర్క్ ద్వారా సమాచారాన్ని నేర్చుకోవడం.
+
+ఉదాహరణ: ఒక వ్యక్తి జీతం, వయస్సు, ఉద్యోగ అనుభవం ఆధారంగా రుణం తిరిగి చెల్లించే సామర్థ్యాన్ని అంచనా వేయడం.
+
+## 6.2 Convolutional Neural Network (CNN)
+
+**అర్థం:** చిత్రాలలోని ఆకారాలు, అంచులు, రంగులు, వస్తువుల లక్షణాలను గుర్తించడానికి ఉపయోగించే Neural Network.
+
+ఉదాహరణలు:
+
+- ముఖ గుర్తింపు.
+- వస్తువుల గుర్తింపు.
+- వైద్య చిత్రాల విశ్లేషణ.
+- వాహన నంబర్ ప్లేట్ గుర్తింపు.
+
+## 6.3 Recurrent Neural Network (RNN)
+
+**అర్థం:** గత సమాచారాన్ని పరిగణనలోకి తీసుకొని తదుపరి సమాచారాన్ని అంచనా వేయడం.
+
+ఉదాహరణకు:
+
+"నేను ఈరోజు ఆఫీసుకు..."
+
+తరువాత వచ్చే పదం ఏమై ఉండవచ్చో గత పదాలను బట్టి అంచనా వేయడం.
+
+## 6.4 LSTM
+
+**Long Short-Term Memory**
+
+RNN లో ఉండే దీర్ఘకాల సమాచారాన్ని గుర్తుంచుకోవడంలో సమస్యలను తగ్గించడానికి రూపొందించిన నెట్‌వర్క్.
+
+ఉదాహరణలు:
+
+- స్టాక్ ధరల గత కదలికల విశ్లేషణ.
+- వాతావరణ అంచనా.
+- దీర్ఘమైన వాక్యాల విశ్లేషణ.
+- సమయ ఆధారిత డేటా.
+
+## 6.5 GRU
+
+**Gated Recurrent Unit**
+
+LSTM లాంటి విధానమే. కానీ సరళమైన Gate నిర్మాణాన్ని ఉపయోగిస్తుంది.
+
+ఉదాహరణలు:
+
+- స్పీచ్ గుర్తింపు.
+- టెక్స్ట్ విశ్లేషణ.
+- సమయ ఆధారిత అంచనాలు.
+
+## 6.6 Autoencoder
+
+**అర్థం:** డేటాను చిన్న రూపంలోకి మార్చి తిరిగి అసలు రూపానికి దగ్గరగా పునర్నిర్మించే Neural Network.
+
+ఉదాహరణకు పెద్ద ఇమేజ్‌ను చిన్న పరిమాణంలో సమాచారంగా మార్చి తిరిగి పునర్నిర్మించడం.
+
+ఉపయోగాలు:
+
+- డేటా కంప్రెషన్.
+- Anomaly Detection.
+- Noise Removal.
+
+## 6.7 GAN – Generative Adversarial Network
+
+**అర్థం:** రెండు Neural Networks ఒకదానితో ఒకటి పోటీపడుతూ కొత్త డేటాను రూపొందించడం నేర్చుకుంటాయి.
+
+- Generator: కొత్త చిత్రాలను తయారు చేస్తుంది.
+- Discriminator: అవి నిజమైనవా, తయారు చేసినవా గుర్తిస్తుంది.
+
+ఉదాహరణలు:
+
+- కొత్త ముఖ చిత్రాల సృష్టి.
+- చిత్రాల నాణ్యత మెరుగుపరచడం.
+- Synthetic Data సృష్టించడం.
+
+## 6.8 Transformer
+
+**అర్థం:** Self-Attention అనే పద్ధతి ద్వారా సమాచారంలోని ముఖ్యమైన భాగాల మధ్య సంబంధాలను గుర్తించడం.
+
+ఇది ఆధునిక Generative AI వ్యవస్థలకు అత్యంత ముఖ్యమైన నిర్మాణాలలో ఒకటి.
+
+ఉదాహరణలు:
+
+- ChatGPT.
+- భాషా అనువాదం.
+- కోడ్ తయారీ.
+- టెక్స్ట్ సారాంశం.
+
+---
+
+# 7. Time Series Machine Learning Algorithms
+
+కాలక్రమంలో సేకరించిన డేటాను విశ్లేషించి భవిష్యత్తును అంచనా వేయడానికి వీటిని ఉపయోగిస్తారు.
+
+ఉదాహరణకు:
+
+- ప్రతిరోజు టెలికాం రీఛార్జ్ ఆదాయం.
+- గంటవారీ నెట్‌వర్క్ ట్రాఫిక్.
+- రోజువారీ స్టాక్ ధరలు.
+- నెలవారీ అమ్మకాలు.
+
+| Algorithm | ఉపయోగం                        |
+| --------- | ----------------------------- |
+| AR        | గత విలువల ఆధారంగా అంచనా       |
+| MA        | గత అంచనా తప్పుల ఆధారంగా అంచనా |
+| ARMA      | AR + MA కలయిక                 |
+| ARIMA     | Trend కలిగిన Time Series      |
+| SARIMA    | Seasonal డేటా అంచనా           |
+| Prophet   | Trend, Seasonality అంచనా      |
+| LSTM      | దీర్ఘకాల క్రమ సమాచార విశ్లేషణ |
+
+# 8. అన్ని ముఖ్యమైన అల్గారిథమ్‌ల పోలిక
+
+| Algorithm             | విభాగం        | ప్రధాన ఉపయోగం                |
+| --------------------- | ------------- | ---------------------------- |
+| Linear Regression     | Supervised    | సంఖ్యాత్మక అంచనా             |
+| Multiple Regression   | Supervised    | అనేక Inputs తో అంచనా         |
+| Polynomial Regression | Supervised    | వక్ర సంబంధాల అంచనా           |
+| Logistic Regression   | Supervised    | వర్గీకరణ                     |
+| Decision Tree         | Supervised    | నిర్ణయాలు                    |
+| Random Forest         | Supervised    | అనేక Trees ద్వారా అంచనా      |
+| SVM                   | Supervised    | వర్గాల విభజన                 |
+| KNN                   | Supervised    | దగ్గరి డేటా ఆధారంగా వర్గీకరణ |
+| Naive Bayes           | Supervised    | Probability ఆధారిత వర్గీకరణ  |
+| Gradient Boosting     | Supervised    | తప్పులను తగ్గిస్తూ అంచనా     |
+| K-Means               | Unsupervised  | సమూహాల నిర్మాణం              |
+| Hierarchical          | Unsupervised  | స్థాయి ఆధారిత సమూహాలు        |
+| DBSCAN                | Unsupervised  | Density ఆధారిత సమూహాలు       |
+| PCA                   | Unsupervised  | Features తగ్గింపు            |
+| Isolation Forest      | Unsupervised  | అసాధారణ డేటా గుర్తింపు       |
+| Q-Learning            | Reinforcement | Reward ఆధారంగా నేర్చుకోవడం   |
+| ANN                   | Deep Learning | క్లిష్టమైన సంబంధాల గుర్తింపు |
+| CNN                   | Deep Learning | చిత్రాల విశ్లేషణ             |
+| RNN                   | Deep Learning | క్రమ సమాచార విశ్లేషణ         |
+| LSTM                  | Deep Learning | దీర్ఘకాల క్రమ సమాచారం        |
+| GRU                   | Deep Learning | క్రమ సమాచార విశ్లేషణ         |
+| Autoencoder           | Deep Learning | డేటా పునర్నిర్మాణం           |
+| GAN                   | Deep Learning | కొత్త డేటా సృష్టి            |
+| Transformer           | Deep Learning | భాష, సందర్భ విశ్లేషణ         |
+
+---
+
+# 9. విద్యార్థులు తప్పనిసరిగా అర్థం చేసుకోవాల్సిన అంశాలు
+
+అల్గారిథమ్‌ల పేర్లు తెలుసుకోవడం మాత్రమే Machine Learning నేర్చుకున్నట్లు కాదు. వాటిని ఉపయోగించే ముందు కింది అంశాలు కూడా నేర్చుకోవాలి.
+
+| అంశం                  | వివరణ                                  |
+| --------------------- | -------------------------------------- |
+| Dataset               | సమాచార సమాహారం                         |
+| Features              | అంచనాకు ఉపయోగించే Inputs               |
+| Labels                | మనకు తెలిసిన సరైన Outputs              |
+| Training              | మోడల్‌కు శిక్షణ ఇవ్వడం                 |
+| Testing               | మోడల్ పనితీరును పరీక్షించడం            |
+| Validation            | మోడల్‌ను మెరుగుపరచడం                   |
+| Overfitting           | Training Data ను అతిగా నేర్చుకోవడం     |
+| Underfitting          | సరైన నమూనాను నేర్చుకోలేకపోవడం          |
+| Feature Engineering   | ఉపయోగకరమైన Features తయారు చేయడం        |
+| Feature Scaling       | Features విలువలను ఒకే స్థాయికి మార్చడం |
+| Hyperparameter Tuning | మోడల్ సెట్టింగ్‌లను మెరుగుపరచడం        |
+| Cross Validation      | వివిధ డేటా విభజనలతో మోడల్ పరీక్షించడం  |
+| Model Evaluation      | మోడల్ పనితీరును కొలవడం                 |
+
+**ముఖ్యమైన Evaluation Metrics:**
+
+- Regression: MAE, MSE, RMSE, R².
+- Classification: Accuracy, Precision, Recall, F1-Score, ROC-AUC.
+- Clustering: Silhouette Score, Davies-Bouldin Index.
+
+---
+
+# 10. అభ్యాసం కోసం ఒక వాస్తవ జీవిత ప్రాజెక్ట్ – Telecom Customer Churn Prediction
+
+ఒక టెలికాం కంపెనీలో 10 లక్షల మంది కస్టమర్లు ఉన్నారని అనుకుందాం.
+
+వారిలో ఎవరెవరు తమ SIM లేదా కనెక్షన్‌ను రద్దు చేసి మరొక నెట్‌వర్క్‌కు మారే అవకాశం ఉందో ముందుగానే గుర్తించాలి.
+
+**Dataset Features:**
+
+| Feature          | ఉదాహరణ      |
+| ---------------- | ----------- |
+| Customer ID      | C1001       |
+| Monthly Recharge | AED 100     |
+| Call Duration    | 250 Minutes |
+| Data Usage       | 15 GB       |
+| Complaints       | 3           |
+| Network Issues   | 5           |
+| Customer Tenure  | 12 Months   |
+| Churn            | Yes / No    |
+
+ఈ ఒకే సమస్యను వివిధ అల్గారిథమ్‌లతో పరిష్కరించవచ్చు.
+
+| Algorithm           | ఎలా ఉపయోగపడుతుంది?                         |
+| ------------------- | ------------------------------------------ |
+| Logistic Regression | కస్టమర్ వెళ్లే అవకాశం అంచనా                |
+| Decision Tree       | ఎందుకు వెళ్తున్నారో నియమాల ద్వారా విశ్లేషణ |
+| Random Forest       | అనేక అంశాలను కలిపి అంచనా                   |
+| XGBoost             | అధిక పనితీరు గల Churn Prediction           |
+| K-Means             | కస్టమర్లను వివిధ గ్రూపులుగా విభజించడం      |
+| Neural Network      | క్లిష్టమైన కస్టమర్ ప్రవర్తనను నేర్చుకోవడం  |
+| Isolation Forest    | అసాధారణ కస్టమర్ వినియోగాన్ని గుర్తించడం    |
+
+**ఈ ప్రాజెక్ట్ ద్వారా విద్యార్థులకు Supervised Learning, Unsupervised Learning, Classification, Clustering, Feature Engineering, Model Evaluation అన్నీ ఒకే వ్యాపార సమస్యతో బోధించవచ్చు.**
+
+---
+
+# 11. మీ బోధనా కార్యక్రమానికి సూచించిన Learning Order
+
+1. **దశ 1 – Machine Learning Fundamentals**
+
+   Python, NumPy, Pandas, Matplotlib, Dataset, Features, Labels.
+2. **దశ 2 – Regression Algorithms**
+
+   Linear, Multiple Linear, Polynomial, Decision Tree Regression, Random Forest Regression.
+3. **దశ 3 – Classification Algorithms**
+
+   Logistic Regression, KNN, SVM, Decision Tree, Random Forest, Naive Bayes, XGBoost.
+4. **దశ 4 – Unsupervised Learning**
+
+   K-Means, Hierarchical Clustering, DBSCAN, PCA, Anomaly Detection.
+5. **దశ 5 – Model Evaluation**
+
+   Train/Test Split, Cross Validation, Overfitting, Underfitting, Metrics.
+6. **దశ 6 – Deep Learning**
+
+   ANN, CNN, RNN, LSTM, GRU, Autoencoder, GAN, Transformer.
+7. **దశ 7 – Advanced AI**
+
+   Reinforcement Learning, NLP, Generative AI, LLMs, RAG, AI Agents.
+8. **దశ 8 – Real-Time Projects**
+
+   Telecom Churn Prediction, House Price Prediction, Fraud Detection, Sales Forecasting, Customer Segmentation.
+
+**నా బోధనా సూచన:** ప్రతి అల్గారిథమ్‌ను బోధించేటప్పుడు ఈ ఐదు ప్రశ్నలకు సమాధానం చెప్పాలి:
+
+1. ఈ అల్గారిథమ్ ఎందుకు వచ్చింది?
+2. ఇది ఏ సమస్యను పరిష్కరిస్తుంది?
+3. ఇది లోపల ఎలా పనిచేస్తుంది?
+4. నిజ జీవితంలో ఎక్కడ ఉపయోగిస్తారు?
+5. Python కోడ్ ద్వారా ఫలితాన్ని ఎలా పొందాలి?
+
+ఈ విధానంలో బోధిస్తే విద్యార్థులు అల్గారిథమ్‌ల పేర్లను కేవలం కంఠస్థం చేయకుండా, వాటి వెనుక ఉన్న ఆలోచనా విధానాన్ని కూడా అర్థం చేసుకోగలరు.</main></div>
+<footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">same as all ways</div><div class="footer-copy">© <span id="currentYear"></span> All rights reserved.</div></div><nav class="footer-links" aria-label="Footer navigation"><a href="./python.html">Python</a><a href="./java-tech-stack.html">Java Tech Stack</a><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./converter-tools.html">converter-tools</a><a href="./ollama.html">ollama</a></nav></div></footer>
+</div><script>(function(){const toggle=document.getElementById('menuToggle');const nav=document.getElementById('mainNav');const icon=document.getElementById('menuIcon');function setOpen(open){nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');icon.textContent=open?'×':'☰'}toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));nav.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){setOpen(false)}});window.addEventListener('resize',()=>{if(window.innerWidth>720)setOpen(false)});const path=location.pathname.replace(/\/+$/,'');nav.querySelectorAll('a').forEach(a=>{try{if(new URL(a.href,location.href).pathname.replace(/\/+$/,'')===path)a.setAttribute('aria-current','page')}catch(e){}});document.getElementById('currentYear').textContent=new Date().getFullYear()})();</script>
+</body></html>
