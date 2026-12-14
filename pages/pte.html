@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101828"><title>pte</title>
+<style>
+:root{--primary:#5145e5;--primary-dark:#3930b8;--ink:#172033;--muted:#667085;--border:#e6e8ef;--surface:#fff;--background:#f7f8fc;--max:1240px;--radius:18px;--shadow:0 12px 36px rgba(16,24,40,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--background);color:var(--ink);font:16px/1.7 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #a5a0ff;outline-offset:4px}.site{width:100%;min-height:100vh;overflow:clip}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(16px)}.header-inner{max-width:var(--max);min-height:80px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-width:0}.brand-mark{width:44px;height:44px;display:grid;place-items:center;flex-shrink:0;border-radius:14px;background:linear-gradient(135deg,#6558f5,#4035bd);color:#fff;font-size:22px;font-weight:800;box-shadow:0 6px 16px rgba(81,69,229,.24)}.site-title{display:block;color:var(--ink);font-size:19px;font-weight:750;line-height:1.3;letter-spacing:-.5px;overflow-wrap:anywhere}.brand-caption{display:block;margin-top:3px;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.7px;text-transform:uppercase}.header-actions{display:flex;align-items:center;gap:14px}.main-nav{display:flex;align-items:center;gap:5px;min-width:0}.main-nav a{display:inline-flex;align-items:center;padding:9px 12px;border-radius:10px;color:#475467;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}.main-nav a:hover,.main-nav a[aria-current=page]{background:#f0efff;color:var(--primary)}.main-nav .sep{display:none}.contact-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:10px 17px;border-radius:11px;background:var(--primary);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}.contact-button:hover{background:var(--primary-dark);transform:translateY(-1px)}.menu-toggle{display:none;width:43px;height:43px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
+.body{display:grid;grid-template-columns:230px minmax(0,1fr);width:100%;max-width:var(--max);margin:0 auto;padding:36px 28px 60px;gap:28px;align-items:start;min-width:0}.body>*{min-width:0}.body.no-sidebar{grid-template-columns:minmax(0,1fr)}.sidebar{position:sticky;top:108px;min-width:0;padding:21px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}.sidebar:empty{display:none}.sidebar:not(:empty)::before{content:"ON THIS PAGE";display:block;margin:0 10px 13px;color:#98a2b3;font-size:10px;font-weight:800;letter-spacing:1.3px}.sidebar a{display:flex;align-items:center;margin:4px 0;padding:10px 11px;border-radius:10px;color:#475467;font-size:13px;font-weight:600;line-height:1.5;text-decoration:none;overflow-wrap:anywhere;transition:background .2s,color .2s}.sidebar a:hover,.sidebar a[aria-current=page]{background:#f0efff;color:var(--primary)}.content{display:block;width:100%;min-width:0;max-width:100%;padding:clamp(32px,5vw,64px);border:1px solid #e8e5ff;border-radius:24px;background:radial-gradient(ellipse at 100% 0%,rgba(170,158,255,.20),transparent 42%),linear-gradient(135deg,#fff 0%,#f7f6ff 100%);box-shadow:var(--shadow);font-size:17px;line-height:1.8;overflow-wrap:break-word;word-break:normal;white-space:normal}.content h1{max-width:100%;margin:0 0 22px;color:#141b34;font-size:clamp(32px,4.5vw,52px);font-weight:780;line-height:1.15;letter-spacing:-1.2px;overflow-wrap:break-word;word-break:normal;white-space:normal}.content h2{max-width:100%;margin:34px 0 14px;color:var(--ink);font-size:clamp(23px,3vw,30px);line-height:1.3;letter-spacing:-.5px;overflow-wrap:break-word;word-break:normal}.content h3{max-width:100%;margin:26px 0 10px;font-size:20px;line-height:1.4;overflow-wrap:break-word;word-break:normal}.content p,.content li{max-width:100%;color:#475467;font-size:17px;line-height:1.85;overflow-wrap:break-word;word-break:normal;white-space:normal}.content a{color:var(--primary);text-underline-offset:3px}.content img{max-width:100%;height:auto;border-radius:12px}.content table{width:100%;max-width:100%;border-collapse:collapse;overflow-wrap:break-word;background:#fff}.content th,.content td{padding:12px;border:1px solid var(--border);text-align:left}.content th{background:#f8f8fc}.content blockquote{margin:20px 0;padding:8px 18px;border-left:4px solid var(--primary);background:#f5f4ff;color:#475467}.content pre{max-width:100%;overflow:auto;padding:16px;border-radius:12px;background:#101828;color:#f8fafc}.content code{overflow-wrap:anywhere;word-break:normal}.site-footer{border-top:1px solid var(--border);background:#fff}.footer-inner{max-width:var(--max);margin:0 auto;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}.footer-brand{color:var(--ink);font-size:13px;font-weight:750}.footer-copy{margin-top:3px;color:var(--muted);font-size:12px}.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-links a{color:#667085;font-size:12px;text-decoration:none}.footer-links a:hover{color:var(--primary)}
+@media(max-width:980px){.header-inner{padding:12px 20px}.header-actions{gap:8px}.main-nav a{padding:8px 9px;font-size:13px}.body{grid-template-columns:190px minmax(0,1fr);gap:18px;padding:22px 20px 40px}.content{padding:32px}}
+@media(max-width:720px){.header-inner{min-height:70px;padding:11px 16px;gap:10px}.brand-mark{width:39px;height:39px;font-size:19px}.site-title{font-size:16px}.brand-caption{font-size:9px}.header-actions{gap:8px}.contact-button{display:none}.menu-toggle{display:grid;place-items:center;flex-shrink:0}.main-nav{display:none;position:absolute;top:100%;left:0;right:0;padding:12px 16px 17px;flex-direction:column;align-items:stretch;gap:4px;border-bottom:1px solid var(--border);background:#fff;box-shadow:0 14px 20px rgba(16,24,40,.06)}.main-nav.is-open{display:flex}.main-nav a{padding:11px 13px;font-size:14px}.body{display:flex;flex-direction:column;gap:16px;padding:16px 14px 30px}.sidebar{position:static;width:100%;padding:12px}.sidebar:not(:empty)::before{margin:0 8px 6px}.sidebar a{display:inline-flex;margin:3px;padding:8px 9px;font-size:12px}.content{width:100%;padding:28px 21px;border-radius:18px}.content h1{font-size:clamp(31px,8vw,42px);letter-spacing:-1.3px}.content p,.content li{font-size:16px}.content table{display:block;overflow-x:auto}.footer-inner{padding:22px 16px;align-items:flex-start;flex-direction:column}.footer-links{gap:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body><div class="site">
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.html" aria-label="Home"><span class="brand-mark" aria-hidden="true">S</span><span><span class="site-title">same as all ways</span><span class="brand-caption">Ideas. Solutions. Growth.</span></span></a><div class="header-actions"><nav class="main-nav" id="mainNav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./pte.html">PTE</a></nav><a class="contact-button" href="./contact.html">Let's Talk ↗</a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="mainNav" aria-expanded="false"><span id="menuIcon" aria-hidden="true">☰</span></button></div></div></header>
+<div class="body no-sidebar"><aside class="sidebar" aria-label="Child pages"></aside><main class="content"><h1>pte</h1>
+<div id="yash-pte-course">
+<style>
+#yash-pte-course{font-family:Arial,sans-serif;color:#263449;line-height:1.65;max-width:1150px;margin:auto}
+#yash-pte-course *{box-sizing:border-box}
+#yash-pte-course .hero{background:linear-gradient(120deg,#123b65,#286c91);color:white;padding:30px;border-radius:15px;margin-bottom:20px}
+#yash-pte-course h1{font-size:30px;margin:0 0 10px}
+#yash-pte-course h2{font-size:23px;color:#174d78;border-bottom:2px solid #dceaf4;padding-bottom:8px;margin-top:30px}
+#yash-pte-course h3{font-size:18px;color:#245b82}
+#yash-pte-course .card{background:#fff;border:1px solid #dce5ed;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #172d4410}
+#yash-pte-course .blue{background:#edf6fc;border-left:4px solid #2680b9;padding:13px;border-radius:6px;margin:12px 0}
+#yash-pte-course .green{background:#edf9f0;border-left:4px solid #269b58;padding:13px;border-radius:6px;margin:12px 0}
+#yash-pte-course .yellow{background:#fff8e8;border-left:4px solid #e3a52b;padding:13px;border-radius:6px;margin:12px 0}
+#yash-pte-course .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#yash-pte-course .stat{background:#edf5fb;padding:15px;border-radius:10px;text-align:center}
+#yash-pte-course .stat strong{font-size:25px;color:#145b89;display:block}
+#yash-pte-course button{background:#176a9b;color:white;border:0;padding:10px 16px;border-radius:7px;cursor:pointer;margin:5px 3px;font-size:14px}
+#yash-pte-course button:hover{background:#104b70}
+#yash-pte-course button.secondary{background:#e8eff5;color:#21415b}
+#yash-pte-course input,#yash-pte-course textarea,#yash-pte-course select{width:100%;padding:11px;border:1px solid #bdcbd8;border-radius:7px;margin:7px 0;font:inherit}
+#yash-pte-course textarea{min-height:100px}
+#yash-pte-course .tabs{display:flex;flex-wrap:wrap;gap:5px;margin:18px 0}
+#yash-pte-course .tabs button{background:#e8eff5;color:#194968}
+#yash-pte-course .tabs button.active{background:#176a9b;color:white}
+#yash-pte-course .panel{display:none}
+#yash-pte-course .panel.active{display:block}
+#yash-pte-course .answer{display:none;background:#edf8ef;border:1px solid #a6d9ae;padding:12px;border-radius:8px;margin-top:10px}
+#yash-pte-course .question{padding:14px;border:1px solid #dce5ed;border-radius:9px;margin:12px 0}
+#yash-pte-course .option{display:block;padding:7px;margin:5px 0;cursor:pointer}
+#yash-pte-course .option input{width:auto;margin-right:8px}
+#yash-pte-course .progress{height:13px;background:#e3eaf0;border-radius:10px;overflow:hidden}
+#yash-pte-course .progress div{height:100%;background:#249c65;width:0%;transition:.3s}
+#yash-pte-course .small{font-size:13px;color:#687b8e}
+#yash-pte-course .telugu{color:#805b24;background:#fff8e9;padding:8px;border-radius:6px}
+#yash-pte-course .word{display:inline-block;background:#edf4fa;padding:5px 10px;margin:4px;border-radius:5px}
+#yash-pte-course .day{border-left:3px solid #2879a7;padding:8px 14px;margin:10px 0}
+#yash-pte-course table{border-collapse:collapse;width:100%;margin:12px 0}
+#yash-pte-course td,#yash-pte-course th{border:1px solid #dce5ed;padding:9px;text-align:left}
+#yash-pte-course th{background:#edf4fa}
+#yash-pte-course .footer{background:#123b65;color:white;padding:20px;border-radius:12px;margin-top:25px}
+@media(max-width:600px){#yash-pte-course .hero{padding:20px}#yash-pte-course h1{font-size:24px}#yash-pte-course .card{padding:13px}}
+</style>
+
+<!-- HEADER -->
+<div class="hero">
+ <div style="font-size:13px;letter-spacing:2px">YOUR ENGLISH LEARNING JOURNEY</div>
+ <h1>PTE Academic Masterclass</h1>
+ <h3 style="color:#d8efff">Beginner to Exam Ready</h3>
+ <p>Learn English step by step. Practise every day. Build confidence. Prepare for your New Zealand goal.</p>
+ <p>తెలుగులో నేర్చుకుందాం – English లో మాట్లాడటం, చదవటం, రాయటం నేర్చుకుందాం!</p>
+ <div class="grid">
+  <div class="stat"><strong>90</strong>Days learning plan</div>
+  <div class="stat"><strong>4</strong>English skills</div>
+  <div class="stat"><strong>Daily</strong>Practical training</div>
+ </div>
+</div>
+
+<div class="yellow">
+ <b>Important:</b> This course is a learning and practice resource, not an official Pearson test or score predictor. Confirm whether your New Zealand visa requires PTE Academic, PTE Academic UKVI or another test before booking.
+</div>
+
+<!-- PROGRESS -->
+<div class="card">
+ <h3>My learning progress</h3>
+ <div class="progress"><div id="course-progress"></div></div>
+ <p><b><span id="done-count">0</span> / 20</b> learning milestones completed</p>
+ <button onclick="pteReset()">Reset progress</button>
+</div>
+
+<!-- NAVIGATION -->
+<div class="tabs" id="pte-tabs">
+ <button class="active" data-tab="home">Home</button>
+ <button data-tab="foundation">English Basics</button>
+ <button data-tab="speaking">Speaking</button>
+ <button data-tab="reading">Reading</button>
+ <button data-tab="writing">Writing</button>
+ <button data-tab="listening">Listening</button>
+ <button data-tab="vocabulary">Vocabulary</button>
+ <button data-tab="quiz">Quiz</button>
+ <button data-tab="plan">90-Day Plan</button>
+</div>
+
+<!-- HOME -->
+<section class="panel active" id="home">
+ <h2>1. Welcome to your classroom</h2>
+ <div class="card">
+  <h3>Our four English skills</h3>
+  <div class="grid">
+   <div class="stat"><strong>🗣️</strong>Speaking<br><small>Speak clearly</small></div>
+   <div class="stat"><strong>📖</strong>Reading<br><small>Understand English</small></div>
+   <div class="stat"><strong>✍️</strong>Writing<br><small>Write correctly</small></div>
+   <div class="stat"><strong>🎧</strong>Listening<br><small>Understand audio</small></div>
+  </div>
+ </div>
+
+ <h3>Your daily timetable</h3>
+ <table>
+ <tr><th>Duration</th><th>Activity</th></tr>
+ <tr><td>20 minutes</td><td>Grammar and vocabulary</td></tr>
+ <tr><td>30 minutes</td><td>Speaking practice</td></tr>
+ <tr><td>30 minutes</td><td>Listening practice</td></tr>
+ <tr><td>30 minutes</td><td>Reading practice</td></tr>
+ <tr><td>30 minutes</td><td>Writing practice</td></tr>
+ <tr><td>10 minutes</td><td>Revision</td></tr>
+ </table>
+
+ <div class="green">
+  <b>Golden rule:</b> Do not study English only by reading. Speak aloud, write sentences and listen to English every day.
+ </div>
+
+ <h3>Today's first task</h3>
+ <p>Introduce yourself in English. Practise these sentences:</p>
+ <div class="blue">
+  Hello, my name is Yashwant.<br>
+  I am from Telangana, India.<br>
+  I have completed my ITI training.<br>
+  I am learning English.<br>
+  My goal is to build my career in New Zealand.<br>
+  I want to improve my communication skills.
+ </div>
+ <button onclick="pteSpeak('Hello, my name is Yashwant. I am from Telangana, India. I have completed my ITI training. I am learning English. My goal is to build my career in New Zealand.')">🔊 Listen to pronunciation</button>
+ <button onclick="pteDone(0)">Mark introduction complete ✓</button>
+</section>
+
+<!-- FOUNDATION -->
+<section class="panel" id="foundation">
+ <h2>2. English foundation – Learn from zero</h2>
+ <p>Start with small sentences. Do not worry about making mistakes.</p>
+
+ <h3>Lesson 1: English sentence structure</h3>
+ <div class="blue">
+  <b>Subject + Verb + Object</b><br>
+  I + eat + food.<br>
+  He + plays + cricket.<br>
+  She + reads + a book.
+ </div>
+ <p class="telugu">తెలుగు: ఎవరు + ఏమి చేస్తున్నారు + దేనిని అనే క్రమంలో సాధారణ వాక్యం తయారు చేయవచ్చు.</p>
+
+ <h3>Lesson 2: Basic words</h3>
+ <table>
+ <tr><th>English</th><th>Telugu meaning</th></tr>
+ <tr><td>I</td><td>నేను</td></tr>
+ <tr><td>You</td><td>నువ్వు / మీరు</td></tr>
+ <tr><td>He</td><td>అతను</td></tr>
+ <tr><td>She</td><td>ఆమె</td></tr>
+ <tr><td>We</td><td>మనం / మేము</td></tr>
+ <tr><td>They</td><td>వారు</td></tr>
+ <tr><td>Work</td><td>పని</td></tr>
+ <tr><td>Learn</td><td>నేర్చుకోవడం</td></tr>
+ <tr><td>Speak</td><td>మాట్లాడటం</td></tr>
+ <tr><td>Understand</td><td>అర్థం చేసుకోవడం</td></tr>
+ </table>
+
+ <h3>Lesson 3: Am, Is, Are</h3>
+ <table>
+ <tr><th>Subject</th><th>Use</th><th>Example</th></tr>
+ <tr><td>I</td><td>am</td><td>I am happy.</td></tr>
+ <tr><td>He</td><td>is</td><td>He is working.</td></tr>
+ <tr><td>She</td><td>is</td><td>She is studying.</td></tr>
+ <tr><td>It</td><td>is</td><td>It is good.</td></tr>
+ <tr><td>You</td><td>are</td><td>You are learning.</td></tr>
+ <tr><td>We</td><td>are</td><td>We are ready.</td></tr>
+ <tr><td>They</td><td>are</td><td>They are students.</td></tr>
+ </table>
+
+ <h3>Lesson 4: Three important tenses</h3>
+ <div class="card">
+  <b>Present tense – ఇప్పుడు చేసే పని</b>
+  <p>I work every day.</p>
+  <button onclick="pteSpeak('I work every day.')">🔊 Listen</button>
+ </div>
+ <div class="card">
+  <b>Past tense – గతంలో చేసిన పని</b>
+  <p>I worked yesterday.</p>
+  <button onclick="pteSpeak('I worked yesterday.')">🔊 Listen</button>
+ </div>
+ <div class="card">
+  <b>Future tense – భవిష్యత్తులో చేసే పని</b>
+  <p>I will work tomorrow.</p>
+  <button onclick="pteSpeak('I will work tomorrow.')">🔊 Listen</button>
+ </div>
+
+ <h3>Lesson 5: Daily-use sentences</h3>
+ <table>
+ <tr><th>Sentence</th><th>Telugu</th></tr>
+ <tr><td>How are you?</td><td>ఎలా ఉన్నావు?</td></tr>
+ <tr><td>I am fine.</td><td>నేను బాగున్నాను.</td></tr>
+ <tr><td>Where are you going?</td><td>ఎక్కడికి వెళ్తున్నావు?</td></tr>
+ <tr><td>I am going to work.</td><td>నేను పనికి వెళ్తున్నాను.</td></tr>
+ <tr><td>Could you please help me?</td><td>దయచేసి నాకు సహాయం చేస్తారా?</td></tr>
+ <tr><td>Could you repeat that?</td><td>దయచేసి మళ్ళీ చెప్పగలరా?</td></tr>
+ <tr><td>I don't understand.</td><td>నాకు అర్థం కాలేదు.</td></tr>
+ <tr><td>I am learning English.</td><td>నేను ఇంగ్లీష్ నేర్చుకుంటున్నాను.</td></tr>
+ </table>
+
+ <h3>Foundation exercise</h3>
+ <div class="question">
+  <p><b>Choose the correct sentence.</b></p>
+  <label class="option"><input type="radio" name="basic1" value="a"> I is a student.</label>
+  <label class="option"><input type="radio" name="basic1" value="b"> I am a student.</label>
+  <label class="option"><input type="radio" name="basic1" value="c"> I are a student.</label>
+  <button onclick="pteCheck('basic1','b','basic-result')">Check answer</button>
+  <div id="basic-result" class="answer"></div>
+ </div>
+
+ <h3>Make your own sentences</h3>
+ <p>Write five sentences about yourself.</p>
+ <textarea placeholder="Example: I live in Telangana..."></textarea>
+ <button onclick="pteDone(1)">Mark foundation lesson complete ✓</button>
+</section>
+
+<!-- SPEAKING -->
+<section class="panel" id="speaking">
+ <h2>3. Speaking practice</h2>
+ <p>Speaking is an important part of your preparation. Practise with a clear, natural voice. You do not need to imitate a British or American accent.</p>
+
+ <div class="blue">
+  <b>Important practice rule:</b> Speak at a natural speed. Avoid unnecessary pauses, shouting, memorised unnatural responses and speaking too fast.
+ </div>
+
+ <h3>Practical 1: Read Aloud</h3>
+ <p><b>Instructions:</b> Read the following passage clearly and naturally.</p>
+ <div class="card">
+  Education plays an important role in our lives. It helps people gain knowledge and develop useful skills. Learning new things can create better career opportunities and improve confidence.
+ </div>
+ <button onclick="pteSpeak('Education plays an important role in our lives. It helps people gain knowledge and develop useful skills. Learning new things can create better career opportunities and improve confidence.')">🔊 Hear sample pronunciation</button>
+
+ <h3>Practical 2: Repeat Sentence</h3>
+ <div class="card">
+  <p><b>Listen and repeat:</b></p>
+  <p id="repeat-sentence" style="font-size:19px;font-weight:bold">The library closes at six o'clock every evening.</p>
+  <button onclick="pteSpeak(document.getElementById('repeat-sentence').textContent)">🔊 Listen</button>
+  <button class="secondary" onclick="pteNewSentence()">Next sentence</button>
+  <p class="small">Listen once, then repeat without looking at the sentence. This is a practice exercise, not an actual PTE audio item.</p>
+ </div>
+
+ <h3>Practical 3: Describe Image</h3>
+ <div class="card">
+  <p><b>Practice data:</b> Students in a training institute.</p>
+  <div style="background:#edf5fa;padding:15px;border-radius:8px">
+   <div class="grid">
+    <div class="stat"><strong>40%</strong>Practical work</div>
+    <div class="stat"><strong>30%</strong>Theory</div>
+    <div class="stat"><strong>20%</strong>Computer training</div>
+    <div class="stat"><strong>10%</strong>Other activities</div>
+   </div>
+  </div>
+  <p>Describe the information in your own words.</p>
+  <div class="green">
+   <b>Sample structure:</b><br>
+   The image illustrates the activities in a training institute. Practical work accounts for 40 percent, which is the largest proportion. Theory represents 30 percent. Computer training accounts for 20 percent, while other activities make up 10 percent. Overall, practical work is the most common activity.
+  </div>
+  <button onclick="pteSpeak('The image illustrates the activities in a training institute. Practical work accounts for forty percent, which is the largest proportion. Theory represents thirty percent. Computer training accounts for twenty percent, while other activities make up ten percent.')">🔊 Listen to sample</button>
+ </div>
+
+ <h3>Practical 4: Retell Lecture</h3>
+ <p>Listen to the practice lecture and retell its main points.</p>
+ <div class="card">
+  <p><b>Lecture text for practice:</b></p>
+  Technology has changed the way people work and communicate. Many companies now use computers and digital systems to improve productivity. Employees need to learn new skills to adapt to these changes. Technical education can help students prepare for future employment.
+  <button onclick="pteSpeak('Technology has changed the way people work and communicate. Many companies now use computers and digital systems to improve productivity. Employees need to learn new skills to adapt to these changes. Technical education can help students prepare for future employment.')">🔊 Listen to lecture</button>
+  <p>After listening, speak for approximately 30–40 seconds.</p>
+  <div class="green">
+   <b>Sample response:</b><br>
+   The lecture discusses the impact of technology on modern workplaces. It explains that companies use digital systems to improve productivity. Employees need to develop new skills, and technical education helps students prepare for employment.
+  </div>
+ </div>
+
+ <h3>Practical 5: Answer Short Question</h3>
+ <div class="question">
+  <p>What do we use to measure temperature?</p>
+  <button onclick="pteSpeak('What do we use to measure temperature?')">🔊 Listen to question</button>
+  <button class="secondary" onclick="document.getElementById('short-answer').style.display='block'">Show answer</button>
+  <div id="short-answer" class="answer">A thermometer.</div>
+ </div>
+
+ <h3>Practical 6: Summarize Group Discussion</h3>
+ <div class="card">
+  <b>Situation:</b> Three students are discussing the benefits of technical education.
+  <ul>
+   <li>Student 1: Technical training provides practical skills.</li>
+   <li>Student 2: It improves employment opportunities.</li>
+   <li>Student 3: Communication skills are also important.</li>
+  </ul>
+  <b>Task:</b> Summarize the main opinions.
+  <div class="green">
+   The discussion focuses on the benefits of technical education. The first student highlights practical skills, while the second emphasizes employment opportunities. The third student points out the importance of communication skills. Overall, the participants agree that both technical and communication skills are valuable.
+  </div>
+ </div>
+
+ <h3>Practical 7: Respond to a Situation</h3>
+ <div class="card">
+  <b>Situation:</b> Your instructor asks you to explain why you missed a training session. What would you say?
+  <div class="green">
+   I am sorry for missing the training session. I had an important personal commitment and could not attend. I will make sure to complete the missed work. Thank you for understanding.
+  </div>
+ </div>
+
+ <h3>Microphone speaking practice</h3>
+ <div class="card">
+  <p>Try speaking your introduction using your computer microphone. Browser microphone support varies.</p>
+  <button onclick="pteStartMic()">🎙 Start speaking</button>
+  <button class="secondary" onclick="pteStopMic()">Stop</button>
+  <p id="mic-status" class="small">Microphone is not recording.</p>
+  <textarea id="mic-text" placeholder="Your recognized speech will appear here, if supported."></textarea>
+  <p class="small">Speech recognition may not be available in every browser. Your microphone permission is controlled by your browser.</p>
+ </div>
+ <button onclick="pteDone(2)">Mark speaking lesson complete ✓</button>
+</section>
+
+<!-- READING -->
+<section class="panel" id="reading">
+ <h2>4. Reading practice</h2>
+ <p>Read slowly and understand the meaning. Increase your reading speed gradually.</p>
+
+ <h3>Practical 1: Read and understand</h3>
+ <div class="card">
+  <p>Technical education provides students with practical knowledge and job-related skills. Many industries require trained workers who can operate equipment, follow safety procedures and solve problems. Students who complete vocational training may find employment opportunities in different sectors.</p>
+  <p><b>Question:</b> What does technical education provide?</p>
+  <label class="option"><input type="radio" name="read1" value="a"> Only entertainment</label>
+  <label class="option"><input type="radio" name="read1" value="b"> Practical knowledge and job-related skills</label>
+  <label class="option"><input type="radio" name="read1" value="c"> Only sports knowledge</label>
+  <button onclick="pteCheck('read1','b','read-result')">Check answer</button>
+  <div id="read-result" class="answer"></div>
+ </div>
+
+ <h3>Practical 2: Fill in the blanks</h3>
+ <div class="card">
+  <p>Choose the correct words.</p>
+  <p>Education is important because it ______ knowledge and improves our ______.</p>
+  <select id="fill1">
+   <option value="">Select first word</option>
+   <option value="provides">provides</option>
+   <option value="eating">eating</option>
+   <option value="sleeping">sleeping</option>
+  </select>
+  <select id="fill2">
+   <option value="">Select second word</option>
+   <option value="confidence">confidence</option>
+   <option value="weather">weather</option>
+   <option value="distance">distance</option>
+  </select>
+  <button onclick="pteFillCheck()">Check answers</button>
+  <div id="fill-result" class="answer"></div>
+ </div>
+
+ <h3>Practical 3: Reorder Paragraph</h3>
+ <div class="card">
+  <p>Arrange these sentences into a logical sequence.</p>
+  <p>A. Finally, they can apply for suitable jobs.</p>
+  <p>B. Students first select a technical course.</p>
+  <p>C. They learn theoretical and practical skills.</p>
+  <p>D. After completing the training, they receive a qualification.</p>
+  <p><b>Correct sequence:</b></p>
+  <input id="reorder" placeholder="Example: B-C-D-A">
+  <button onclick="pteReorder()">Check sequence</button>
+  <div id="reorder-result" class="answer"></div>
+ </div>
+
+ <h3>Practical 4: Vocabulary in context</h3>
+ <div class="card">
+  <p>What is the meaning of "essential"?</p>
+  <label class="option"><input type="radio" name="read2" value="a"> Very important</label>
+  <label class="option"><input type="radio" name="read2" value="b"> Very expensive</label>
+  <label class="option"><input type="radio" name="read2" value="c"> Very difficult</label>
+  <button onclick="pteCheck('read2','a','read2-result')">Check answer</button>
+  <div id="read2-result" class="answer"></div>
+ </div>
+ <button onclick="pteDone(3)">Mark reading lesson complete ✓</button>
+</section>
+
+<!-- WRITING -->
+<section class="panel" id="writing">
+ <h2>5. Writing practice</h2>
+ <p>First learn to write simple correct sentences. Then learn to write summaries and essays.</p>
+
+ <h3>Practical 1: Build a sentence</h3>
+ <div class="blue">
+  Incorrect: I going to school.<br>
+  Correct: I am going to school.<br><br>
+  Incorrect: He go to work.<br>
+  Correct: He goes to work.
+ </div>
+
+ <h3>Practical 2: Summarize Written Text</h3>
+ <div class="card">
+  <p><b>Passage:</b></p>
+  The development of technology has improved communication across the world. People can now communicate through mobile phones, computers and online platforms. Businesses use digital communication to work with customers and employees in different countries. However, people must use technology responsibly and protect their personal information.
+  <p><b>Your task:</b> Write one sentence summarizing the main ideas. For PTE Academic, the response must be 5–75 words.</p>
+  <textarea id="summary-text" placeholder="Write your summary here..."></textarea>
+  <p>Word count: <b id="summary-count">0</b></p>
+  <button onclick="pteCount('summary-text','summary-count')">Count words</button>
+  <button onclick="pteSummarySample()">Show sample answer</button>
+  <div id="summary-sample" class="answer">
+   Technology has improved global communication through digital platforms, helping individuals and businesses connect while highlighting the importance of responsible use and personal data protection.
+  </div>
+ </div>
+
+ <h3>Practical 3: Write Essay</h3>
+ <div class="card">
+  <b>Topic:</b>
+  <p>Do you think technical education is more important than theoretical education?</p>
+  <p><b>Essay structure:</b></p>
+  <ol>
+   <li>Introduction – Introduce the topic.</li>
+   <li>Body paragraph 1 – Explain practical benefits.</li>
+   <li>Body paragraph 2 – Explain theoretical knowledge.</li>
+   <li>Conclusion – Give your final opinion.</li>
+  </ol>
+  <div class="blue">
+   <b>Useful opening:</b><br>
+   Education plays an important role in developing knowledge and skills. There is a discussion about the importance of technical and theoretical education.
+  </div>
+  <textarea id="essay-text" placeholder="Write your essay here..."></textarea>
+  <p>Word count: <b id="essay-count">0</b></p>
+  <button onclick="pteCount('essay-text','essay-count')">Count words</button>
+  <button onclick="pteEssayFeedback()">Check basic writing structure</button>
+  <div id="essay-feedback" class="answer"></div>
+  <p class="small">This checker only checks basic structure and length. It does not provide an official PTE writing score.</p>
+ </div>
+ <button onclick="pteDone(4)">Mark writing lesson complete ✓</button>
+</section>
+
+<!-- LISTENING -->
+<section class="panel" id="listening">
+ <h2>6. Listening practice</h2>
+ <p>Listen carefully. Try to understand the main idea, important words and details.</p>
+
+ <h3>Practical 1: Listen and answer</h3>
+ <div class="card">
+  <p>Listen to the audio and answer the question.</p>
+  <button onclick="pteSpeak('The training centre opens at nine in the morning and closes at five in the evening. Students attend practical classes from Monday to Friday.')">🔊 Play listening passage</button>
+  <p><b>Question:</b> When does the training centre close?</p>
+  <label class="option"><input type="radio" name="listen1" value="a"> 9 AM</label>
+  <label class="option"><input type="radio" name="listen1" value="b"> 5 PM</label>
+  <label class="option"><input type="radio" name="listen1" value="c"> 7 PM</label>
+  <button onclick="pteCheck('listen1','b','listen-result')">Check answer</button>
+  <div id="listen-result" class="answer"></div>
+ </div>
+
+ <h3>Practical 2: Write From Dictation</h3>
+ <div class="card">
+  <p>Listen and type the sentence without looking at the text.</p>
+  <button onclick="pteSpeak('Students should develop practical skills to improve their employment opportunities.')">🔊 Play sentence</button>
+  <textarea id="dictation" placeholder="Type what you heard..."></textarea>
+  <button onclick="pteDictation()">Check sentence</button>
+  <div id="dictation-result" class="answer"></div>
+  <p class="small">Practice spelling, articles, plurals and word endings.</p>
+ </div>
+
+ <h3>Practical 3: Summarize Spoken Text</h3>
+ <div class="card">
+  <p><b>Practice lecture:</b></p>
+  <button onclick="pteSpeak('Many students choose vocational training because it provides practical skills. These skills help them work in industries such as construction, electrical services, automotive maintenance and manufacturing. Practical training also helps students understand workplace safety and equipment operation.')">🔊 Listen to lecture</button>
+  <p>Write a summary of 50–70 words for practice.</p>
+  <textarea placeholder="Write your summary here..."></textarea>
+ </div>
+
+ <h3>Practical 4: Listening to different accents</h3>
+ <ul>
+  <li>Listen to British English.</li>
+  <li>Listen to New Zealand English.</li>
+  <li>Listen to Australian English.</li>
+  <li>Listen to American English.</li>
+ </ul>
+ <p>Do not try to copy accents. Focus on understanding different speakers.</p>
+ <button onclick="pteDone(5)">Mark listening lesson complete ✓</button>
+</section>
+
+<!-- VOCABULARY -->
+<section class="panel" id="vocabulary">
+ <h2>7. Vocabulary builder</h2>
+ <p>Learn 10 new English words every day.</p>
+ <table>
+ <tr><th>Word</th><th>Meaning in Telugu</th><th>Example</th></tr>
+ <tr><td>Improve</td><td>మెరుగుపరచు</td><td>I want to improve my English.</td></tr>
+ <tr><td>Develop</td><td>అభివృద్ధి చేయు</td><td>I develop new skills.</td></tr>
+ <tr><td>Opportunity</td><td>అవకాశం</td><td>This is a good opportunity.</td></tr>
+ <tr><td>Knowledge</td><td>జ్ఞానం</td><td>Education gives knowledge.</td></tr>
+ <tr><td>Experience</td><td>అనుభవం</td><td>I have work experience.</td></tr>
+ <tr><td>Essential</td><td>అత్యవసరం</td><td>Communication is essential.</td></tr>
+ <tr><td>Achieve</td><td>సాధించు</td><td>I want to achieve my goal.</td></tr>
+ <tr><td>Confident</td><td>ఆత్మవిశ్వాసం కలిగిన</td><td>I feel confident.</td></tr>
+ <tr><td>Responsible</td><td>బాధ్యత కలిగిన</td><td>He is responsible.</td></tr>
+ <tr><td>Suitable</td><td>తగిన</td><td>This job is suitable for me.</td></tr>
+ <tr><td>Require</td><td>అవసరం</td><td>This job requires skills.</td></tr>
+ <tr><td>Achievable</td><td>సాధించగలిగేది</td><td>This target is achievable.</td></tr>
+ </table>
+
+ <h3>Vocabulary test</h3>
+ <div class="question">
+  <p>What does "Achieve" mean?</p>
+  <label class="option"><input type="radio" name="vocab1" value="a"> To forget</label>
+  <label class="option"><input type="radio" name="vocab1" value="b"> To accomplish or succeed</label>
+  <label class="option"><input type="radio" name="vocab1" value="c"> To sleep</label>
+  <button onclick="pteCheck('vocab1','b','vocab-result')">Check answer</button>
+  <div id="vocab-result" class="answer"></div>
+ </div>
+ <button onclick="pteDone(6)">Mark vocabulary lesson complete ✓</button>
+</section>
+
+<!-- QUIZ -->
+<section class="panel" id="quiz">
+ <h2>8. Beginner English assessment</h2>
+ <p>Complete these 10 questions. You will receive an instant practice score.</p>
+ <div id="quiz-questions"></div>
+ <button onclick="pteQuizSubmit()">Submit assessment</button>
+ <div id="quiz-result" class="answer"></div>
+</section>
+
+<!-- PLAN -->
+<section class="panel" id="plan">
+ <h2>9. Your 90-day preparation plan</h2>
+ <p>Follow the sequence. Do not rush to advanced PTE practice before building your English foundation.</p>
+
+ <h3>Phase 1 – Foundation (Days 1–15)</h3>
+ <div class="day">Day 1–3: Alphabet sounds, basic words and sentence formation.</div>
+ <div class="day">Day 4–6: Am, is, are; has, have; pronouns.</div>
+ <div class="day">Day 7–9: Present, past and future tense.</div>
+ <div class="day">Day 10–12: Daily conversation and reading aloud.</div>
+ <div class="day">Day 13–15: Basic listening, speaking and grammar test.</div>
+
+ <h3>Phase 2 – Communication (Days 16–30)</h3>
+ <div class="day">Day 16–20: Speak about yourself, family, education and work.</div>
+ <div class="day">Day 21–25: Pronunciation and listening practice.</div>
+ <div class="day">Day 26–30: Reading paragraphs and writing simple passages.</div>
+
+ <h3>Phase 3 – PTE skills (Days 31–45)</h3>
+ <div class="day">Day 31–35: Read Aloud, Repeat Sentence, Describe Image.</div>
+ <div class="day">Day 36–40: Retell Lecture, Answer Short Question, new speaking tasks.</div>
+ <div class="day">Day 41–45: Reading, writing and listening question types.</div>
+
+ <h3>Phase 4 – Intensive practice (Days 46–65)</h3>
+ <div class="day">Day 46–50: Speaking practice sets.</div>
+ <div class="day">Day 51–55: Reading and vocabulary practice.</div>
+ <div class="day">Day 56–60: Writing and listening practice.</div>
+ <div class="day">Day 61–65: Mixed question sets under time limits.</div>
+
+ <h3>Phase 5 – Mock tests (Days 66–80)</h3>
+ <div class="day">Day 66–70: First mock tests and error analysis.</div>
+ <div class="day">Day 71–75: Improve weakest skills.</div>
+ <div class="day">Day 76–80: Full-length practice examinations.</div>
+
+ <h3>Phase 6 – Exam readiness (Days 81–90)</h3>
+ <div class="day">Day 81–84: Revision and timed exercises.</div>
+ <div class="day">Day 85–87: Final mock assessments.</div>
+ <div class="day">Day 88–90: Review mistakes, rest and prepare for the exam.</div>
+
+ <div class="yellow">
+  <b>Exam booking rule:</b> Do not book just because 90 days have passed. Book when your official scored practice results consistently meet or exceed the score required for your visa.
+ </div>
+</section>
+
+<div class="footer">
+ <h2 style="color:white;border:0">Your goal is achievable!</h2>
+ <p>One new word every day. Ten correct sentences every day. Daily speaking practice. Regular revision.</p>
+ <p><b>Believe in your learning. Mistakes are part of progress.</b></p>
+ <p>Practice consistently, Yashwant. Your future starts with today's effort.</p>
+</div>
+
+<script>
+(function(){
+const root=document.getElementById('yash-pte-course');
+if(!root)return;
+
+const tabs=root.querySelectorAll('[data-tab]');
+tabs.forEach(btn=>btn.addEventListener('click',()=>{
+ tabs.forEach(x=>x.classList.remove('active'));
+ root.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+ root.querySelector('#'+btn.dataset.tab).classList.add('active');
+}));
+
+const total=20;
+let completed=[];
+try{completed=JSON.parse(localStorage.getItem('yashPteDone')||'[]')}catch(e){}
+function update(){
+ root.querySelector('#done-count').textContent=completed.length;
+ root.querySelector('#course-progress').style.width=(completed.length/total*100)+'%';
+}
+window.pteDone=function(n){
+ if(!completed.includes(n))completed.push(n);
+ localStorage.setItem('yashPteDone',JSON.stringify(completed));
+ update();
+ alert('Great! Your learning milestone is completed.');
+};
+window.pteReset=function(){
+ if(confirm('Reset your learning progress?')){
+ completed=[];
+ localStorage.removeItem('yashPteDone');
+ update();
+ }
+};
+update();
+
+window.pteSpeak=function(txt){
+ if(!('speechSynthesis' in window)){alert('Text-to-speech is not supported in this browser.');return;}
+ speechSynthesis.cancel();
+ let u=new SpeechSynthesisUtterance(txt);
+ u.lang='en-NZ';
+ u.rate=.85;
+ speechSynthesis.speak(u);
+};
+
+const sentences=[
+'The library closes at six o’clock every evening.',
+'Students should attend their classes regularly.',
+'Technical education provides practical knowledge.',
+'The examination will take place next Monday.',
+'Good communication skills are important for employment.',
+'Please submit your application before the deadline.',
+'The teacher explained the lesson clearly.'
+];
+let sentenceIndex=0;
+window.pteNewSentence=function(){
+ sentenceIndex=(sentenceIndex+1)%sentences.length;
+ root.querySelector('#repeat-sentence').textContent=sentences[sentenceIndex];
+};
+
+window.pteCheck=function(name,correct,resultId){
+ let chosen=root.querySelector('input[name="'+name+'"]:checked');
+ let box=root.querySelector('#'+resultId);
+ box.style.display='block';
+ if(!chosen){box.textContent='Please select an answer first.';return;}
+ box.textContent=chosen.value===correct?'✓ Correct answer! Excellent work.':'✗ Not correct. Try again and review the lesson.';
+};
+
+window.pteFillCheck=function(){
+ let a=root.querySelector('#fill1').value;
+ let b=root.querySelector('#fill2').value;
+ let box=root.querySelector('#fill-result');
+ box.style.display='block';
+ box.textContent=(a==='provides'&&b==='confidence')?'✓ Both answers are correct!':'Try again. Think about the meaning of the sentence.';
+};
+
+window.pteReorder=function(){
+ let value=root.querySelector('#reorder').value.toUpperCase().replace(/[\s,.-]/g,'');
+ let box=root.querySelector('#reorder-result');
+ box.style.display='block';
+ box.textContent=value==='BCDA'?'✓ Correct sequence!':'Try again. Think about what happens first and what happens last.';
+};
+
+window.pteCount=function(id,countId){
+ let value=root.querySelector('#'+id).value.trim();
+ let count=value?value.split(/\s+/).length:0;
+ root.querySelector('#'+countId).textContent=count;
+};
+
+window.pteSummarySample=function(){
+ root.querySelector('#summary-sample').style.display='block';
+};
+
+window.pteEssayFeedback=function(){
+ let value=root.querySelector('#essay-text').value.trim();
+ let words=value?value.split(/\s+/).length:0;
+ let hasIntro=/in conclusion|overall|education|important/i.test(value);
+ let hasLink=/because|however|therefore|moreover|also/i.test(value);
+ let box=root.querySelector('#essay-feedback');
+ box.style.display='block';
+ box.textContent='Words: '+words+'. '+(words>=200&&words<=300?'Length is within the usual PTE essay practice range. ':'Review essay length; aim for 200–300 words for this practice. ')+(hasIntro?'Some introductory/topic vocabulary detected. ':'Add a clear introduction. ')+(hasLink?'Useful connecting expressions detected. ':'Practise linking words such as however and therefore.')+' Check grammar, spelling, paragraph structure and relevance.';
+};
+
+window.pteDictation=function(){
+ let expected='students should develop practical skills to improve their employment opportunities';
+ let actual=root.querySelector('#dictation').value.toLowerCase().replace(/[.,!?]/g,'').trim().replace(/\s+/g,' ');
+ let box=root.querySelector('#dictation-result');
+ box.style.display='block';
+ box.textContent=actual===expected?'✓ Excellent! Exact match.':'Compare your answer with the correct sentence: Students should develop practical skills to improve their employment opportunities.';
+};
+
+let recognition=null;
+window.pteStartMic=function(){
+ let API=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!API){root.querySelector('#mic-status').textContent='Speech recognition is not supported here. Try a supported browser.';return;}
+ if(recognition){try{recognition.stop()}catch(e){}}
+ recognition=new API();
+ recognition.lang='en-NZ';
+ recognition.continuous=true;
+ recognition.interimResults=true;
+ recognition.onresult=function(e){
+ let text='';
+ for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+' ';
+ root.querySelector('#mic-text').value=text;
+ };
+ recognition.onerror=function(){root.querySelector('#mic-status').textContent='Microphone error. Check browser permissions.'};
+ recognition.onend=function(){root.querySelector('#mic-status').textContent='Recording stopped.'};
+ recognition.start();
+ root.querySelector('#mic-status').textContent='Listening... speak now.';
+};
+window.pteStopMic=function(){
+ if(recognition){try{recognition.stop()}catch(e){}}
+ root.querySelector('#mic-status').textContent='Recording stopped.';
+};
+
+const questions=[
+ {q:'Choose the correct sentence.',o:['She are happy.','She is happy.','She am happy.'],a:1},
+ {q:'What is the past tense of go?',o:['Goed','Going','Went'],a:2},
+ {q:'Choose the correct article: I ate ___ apple.',o:['a','an','the'],a:1},
+ {q:'What does improve mean?',o:['Make better','Make worse','Forget'],a:0},
+ {q:'Choose the correct sentence.',o:['They is students.','They are students.','They am students.'],a:1},
+ {q:'What is the opposite of difficult?',o:['Hard','Easy','Heavy'],a:1},
+ {q:'Complete: He ___ to school every day.',o:['go','goes','going'],a:1},
+ {q:'What do we use to measure time?',o:['Clock','Thermometer','Ruler'],a:0},
+ {q:'Choose the correct future tense.',o:['I will study tomorrow.','I studied yesterday.','I study yesterday.'],a:0},
+ {q:'What is the meaning of opportunity?',o:['Problem','Chance','Mistake'],a:1}
+];
+const qbox=root.querySelector('#quiz-questions');
+questions.forEach((q,i)=>{
+ let div=document.createElement('div');div.className='question';
+ let p=document.createElement('p');p.textContent=(i+1)+'. '+q.q;div.appendChild(p);
+ q.o.forEach((o,j)=>{
+ let label=document.createElement('label');label.className='option';
+ let radio=document.createElement('input');radio.type='radio';radio.name='pq'+i;radio.value=j;
+ label.appendChild(radio);label.appendChild(document.createTextNode(o));div.appendChild(label);
+ });
+ qbox.appendChild(div);
+});
+window.pteQuizSubmit=function(){
+ let score=0,answered=0;
+ questions.forEach((q,i)=>{
+ let selected=root.querySelector('input[name="pq'+i+'"]:checked');
+ if(selected){answered++;if(Number(selected.value)===q.a)score++;}
+ });
+ let box=root.querySelector('#quiz-result');
+ box.style.display='block';
+ box.textContent='Your practice score: '+score+'/10. Answered: '+answered+'/10. '+(answered<10?'Please complete all questions and try again.':score>=8?'Excellent foundation! Continue to the next lesson.':score>=5?'Good effort. Revise the grammar lessons and try again.':'Keep practising. Review the English foundation section first.');
+};
+})();
+</script>
+</div>
+</main></div>
+<footer class="site-footer"><div class="footer-inner"><div><div class="footer-brand">same as all ways</div><div class="footer-copy">© <span id="currentYear"></span> All rights reserved.</div></div><nav class="footer-links" aria-label="Footer navigation"><a href="../index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./contact.html">Contact</a><a href="./pte.html">PTE</a></nav></div></footer>
+</div><script>(function(){const toggle=document.getElementById('menuToggle');const nav=document.getElementById('mainNav');const icon=document.getElementById('menuIcon');function setOpen(open){nav.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');icon.textContent=open?'×':'☰'}toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));nav.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){setOpen(false)}});window.addEventListener('resize',()=>{if(window.innerWidth>720)setOpen(false)});const path=location.pathname.replace(/\/+$/,'');nav.querySelectorAll('a').forEach(a=>{try{if(new URL(a.href,location.href).pathname.replace(/\/+$/,'')===path)a.setAttribute('aria-current','page')}catch(e){}});document.getElementById('currentYear').textContent=new Date().getFullYear()})();</script>
+</body></html>
